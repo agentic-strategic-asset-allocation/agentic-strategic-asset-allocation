@@ -262,7 +262,8 @@ def publish(
             }
         title = "Publish runs: " + ", ".join(settings[r].get("name") or r for r in chosen)
         commit = _run(["git", "commit-tree", tree, "-p", "origin/main", "-m", title], repo)
-        branch = f"publish/{datetime.now(UTC).strftime('%Y%m%d-%H%M%S')}"
+        # The commit's hash makes the name unique even for two publishes in the same second.
+        branch = f"publish/{datetime.now(UTC).strftime('%Y%m%d-%H%M%S')}-{commit[:7]}"
         progress(4)
         _run(["git", "push", "origin", f"{commit}:refs/heads/{branch}"], repo)
     finally:
