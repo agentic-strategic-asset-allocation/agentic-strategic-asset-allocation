@@ -24,7 +24,7 @@ claude3:
   publish: true
 claude2:
   name: October 2026, early version 2
-  publish: false
+  publish: true
 claude1:
   name: October 2026, early version 1
   publish: false
