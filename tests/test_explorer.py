@@ -249,3 +249,21 @@ def test_the_published_history_never_reads_or_carries_licensed_data(monkeypatch)
     monkeypatch.setattr("saa.explorer.bundle._PUBLIC_HISTORY", {})
     with pytest.raises(RuntimeError, match="licensed"):
         public_asset_returns(load_config(), store)
+
+
+def test_a_run_made_before_the_matrix_record_is_filled_in_and_marked(tmp_path):
+    """Decision 91 added the matrix-wide correlation figures. Runs made before it carry none,
+    and the page would show an empty column; they are recomputed at bundle time and marked.
+
+    What must not happen is the opposite: a run that has its own figures being relabelled as
+    recomputed, which would understate evidence the agent actually weighed.
+    """
+    from saa.explorer.bundle import _correlation_backfill
+
+    records = [{"method": "ledoit_wolf", "correlation_error": None}]
+    assert _correlation_backfill(tmp_path, records, None, None) is None, "no lake, no backfill"
+    assert records[0]["correlation_error"] is None
+
+    done = [{"method": "ledoit_wolf", "correlation_error": 0.22}]
+    assert _correlation_backfill(tmp_path, done, None, object()) is None
+    assert done[0]["correlation_error"] == 0.22, "a run's own figures are left alone"

@@ -1888,6 +1888,15 @@ intl_sovereigns / intl_corporates at 0.90 — the second being the proxy-sharing
 the sample and exponential estimators singular before 2008 (decision 17).
 
 **On the page:** the rule box states both rules, the record gains a `Corr` column with the
-hardest pair beneath it, and the labelled matrix says it is graded pair by pair. Runs made
-before this carry no such figures and the columns read `–`; nothing is recomputed into them,
-because the agent chose on the record it was shown.
+hardest pair beneath it, and the labelled matrix says it is graded pair by pair.
+
+**Earlier runs are filled in at bundle time, and labelled.** They carry no such figures, and an
+empty column reads as broken rather than as absent. The record is a deterministic function of
+the lake, the run's as-of and the benchmark, so recomputing it gives that run's own figures and
+not an estimate -- `claude-2008-06` gets 0.20 from its own shorter window, not December's 0.22.
+But the agent never saw them and its rationale argues only from the volatility error, so the
+figures are never written back into the run folder, and the page says plainly that the column
+was computed afterwards and did not inform the choice. The alternative, a `Corr` column sitting
+silently beside a rationale that never mentions it, would claim more validation than happened,
+which is the error this decision exists to correct. Same shape as the grounding gauge's
+`source: "recomputed"`.
