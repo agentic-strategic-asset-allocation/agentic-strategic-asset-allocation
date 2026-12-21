@@ -1762,8 +1762,8 @@ model calls and $2.53, because it had already passed the point where the data qu
 
 ## 88. A peer review is drawn as an arrow, and one agent's four links can be read on their own
 
-Faculty review, 2026-12-21: on the peer-review figure "it is difficult to distinguish incoming
-from outgoing peer reviews". It was: the ring drew thirty undirected arcs between fifteen dots,
+Reviewed 2026-12-21: on the peer-review figure it was difficult to distinguish incoming from
+outgoing reviews. It was: the ring drew thirty undirected arcs between fifteen dots,
 and a review has a direction the drawing threw away. Nothing on the page said whether an arc
 was a review an agent wrote or one it received, and the two carry opposite meanings — one is
 its judgment of a peer, the other is the criticism it has to answer in the revision stage.
@@ -1796,7 +1796,7 @@ costs about fifteen characters each and has no browser question attached.
 
 ## 89. A policy edit reddens two tests, not ten, and both of them mean something
 
-Faculty review, 2026-12-21: "on updating the IPS, ideally the tests should not fail." Moving
+Reviewed 2026-12-21: updating the IPS should not break the test suite. Moving
 the volatility band from 8-12% to 7-11% failed ten tests across seven files. Only two of them
 were about the policy. The other eight were testing something else entirely and happened to
 need a portfolio outside the band to do it — a tuned parameter, a repaired blend, a lever that
@@ -1825,8 +1825,8 @@ suite is 660 passing.
 ## 90. The confidence knobs are all real, and the dashboard reads the policy's own thresholds
 
 Two places where a configured number was ignored in favour of a literal. Both were found by
-answering a faculty question about where the macro agent's confidence thresholds can be
-overridden, which is the sort of question that finds them.
+tracing where the macro agent's confidence thresholds can be overridden, which is the sort of
+question that finds them.
 
 **`dispersion_penalty` did nothing.** `config/macro_scoring.yaml` set it to 0.35 and documented
 it as "weight on disagreement between the four dimension scores". `ConfidenceSettings` declared
@@ -1847,3 +1847,47 @@ new number while the page keeps judging against the old one — the page disagre
 it describes. It now reads `e.threshold` from the rule it is drawing. Verified against a run
 whose snapshot carries 0.90: the trigger renders as fired at a confidence of 0.40, where before
 the change it would have read "did not fire".
+
+## 91. The covariance record grades the whole matrix, not one pair of it
+
+A covariance matrix is volatilities on the diagonal and correlations off it. The out-of-sample
+record (decision 63) graded the diagonal thoroughly — two portfolios, 26 year-ends — and the
+off-diagonal with a single number: the US large cap / intermediate Treasuries correlation.
+For 18 assets that is **1 of 153 pairs**. The dashboard made the gap worse by stating the rule
+as `error = mean | log(realised vol / forecast vol) |` while drawing the full 18x18 matrix
+beside it, so a reader could reasonably take the matrix to have been validated.
+
+**Now graded on both sides.** At each year-end every off-diagonal correlation is compared with
+the one realised over the next 36 months. Three figures come out: `correlation_error` over all
+153 pairs, `stock_bond_correlation_error` for that one pair as before, and `worst_pair` with
+its error, named — a mean over 153 pairs hides a near-collinear one, and that is the pair an
+optimiser chokes on. The horizons differ on purpose: correlations need a longer window to
+measure than volatilities, so 36 months against 12.
+
+**The single pair was not representative.** Measured at 2026-12-17 over year-ends 1999-2024:
+
+| Estimator | Corr error (153 pairs) | Stock-bond | Worst pair |
+|---|---|---|---|
+| ledoit_wolf | 0.22 | 0.36 | long_treasuries / reits (0.64) |
+| exponential | **0.20** | **0.30** | long_treasuries / intl_corporates (0.74) |
+| regime_conditional | 0.24 | 0.39 | short_treasuries / commodities (0.74) |
+| recent_volatility | 0.22 | 0.36 | long_treasuries / reits (0.64) |
+| regime_blend | 0.24 | 0.40 | intl_developed / long_treasuries (0.85) |
+
+Every estimator forecasts the matrix as a whole (0.20-0.24) far better than it forecasts the
+stock-bond pair (0.30-0.40), so the old column overstated the correlation error by about half.
+The ranking survives — exponential is still best — but its edge over Ledoit-Wolf is 0.02 across
+the matrix against the 0.06 the single pair suggested, which is inside the noise. The
+stock-bond pair keeps its own column because it is the one the mandate turns on, not because
+it stands for the rest. The choice of estimator does not change.
+
+**The agent is also told which pairs are tightest.** The condition number says a matrix is
+near-singular without saying where; the prompt now names the most correlated pairs under
+Ledoit-Wolf, which in December 2026 are us_large_cap / us_growth at 0.92 and
+intl_sovereigns / intl_corporates at 0.90 — the second being the proxy-sharing pair that made
+the sample and exponential estimators singular before 2008 (decision 17).
+
+**On the page:** the rule box states both rules, the record gains a `Corr` column with the
+hardest pair beneath it, and the labelled matrix says it is graded pair by pair. Runs made
+before this carry no such figures and the columns read `–`; nothing is recomputed into them,
+because the agent chose on the record it was shown.

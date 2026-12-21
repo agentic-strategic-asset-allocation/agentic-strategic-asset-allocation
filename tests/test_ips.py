@@ -92,11 +92,11 @@ def test_ips_loads_and_matches_the_paper(ips):
 
 
 def test_the_policy_is_ratified_and_both_approvals_are_recorded(ips):
-    """Decision 59. Ratified on 2026-11-09 on the basis of Prof. Glasserman's emailed answers
-    of 2026-09-25, which settled every question put to him.
+    """Decision 59. Ratified on 2026-11-09, once every open question on the document had been
+    answered.
 
     The owner approval is kept alongside it rather than overwritten (decision 56), so the
-    record shows both who approved the document and on what faculty basis it was ratified.
+    record shows both who approved the document and on what basis it was ratified.
     """
     assert ips.status == "ratified"
     assert ips.ratified_by and ips.ratified_on
@@ -126,7 +126,7 @@ def test_only_ratification_clears_the_caveat(ips):
     is not a draft but still carries the caveat."""
     payload = ips.model_dump(by_alias=True)
     ratified = type(ips).model_validate(
-        {**payload, "status": "ratified", "ratified_by": "Faculty", "ratified_on": "2026-11-09"}
+        {**payload, "status": "ratified", "ratified_by": "A reviewer", "ratified_on": "2026-11-09"}
     )
     assert ratified.needs_faculty_signoff is False
     assert ratified.is_draft is False
@@ -134,8 +134,8 @@ def test_only_ratification_clears_the_caveat(ips):
     assert ratified.approved_by == ips.approved_by, "ratifying keeps the owner approval"
 
 
-def test_benchmark_matches_the_split_faculty_chose(ips):
-    """Faculty, 2026-09-25: equity as proposed, bonds 75% Intermediate Treasuries / 25% IG.
+def test_benchmark_matches_the_chosen_split(ips):
+    """60% equity, with the bond leg split 75% Intermediate Treasuries / 25% IG corporates.
 
     All three legs sit inside the 18-asset universe, so tracking error is computed from the
     same covariance matrix the PC agents use rather than needing a 19th row.
@@ -202,8 +202,8 @@ def test_leverage_is_rejected(ips, universe):
 
 
 def test_the_policy_sets_no_weight_limits(ips, universe):
-    """Faculty, 2026-09-25: "Since the assets are really asset classes, I\'m not sure we need
-    weight limits -- why rule out the possibility of going all in on one asset class."
+    """The 18 holdings are asset classes rather than securities, so there is no concentration
+    limit to impose: going all in on one asset class is not ruled out structurally.
 
     The binding constraints are the volatility band, the drawdown limit and tracking error.
     """
@@ -233,7 +233,7 @@ def test_bounds_still_bind_if_a_future_policy_reintroduces_them(ips, universe):
 
 
 def test_rebalancing_is_calendar_only(ips):
-    """Faculty, 2026-09-25: skip drift triggers, since a trigger needs a stated remedy."""
+    """No drift trigger: a trigger needs a stated remedy, and the policy gives none."""
     assert ips.rebalancing.cadence == "quarterly"
     assert ips.rebalancing.drift_trigger_pct is None
 
@@ -244,9 +244,7 @@ def test_real_return_is_fisher_exact():
 
 
 def test_every_ips_limit_is_hard(ips, universe):
-    """Faculty, 2026-09-25, asked how strictly the pipeline should hold to the IPS limits:
-    "treat them as hard constraints". Every limit binds, the return target included.
-    """
+    """Every limit binds, the return target included: the policy has no soft limits."""
     assert ips.objectives.return_.severity == HARD
     assert ips.objectives.volatility.severity == HARD
     assert ips.objectives.max_drawdown.severity == HARD
@@ -342,10 +340,10 @@ def test_the_papers_own_portfolio_breaches_two_of_its_own_limits(ips, universe):
     Structurally the portfolio is fine, and tracking error (2.41% vs. a 6% budget) has plenty
     of room.
 
-    Resolved by faculty on 2026-09-25: "Those look like cases of bad rounding. Let's treat them
-    as hard constraints." The volatility band and the drawdown limit therefore bind on both
-    sides and on the backtest as well as ex-ante, and we accept that the paper's own published
-    figures would not clear them.
+    Resolved on 2026-09-25: the near-misses are rounding, and the limits are hard regardless.
+    The volatility band and the drawdown limit therefore bind on both sides and on the
+    backtest as well as ex-ante, and we accept that the paper's own published figures would
+    not clear them.
 
     Two limits are breached, and both disqualify: the paper's portfolio is below the volatility
     floor and past the drawdown limit. The third, its 4.37% real return against

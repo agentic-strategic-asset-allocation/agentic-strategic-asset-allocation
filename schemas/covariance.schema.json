@@ -163,12 +163,25 @@
     },
     "EstimatorValidation": {
       "additionalProperties": false,
-      "description": "One estimator's forecasts checked against what followed (decision 63).\n\nAt each year-end the estimator is fitted on data to that date only; its volatility forecast\nfor the IPS benchmark and for equal weight is compared with the volatility realised over the\nnext 12 months, and its stock-bond correlation with the one realised over the next 36.",
+      "description": "One estimator's forecasts checked against what followed (decision 63).\n\nAt each year-end the estimator is fitted on data to that date only; its volatility forecast\nfor the IPS benchmark and for equal weight is compared with the volatility realised over the\nnext 12 months, and its correlations with those realised over the next 36 -- across the\nwhole matrix, and for the stock-bond pair on its own.",
       "properties": {
         "abs_log_error": {
           "minimum": 0.0,
           "title": "Abs Log Error",
           "type": "number"
+        },
+        "correlation_error": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Correlation Error"
         },
         "method": {
           "$ref": "#/$defs/CovarianceMethod"
@@ -190,6 +203,31 @@
           ],
           "default": null,
           "title": "Stock Bond Correlation Error"
+        },
+        "worst_pair": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Worst Pair"
+        },
+        "worst_pair_error": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Worst Pair Error"
         },
         "years": {
           "minimum": 1,
@@ -277,7 +315,7 @@
           "title": "Report Path"
         },
         "schema_version": {
-          "default": "5.6.0",
+          "default": "5.7.0",
           "title": "Schema Version",
           "type": "string"
         },

@@ -77,16 +77,30 @@ Reading it:
 The test above ranks estimators against each other. `validate_estimators` asks of each one
 whether its forecasts came true: at every year-end it is fitted on data to that date only, its
 volatility forecast for the IPS benchmark and equal weight is compared with the volatility
-realised over the next 12 months, and its US large cap / intermediate Treasuries correlation
-with the one realised over the next 36. As of 2026-10-01, year-ends 1999-2024:
+realised over the next 12 months, and its correlations with those realised over the next 36.
 
-| Estimator | Years | Realised / forecast (benchmark) | Mean abs log error | Stock-bond correlation error |
-|---|---|---|---|---|
-| ledoit_wolf | 26 | 0.83 | 0.380 | 0.36 |
-| exponential (60m) | 26 | 0.83 | 0.385 | 0.30 |
-| regime_conditional | 22 | 0.91 | 0.369 | 0.43 |
-| recent_volatility (6m) | 26 | 0.82 | **0.346** | 0.36 |
-| regime_blend | 26 | 0.86 | 0.356 | 0.42 |
+A covariance matrix is volatilities on the diagonal and correlations off it, and each side is
+graded on its own (decision 91). *Corr error* is the mean absolute error over **all 153**
+off-diagonal pairs; *stock-bond* is the same for the US large cap / intermediate Treasuries
+pair alone, the single number that most moves the benchmark and risk parity. *Worst pair* is
+the pair that came out hardest most often, because a mean over 153 pairs hides a near-collinear
+one and that is the pair an optimiser chokes on. As of 2026-12-17, year-ends 1999-2024:
+
+| Estimator | Years | Realised / forecast | Mean abs log error | Corr error | Stock-bond | Worst pair |
+|---|---|---|---|---|---|---|
+| ledoit_wolf | 26 | 0.83 | 0.380 | 0.22 | 0.36 | long_treasuries / reits (0.64) |
+| exponential (60m) | 26 | 0.83 | 0.385 | **0.20** | **0.30** | long_treasuries / intl_corporates (0.74) |
+| regime_conditional | 22 | 0.90 | 0.365 | 0.24 | 0.39 | short_treasuries / commodities (0.74) |
+| recent_volatility (6m) | 26 | 0.82 | **0.346** | 0.22 | 0.36 | long_treasuries / reits (0.64) |
+| regime_blend | 26 | 0.86 | 0.356 | 0.24 | 0.40 | intl_developed / long_treasuries (0.85) |
+
+**The single pair was not representative.** Every estimator forecasts the matrix as a whole
+(0.20-0.24) far better than it forecasts the stock-bond pair (0.30-0.40), so reading the old
+single-pair column as "the correlation error" overstated it by about half. The ranking
+survives -- exponential is still best on correlations -- but its edge over Ledoit-Wolf is 0.02
+across the matrix rather than the 0.06 the one pair suggested, which is well inside the noise.
+The stock-bond pair keeps its own column because it is the one the mandate turns on, not
+because it stands for the rest.
 
 (The record fits the blend with a neutral 0.5 confidence on the label current at each year-end
 and no recession override, since the macro agent's figures are not on record for past dates.
@@ -94,10 +108,12 @@ Recent volatility's half-life was chosen on this record: 3, 6, 9, 12 and 24 mont
 0.370, 0.346, 0.351, 0.358 and 0.370.)
 
 The three original estimators forecast more benchmark risk than followed, by about a fifth at the median, because
-the long windows include 2008 and 2020 (the caveat below). The exponential estimator tracks the
-stock-bond correlation best -- the full-history estimate sat at -0.02 to -0.17 throughout,
-against realised -0.4 in the 2000s-2010s and +0.5 to +0.7 after 2020 -- and the
-regime-conditional one is least biased on volatility. No estimator dominates, which is why the
+the long windows include 2008 and 2020 (the caveat below). The exponential estimator tracks
+correlations best on both measures -- the full-history stock-bond estimate sat at -0.02 to
+-0.17 throughout, against realised -0.4 in the 2000s-2010s and +0.5 to +0.7 after 2020 -- and
+the regime-conditional one is least biased on volatility. Every estimator's worst pair involves
+long Treasuries, commodities or REITs: the assets whose relationship with the rest has moved
+most since 1993. No estimator dominates, which is why the
 choice is the covariance agent's (`agents/covariance/`), made against this record and the macro
 regime, with Ledoit-Wolf the `--no-llm` default. The record is written into `covariance.json`
 (`validation`) and `reports/covariance.md`.

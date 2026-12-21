@@ -164,9 +164,9 @@ const AG = {
       terms: [['final', 'the judged expected return written to cma.json for that asset class'], ['min_m r_m, max_m r_m', 'the lowest and highest of the seven candidate forecasts for that asset'], ['∈', 'is contained in — a contract rejects the judgment outright if it falls outside, and the agent is asked again']]}},
   covariance: {name: 'Covariance agent', kind: 'llm', arch: 'covariance',
     how: ['Five estimators are fitted and scored on 26 years of out-of-sample volatility forecasts.', 'The LLM picks one for the current regime and says what would change its mind.', 'It can only choose among the five validated matrices.'],
-    formula: {expr: 'error = mean | log(realised vol / forecast vol) |',
-      says: 'Each estimator is refitted at every year-end on data up to that date only, then graded on the volatility it forecast for the next twelve months. Taking logs makes forecasting double the risk and half the risk equally wrong.',
-      terms: [['forecast vol', 'the volatility the estimator predicted for the benchmark and for equal weight, fitted without seeing the outcome'], ['realised vol', 'the volatility those portfolios actually delivered over the following 12 months'], ['log(ratio)', 'the log turns a ratio into a symmetric error: 2× and 0.5× both score 0.69'], ['mean | · |', 'averaged over 26 year-ends — lower is better, but see the choice table: the five estimators finish within a few hundredths, so stability breaks the tie']]}},
+    formula: {expr: 'vol error = mean | log(realised σ / forecast σ) |\ncorr error = mean | realised ρ_ij − forecast ρ_ij |',
+      says: 'A covariance matrix is volatilities on the diagonal and correlations off it, and each is graded on its own. Every estimator is refitted at each year-end on data up to that date only; its volatility forecast is checked against the next 12 months, and all 153 of its correlations against the next 36.',
+      terms: [['forecast σ', 'the volatility the estimator predicted for the benchmark and for equal weight, fitted without seeing the outcome'], ['realised σ', 'the volatility those portfolios actually delivered over the following 12 months'], ['log(ratio)', 'the log turns a ratio into a symmetric error: 2× and 0.5× both score 0.69'], ['ρ_ij', 'the correlation between assets i and j — one of the 153 off-diagonal pairs in an 18×18 matrix. Correlations need a longer window to measure than volatilities, which is why they are graded over 36 months rather than 12'], ['mean | · |', 'averaged over 26 year-ends — lower is better, but the five estimators finish within a few hundredths on volatility, so stability breaks the tie']]}},
   pc: {name: 'Portfolio agents', kind: 'llm', arch: 'pc',
     how: ['A script builds each agent’s portfolio with its method, tuning one parameter toward the 8–12% volatility band where it has one.', 'Each LLM agent argues for its portfolio: what it assumes and where it is vulnerable.', 'The agent cannot change its weights; only a revision after peer review can.'],
     formula: {expr: 'w_k = method_k(CMAs, Σ)',
@@ -640,13 +640,14 @@ function covEvidence(compact = false) {
       <th scope="row">${esc(covName(v.method))}${pick ? '<span class="tag">chosen</span>' : ''}</th>
       <td title="rank ${rank[v.method]} of ${val.length} on forecast error">${f(v.abs_log_error, 3)}<i class="rk">#${rank[v.method]}</i></td>
       <td title="1.00 would be unbiased; below 1 the estimator forecast more risk than arrived">${f(v.realised_to_forecast, 2)}</td>
+      <td title="${v.worst_pair ? `mean over all 153 pairs; the hardest was ${esc(short(v.worst_pair.split(' / ')[0]))} and ${esc(short(v.worst_pair.split(' / ')[1]))}, off by ${f(v.worst_pair_error, 2)}` : ''}">${f(v.correlation_error, 2)}${v.worst_pair ? `<i class="rk sub">worst ${esc(short(v.worst_pair.split(' / ')[0]))}·${esc(short(v.worst_pair.split(' / ')[1]))} ${f(v.worst_pair_error, 2)}</i>` : ''}</td>
       <td>${f(v.stock_bond_correlation_error, 2)}</td>
       <td>${num(e.months) ? e.months : '–'}</td>
       <td title="${num(e.condition_number) ? `${Math.round(e.condition_number).toLocaleString()} — the ratio of the largest to the smallest eigenvalue` : ''}">${num(e.condition_number) ? `${Math.round(e.condition_number).toLocaleString()}<div class="cbar"><i style="width:${100 * Math.sqrt(e.condition_number / condMax)}%;background:${e.condition_number > 4 * Math.min(...conds) ? 'var(--orange)' : 'var(--teal)'}"></i></div>` : '–'}</td>
     </tr>`; };
   const best = ranked[0];
   return `<div class="tblwrap"><table class="tbl cov">
-      <thead><tr><th>Estimator</th><th title="mean |log(realised / forecast)| over 26 year-ends — lower is better">Error ↓</th><th title="median realised / forecast volatility over the next 12 months">Real / fcast</th><th title="mean absolute error of the US large-cap vs intermediate-Treasury correlation">Stock-bond ↓</th><th title="months of history the matrix is fitted on — more is steadier">Months ↑</th><th title="largest eigenvalue over smallest — lower is a steadier matrix to invert">Conditioning ↓</th></tr></thead>
+      <thead><tr><th>Estimator</th><th title="mean |log(realised / forecast)| over 26 year-ends — lower is better">Error ↓</th><th title="median realised / forecast volatility over the next 12 months">Real / fcast</th><th title="mean absolute error over all 153 off-diagonal correlations, against the next 36 months, with the hardest single pair beside it">Corr ↓</th><th title="the same for the US large-cap vs intermediate-Treasury pair alone — the pair the mandate turns on, and a harder one than most">Stock-bond ↓</th><th title="months of history the matrix is fitted on — more is steadier">Months ↑</th><th title="largest eigenvalue over smallest — lower is a steadier matrix to invert">Conditioning ↓</th></tr></thead>
       <tbody>${val.map(row).join('')}</tbody></table></div>
     <div class="callout"><b>Why the chosen estimator is not the lowest error.</b>
       <p>The five finish within ${f(spread, 3)} of each other${num(spread) ? ` (${f(lo, 3)} to ${f(hi, 3)})` : ''} — a few hundredths over 26 year-ends, which is not a real difference, and every one of them forecast more risk than arrived. Error alone therefore does not pick a winner, and the agent's instruction is to fall back on <b>stability</b> when it does not.</p>
@@ -661,6 +662,7 @@ function corrMatrix() {
   const cv = S.b.covariance;
   if (!cv?.corr?.length) return '<p class="note">No risk model in this run.</p>';
   const a = cv.assets, C = cv.corr, n = a.length;
+  const vrec = (cv.validation || []).find(v => v.method === cv.method);
   const col = x => x >= 0 ? `color-mix(in srgb, var(--teal) ${Math.round(96 * x)}%, var(--card))` : `color-mix(in srgb, var(--orange) ${Math.round(96 * -x)}%, var(--card))`;
   const head = a.map((id, j) => `<span class="vh" style="--g:${GC[S.groupOf[id]]}" title="${esc(short(id))}">${esc(short(id))}</span>`).join('');
   const body = a.map((id, i) => `<span class="lab" style="--g:${GC[S.groupOf[id]]}" title="${esc(short(id))}">${esc(short(id))}</span>` +
@@ -673,6 +675,7 @@ function corrMatrix() {
   const list = (items, note) => `<div class="file"><span class="fn">${esc(note)}</span>${rows(items.map(([u, v, x]) => [`${short(u)} · ${short(v)}`, x, x >= 0 ? 'var(--teal)' : 'var(--orange)']), {max: 1, d: 2, unit: ''})}</div>`;
   return `<div class="tblwrap"><div class="mx corr" style="grid-template-columns:120px repeat(${n},minmax(26px,1fr));min-width:${120 + 30 * n}px"><span></span>${head}${body}</div></div>
     <p class="fx" style="margin:8px 0 14px"><span style="color:var(--teal)">■</span> move together · <span style="color:var(--orange)">■</span> move opposite · stronger colour is a stronger relationship. Hover any cell for the pair and its figure. Under the ${esc(covName(cv.method))} estimator${num(cv.shrinkage) ? `, shrinkage ${f(cv.shrinkage, 3)}` : ''}.</p>
+    ${num(vrec?.correlation_error) ? `<p class="note" style="margin:-6px 0 14px">Every one of these ${n * (n - 1) / 2} pairs is graded out of sample, not just the stock-bond pair: this estimator's correlations were off by ${f(vrec.correlation_error, 2)} on average against the following 36 months${vrec.worst_pair ? `, worst on ${esc(short(vrec.worst_pair.split(' / ')[0]))} and ${esc(short(vrec.worst_pair.split(' / ')[1]))} at ${f(vrec.worst_pair_error, 2)}` : ''}. See the agent's own tab for the record.</p>` : ''}
     <div class="files two">${list(pairs.slice(0, 6), 'Most alike — these diversify each other least')}${list(pairs.slice(-6).reverse(), 'Least alike — these do the diversifying')}</div>`;
 }
 

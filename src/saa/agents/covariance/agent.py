@@ -124,6 +124,19 @@ def _correlation(body: CovarianceBody, a: str, b: str) -> float | None:
     return float(m[i, j] / np.sqrt(m[i, i] * m[j, j]))
 
 
+def _tightest_pairs(body: CovarianceBody, n: int = 4) -> str:
+    """The most correlated pairs, named. The condition number already tells the agent that
+    something in the matrix is near-collinear; it cannot tell it what, and the pair is the
+    thing to reason about -- two of our 18 share a proxy fund before 2007 (decision 17)."""
+    m = np.asarray(body.matrix)
+    sd = np.sqrt(np.diag(m))
+    corr = m / np.outer(sd, sd)
+    ids = body.asset_ids
+    pairs = [(corr[i, j], ids[i], ids[j]) for i in range(len(ids)) for j in range(i + 1, len(ids))]
+    pairs.sort(reverse=True)
+    return ", ".join(f"{a} / {b} {c:+.2f}" for c, a, b in pairs[:n])
+
+
 def _volatility(body: CovarianceBody, weights: pd.Series) -> float:
     w = weights.reindex(body.asset_ids).fillna(0.0).to_numpy(dtype=float)
     return 100 * float(np.sqrt(max(float(w @ np.asarray(body.matrix) @ w), 0.0)))
@@ -208,6 +221,13 @@ Governing IPS status: {ips_status}
 
 ## Annualised volatility by estimator (%)
 {chr(10).join(vols)}
+
+## Most correlated pairs, under {DEFAULT.value}
+{_tightest_pairs(estimates[DEFAULT].body)}
+
+These are where diversification is thinnest and what drives the condition number. A pair near
+1.0 is two assets an optimiser cannot tell apart, and it will take large offsetting positions
+in them unless the estimator shrinks them together.
 
 {render_validation(record)}
 Choose one of: {", ".join(m.value for m in eligible)}.

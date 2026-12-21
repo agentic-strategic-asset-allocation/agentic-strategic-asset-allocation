@@ -48,7 +48,7 @@ No candidate is forced into the IPS. The IPS binds on the CIO's recommendation (
 the paper; the CRO reports each candidate's breaches, the six-dimension score and the vote
 weigh them, and the CIO's ensembles are built to comply.
 
-What the skill does instead follows the professor's suggestion: where a method has a **genuine
+What the skill does instead: where a method has a **genuine
 parameter** — one the literature itself varies — and its portfolio falls outside the 8-12%
 volatility band, the parameter is turned toward the band, to the band edge or as far as the
 parameter goes. Bisection on portfolio volatility finds the value.

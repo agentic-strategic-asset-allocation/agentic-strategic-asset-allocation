@@ -50,13 +50,23 @@ the evidence say so (decision 63).
   the 8% floor the CIO's repair has to make up the gap, and a large repair disqualifies an
   ensemble (decision 64).
 - **Volatility by estimator** for the assets where the choice matters most.
-- **The out-of-sample record**, fitted at each year-end on data to that date only:
+- **The most correlated pairs** under Ledoit-Wolf. This is where diversification is thinnest
+  and what drives the condition number; the number alone cannot tell you which pair it is.
+- **The out-of-sample record**, fitted at each year-end on data to that date only. The matrix
+  has two halves and each is graded separately -- volatilities on the diagonal, correlations
+  off it:
   - *realised / forecast* for the benchmark's volatility over the next 12 months (1.0 unbiased;
     below 1 the estimator forecast too much risk, which tightens the 8% floor's effect);
   - *error*, the mean |log(realised / forecast)| over the benchmark and equal weight;
-  - *stock-bond error*, how far the estimator's stock-bond correlation was from the next 36
-    months'. That correlation decides how much a bond allocation diversifies equity risk, and
-    it changed sign after 2020.
+  - *corr error*, the mean absolute error over every off-diagonal pair -- all 153 of them --
+    against the correlations realised over the next 36 months. Correlations need a longer
+    window to measure than volatilities, which is why the horizon differs;
+  - *stock-bond error*, the same for that one pair. It decides how much a bond allocation
+    diversifies equity risk and it changed sign after 2020, so it is reported on its own as
+    well as inside the matrix-wide figure. Expect it to be the worse of the two: it is a hard
+    pair, not a representative one;
+  - *worst pair*, the pair that came out hardest most often, named. A mean over 153 pairs
+    hides a near-collinear one, and that is the pair an optimiser chokes on.
 
 ## How to decide
 

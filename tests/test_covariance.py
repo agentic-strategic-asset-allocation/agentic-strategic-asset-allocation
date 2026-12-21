@@ -274,6 +274,44 @@ def test_validation_scores_every_estimator_out_of_sample(store, tmp_config):
     assert lw.years == 2024 - 1999 + 1
 
 
+def test_the_record_grades_every_correlation_and_not_one_pair(store, tmp_config):
+    """Volatility is the diagonal; this is the other half. All 153 off-diagonal pairs are
+    graded against the correlations realised over the next 36 months (decision 91)."""
+    dates = pd.date_range("1994-01-31", "2026-07-31", freq="ME")
+    records = validate_estimators(
+        store,
+        as_of="2026-09-15",
+        benchmark=benchmark_weights(tmp_config),
+        regime_labels=regime_labels(dates),
+    )
+    for r in records:
+        assert r.correlation_error is not None and 0.0 <= r.correlation_error <= 2.0
+        # A mean over every pair cannot exceed the worst of them, and the worst is named so a
+        # near-collinear pair is not averaged away.
+        assert r.worst_pair_error is not None and r.worst_pair_error >= r.correlation_error
+        assert r.worst_pair and " / " in r.worst_pair
+        left, right = r.worst_pair.split(" / ")
+        assert left != right
+        known = {a.id for a in tmp_config.universe.assets}
+        for asset in (left, right):
+            assert asset in known, asset
+
+
+def test_the_matrix_wide_error_is_not_the_stock_bond_error(store, tmp_config):
+    """They are different measures and the record must not quietly report one as the other:
+    on real data the single pair runs well above the matrix (0.36 against 0.22)."""
+    dates = pd.date_range("1994-01-31", "2026-07-31", freq="ME")
+    records = validate_estimators(
+        store,
+        as_of="2026-09-15",
+        benchmark=benchmark_weights(tmp_config),
+        regime_labels=regime_labels(dates),
+    )
+    assert any(abs(r.correlation_error - r.stock_bond_correlation_error) > 1e-6 for r in records), (
+        "every estimator reported the same figure for both, so one of them is not being computed"
+    )
+
+
 def test_validation_uses_only_data_known_at_each_year_end(store, tmp_config):
     """A cutoff in 2010 can score only year-ends whose next 12 months precede it."""
     records = validate_estimators(

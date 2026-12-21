@@ -34,7 +34,7 @@ from typing import Generic, TypeVar
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 # Bump the minor version for additive changes, the major for anything that breaks a reader.
-SCHEMA_VERSION = "5.6.0"
+SCHEMA_VERSION = "5.7.0"
 
 # Weights come out of optimisers as floats; compare with a tolerance.
 WEIGHT_SUM_TOL = 1e-6
@@ -110,8 +110,8 @@ class Header(Contract):
     provenance: dict[str, DatasetVersion] = Field(default_factory=dict)
     inputs: list[InputRef] = Field(default_factory=list)
 
-    # Which policy governed this output. `ips_status` is "draft" or "owner_approved" until
-    # faculty ratify the document, and agents are expected to say which in their narrative.
+    # Which policy governed this output. `ips_status` is "draft" or "owner_approved" until the
+    # document is ratified, and agents are expected to say which in their narrative.
     ips_version: float
     ips_status: str
 
