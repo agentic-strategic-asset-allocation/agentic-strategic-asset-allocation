@@ -117,7 +117,13 @@ classification:
 # Confidence in the deterministic call, before the LLM forms its own view. Starts from how
 # far the dimension scores sit from the thresholds they were tested against, then is reduced
 # when dimensions disagree or when indicators are missing.
+#
+# The base confidence splits between two terms: how far the growth score sits past the nearest
+# classification threshold, and how much the four dimensions agree with one another.
+# `dispersion_penalty` is the weight on the second, and the margin carries `1 - dispersion_penalty`.
+# It is then scaled down for missing indicators, and again if the regime label only just changed.
 confidence:
   margin_full: 0.30 # distance past a threshold that counts as unambiguous
-  dispersion_penalty: 0.35 # weight on disagreement between the four dimension scores
+  dispersion_penalty: 0.35 # weight on agreement between the four dimension scores
   coverage_penalty: 0.50 # weight on the share of configured indicators that had no data
+  regime_change_penalty: 0.15 # cut when the label differs from last month's

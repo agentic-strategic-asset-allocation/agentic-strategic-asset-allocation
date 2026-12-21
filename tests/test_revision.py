@@ -106,10 +106,18 @@ def test_the_schema_offers_only_this_runs_assets_and_reviewers():
 # --------------------------------------------------------------------------------- the stage
 @pytest.fixture(scope="module")
 def voted_run(config, tmp_path_factory):
-    """Proposals, CRO reports, reviews and the vote: ready for the shortlist to revise."""
+    """Proposals, CRO reports, reviews and the vote: ready for the shortlist to revise.
+
+    The band is fixed at 8-12 rather than read from `config/ips.yaml`. These tests are about
+    what a revision does — that a lever creating a new breach is shown once — and that needs a
+    band the untuned portfolios sit outside of. Reading the live policy tied them to a number
+    governance is free to change, and moving it by one point took them out.
+    """
+    from tests.conftest import with_band
+
     root = tmp_path_factory.mktemp("revision")
     cfg = dataclasses.replace(
-        config,
+        with_band(config, 8.0, 12.0),
         settings=config.settings.model_copy(
             update={"data_dir": root / "data", "runs_dir": root / "runs"}
         ),

@@ -1793,3 +1793,57 @@ agent, and the half a reader cannot infer — so `Reviews written` sits beside i
 been less markup than thirty polygons, but the arc colour varies with the review's score and
 `context-stroke` is the only way a shared marker can follow it. Drawing the triangle per link
 costs about fifteen characters each and has no browser question attached.
+
+## 89. A policy edit reddens two tests, not ten, and both of them mean something
+
+Faculty review, 2026-12-21: "on updating the IPS, ideally the tests should not fail." Moving
+the volatility band from 8-12% to 7-11% failed ten tests across seven files. Only two of them
+were about the policy. The other eight were testing something else entirely and happened to
+need a portfolio outside the band to do it — a tuned parameter, a repaired blend, a lever that
+creates a breach, a researcher dropping a library method that duplicates a registry one. They
+were not guarding the policy; they were hostages of it, and they buried the two that were.
+
+**Two kinds of test, told apart by what they are asking.**
+
+- *What does the live policy say?* Reads `config/ips.yaml`, through the `band` fixture or
+  directly. `tests/test_explorer.py::test_static_bundle_reads_limits_from_the_ips` compares the
+  bundle against the loaded IPS rather than against 8.0 — which is what its name always claimed.
+- *What does this machinery do when a portfolio is outside the band?* Names the band it needs,
+  with `tests.conftest.with_band(config, 8.0, 12.0)`. Nothing is tuned unless the band excludes
+  the untuned portfolio, so a tuning test that reads the policy is asserting nothing the day the
+  policy moves past it. Saying `with_band` out loud also documents the precondition, which
+  reading the live file hid.
+
+`tests/test_ips.py` stays pinned and is the only file meant to fail. Its two assertions carry
+messages naming what to update and reminding the reader to raise `version:` in the same edit
+(decision 81). Its module docstring says the rest: if a policy edit reddens a test anywhere
+else, that test is pinning a number it should be reading.
+
+**Measured:** 7-11% now fails 2 tests, down from 10 across 7 files. At the ratified 8-12% the
+suite is 660 passing.
+
+## 90. The confidence knobs are all real, and the dashboard reads the policy's own thresholds
+
+Two places where a configured number was ignored in favour of a literal. Both were found by
+answering a faculty question about where the macro agent's confidence thresholds can be
+overridden, which is the sort of question that finds them.
+
+**`dispersion_penalty` did nothing.** `config/macro_scoring.yaml` set it to 0.35 and documented
+it as "weight on disagreement between the four dimension scores". `ConfidenceSettings` declared
+it. No code read it: `_confidence` wrote `base = 0.5 * margin + 0.5 * agreement`. Anyone tuning
+the file would have changed the number, re-run, seen no difference and drawn the wrong
+conclusion about the scorer. Wiring it to the configured 0.35 moves the deterministic
+confidence by 0.072 on average and 0.144 at most over 383 months, and changes **no** regime
+label — verified by scoring the same lake at both weightings. That is the right shape: the
+rules classify, confidence only describes how clear-cut the call was.
+
+The regime-change haircut was a literal 0.85 in the same function and is now
+`regime_change_penalty: 0.15`, at the value it already had, so no number moved.
+
+**The dashboard hard-coded the escalation thresholds.** `showcase.js` tested
+`confidence_score < 0.40` and `composite < 0.30` while rendering the real threshold beside
+them from `policy.json`, which carries it. Edit `config/ips.yaml` and the pipeline honours the
+new number while the page keeps judging against the old one — the page disagreeing with the run
+it describes. It now reads `e.threshold` from the rule it is drawing. Verified against a run
+whose snapshot carries 0.90: the trigger renders as fired at a confidence of 0.40, where before
+the change it would have read "did not fire".

@@ -170,12 +170,16 @@ uv run saa-run --as-of 2026-12-31 --run-id december-2026-new-band
 the version alone and the page will show the new file as though the old run had been judged by
 it, with nothing to say they differ.
 
-**Tests are pinned to the ratified values** and fail as soon as you edit the file. Moving the
-band to 7–11% fails ten of them, across seven files: `test_ips.py` (2), `test_cio.py` (2),
-`test_cma_judge.py` (2), `test_risk.py`, `test_explorer.py`, `test_revision.py` and
-`test_pc_roster.py`. That is deliberate — `docs/ips.md` records that relaxing a limit has to
-change a test that says why. Fix them in the same commit as the policy change, and say in the
-test what the new limit is for.
+**Two tests will fail, and only two.** Both are in `tests/test_ips.py`, and both are meant to:
+they assert the figures the paper states, so a limit that no longer matches the paper has to be
+argued for rather than quietly changed. Their failure messages say what to update. `docs/ips.md`
+is where the reason goes.
+
+Nothing else should break. Every other test reads the band from `config/ips.yaml` through the
+`band` fixture, or names the band it needs with `tests.conftest.with_band` when it is testing
+behaviour that only happens outside the band — tuning, a repair, a lever that creates a breach.
+If a policy edit reddens a test anywhere else, that test is pinning a number it should be
+reading; fix it there rather than reverting the policy.
 
 **What a changed limit does and does not reach.** The CRO and the CIO re-judge every candidate
 against the new file. The portfolio agents' weights do not move: a method's optimiser has no

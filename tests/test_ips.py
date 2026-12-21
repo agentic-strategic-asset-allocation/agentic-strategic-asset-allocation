@@ -1,3 +1,15 @@
+"""The policy itself: that `config/ips.yaml` holds the figures the paper states, and that
+`check_compliance` reads them correctly.
+
+**This file is the one that is meant to fail when the policy changes.** Editing a limit is a
+governance act, and two tests here will go red on it by design: they assert the paper's own
+numbers, so a limit that no longer matches the paper has to be argued for in writing. Every
+other test derives the band from `config/ips.yaml`, or names the band it needs with
+`tests.conftest.with_band` when it is testing behaviour that only happens outside the band.
+If a policy edit breaks a test anywhere else, that test should be reading the policy and is
+not; fix it there rather than restoring the number here.
+"""
+
 import pytest
 from pydantic import ValidationError
 
@@ -68,7 +80,12 @@ def rules(report):
 def test_ips_loads_and_matches_the_paper(ips):
     assert ips.objectives.return_.min_pct == 3.0
     assert not hasattr(ips.objectives.return_, "max_pct"), "a floor only (decision 41)"
-    assert (ips.objectives.volatility.min_pct, ips.objectives.volatility.max_pct) == (8.0, 12.0)
+    assert (ips.objectives.volatility.min_pct, ips.objectives.volatility.max_pct) == (8.0, 12.0), (
+        "The volatility band no longer matches the paper's 8-12%. This test is the tripwire for "
+        "that, so update it here together with the reason in docs/ips.md and config/ips.yaml's "
+        "provenance tag -- and raise `version:` in the same edit, or the dashboard will show old "
+        "runs as though they had been judged by the new policy."
+    )
     assert ips.objectives.max_drawdown.limit_pct == -25.0
     assert ips.active_risk.tracking_error.max_ex_ante_pct == 6.0
     assert ips.objectives.cma_horizon_years == 3
@@ -339,7 +356,11 @@ def test_the_papers_own_portfolio_breaches_two_of_its_own_limits(ips, universe):
     because relaxing any of the three should have to change a test that says why.
     """
     report = check_compliance(normalised(PAPER_PORTFOLIO), PAPER_METRICS, ips, universe)
-    assert rules(report) == {"objectives.volatility", "objectives.max_drawdown"}
+    assert rules(report) == {"objectives.volatility", "objectives.max_drawdown"}, (
+        "Which of its own limits the paper's portfolio breaches has changed, which means a "
+        "limit moved. That is the point of this test: say why in docs/ips.md and update the "
+        "docstring above, which is the clearest statement of what the CRO enforces."
+    )
     assert {v.rule for v in report.hard} == {
         "objectives.volatility",
         "objectives.max_drawdown",

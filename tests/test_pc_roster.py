@@ -159,6 +159,12 @@ def test_when_every_library_method_is_spanned_the_default_stays_and_says_so(tmp_
 
 
 def test_researcher_runs_the_method_the_model_chose(tmp_config):
+    # An explicit band: the researcher drops a library method that duplicates a registry
+    # portfolio, and which portfolios the registry produces depends on where the band tuned
+    # them. Under the live policy this test asserted a choice the policy had made for it.
+    from tests.conftest import with_band
+
+    tmp_config = with_band(tmp_config, 8.0, 12.0)
     stage = stage_inputs(tmp_config)
     registry, _ = build_candidates(stage, tmp_config)
     llm = LlmClient(FakeAnthropic([research_payload(method_id="mean_downside_risk")]))

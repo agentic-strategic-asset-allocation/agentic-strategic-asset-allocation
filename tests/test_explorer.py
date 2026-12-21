@@ -79,9 +79,10 @@ def test_the_signature_changes_when_a_run_is_written(runs):
     assert signature(runs) != before
 
 
-def test_static_bundle_reads_limits_from_the_ips():
+def test_static_bundle_reads_limits_from_the_ips(config):
     s = static_bundle()
-    assert s["ips"]["vol_min_pct"] == 8.0 and s["ips"]["te_max_pct"] == 6.0
+    assert s["ips"]["vol_min_pct"] == config.ips.objectives.volatility.min_pct
+    assert s["ips"]["te_max_pct"] == config.ips.active_risk.tracking_error.max_ex_ante_pct
     assert len(s["architecture"]["stages"]) == 6
     roles = [a["role"] for st in s["architecture"]["stages"] for a in st["agents"] if a["doc"]]
     assert all(roles), "every LLM agent's role is read from its AGENT.md"

@@ -449,8 +449,11 @@ function reviewRing(ev, size = 300) {
       `<polygon class="rvhead" points="${tx},${ty} ${ex - ly1 * HALF},${ey + lx1 * HALF} ${ex + ly1 * HALF},${ey - lx1 * HALF}" fill="${col}"/></g>`; }).join('');
   const marks = ids.map(id => { const q = P[id], ly = slot[id], lx = q.right ? cx + R + LEAD : cx - R - LEAD;
     const lead = `<path d="M${q.x + (q.right ? 7 : -7)},${q.y} C${lx + (q.right ? -8 : 8)},${q.y} ${lx + (q.right ? -8 : 8)},${ly} ${lx},${ly}" stroke="var(--line)" stroke-width="1" fill="none"/>`;
-    // The transparent disc is the hit target: a 6px dot is too small to hover reliably.
-    return `${lead}<g class="rvnode" data-agent="${esc(id)}"><title>${esc(names[id])}</title>` +
+    // The transparent disc is the hit target: a 6px dot is too small to hover reliably. No
+    // `<title>` on the node: the tooltip it raises sits over the middle of the ring and hides
+    // the very links the hover just isolated, and the name is already bolded in the margin.
+    // `aria-label` keeps it for a screen reader, which `tipFor` would otherwise have set.
+    return `${lead}<g class="rvnode" data-agent="${esc(id)}" aria-label="${esc(names[id])}">` +
       `<circle cx="${q.x}" cy="${q.y}" r="11" fill="transparent"/>` +
       `<circle class="rvdot" cx="${q.x}" cy="${q.y}" r="6" fill="${FAM[famOf(id)] || 'var(--grey)'}" stroke="var(--card)" stroke-width="2"/></g>` +
       `<text class="rvlabel" data-agent="${esc(id)}" x="${lx + (q.right ? 4 : -4)}" y="${ly + fs / 3}" text-anchor="${q.right ? 'start' : 'end'}" font-size="${fs}">${esc(names[id])}</text>`; }).join('');
@@ -720,7 +723,7 @@ function dumbbells(ev) {
   return (kept.length ? `<p class="note" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${kept.map(i => av(i)).join('')} kept their portfolios (under 0.5% moved).</p>` : '') + sl.map(i => { const c = ev.byId[i], a = c.proposal.weights, z = c.revised.weights, keys = Object.keys({...a, ...z}).sort((x, y) => Math.abs((z[y] || 0) - (a[y] || 0)) - Math.abs((z[x] || 0) - (a[x] || 0))).slice(0, 4);
     const mx = Math.max(...keys.map(k => Math.max(a[k] || 0, z[k] || 0)), 0.01);
     return `<p style="font-size:13px;font-weight:600;margin:10px 0 4px;display:flex;gap:8px;align-items:center">${av(i)} ${esc(mname(i))} <span class="fx">${pct(moved(i), 1)} moved</span></p><div class="dumb">${keys.map(k => { const x0 = 100 * (a[k] || 0) / mx, x1 = 100 * (z[k] || 0) / mx;
-      return `<div class="db"><span>${esc(short(k))}</span><div class="t"><s style="left:${Math.min(x0, x1)}%;width:${Math.abs(x1 - x0)}%;background:${x1 > x0 ? 'var(--green)' : 'var(--red)'}"></s><i style="left:${x0}%;background:var(--grey)"></i><i style="left:${x1}%;background:var(--orange)"></i></div><span class="v" style="text-align:right;font-size:12px;color:var(--soft)">${sgn(100 * ((z[k] || 0) - (a[k] || 0)), 1)}</span></div>`; }).join('')}</div>`; }).join('') + '<p class="fx" style="margin-top:6px">● grey before review · ● orange after</p>';
+      return `<div class="db"><span>${esc(short(k))}</span><div class="t"><s style="left:${Math.min(x0, x1)}%;width:${Math.abs(x1 - x0)}%;background:${x1 > x0 ? 'var(--green)' : 'var(--red)'}"></s><i style="left:${x0}%;background:var(--grey)"></i><i style="left:${x1}%;background:var(--orange)"></i></div><span class="v" style="text-align:right;font-size:12px;color:var(--soft)">${sgn(100 * ((z[k] || 0) - (a[k] || 0)), 1)}</span></div>`; }).join('')}</div>`; }).join('') + '<p class="fx" style="margin-top:6px"><span style="color:var(--grey)">●</span> before review · <span style="color:var(--orange)">●</span> after</p>';
 }
 function highlight(text, spans) {
   if (!spans?.length) return esc(text);
@@ -994,9 +997,15 @@ function renderPolicy(ev) {
   if (!el) return;
   if (!pol) { el.innerHTML = '<p class="note">The policy is not in this bundle.</p>'; return; }
   const b = S.b, r = ev.result, d = b.deflator;
-  const fired = c => c === 'hard_violation_unresolved' ? !b.cio
-    : c === 'regime_confidence_below' ? num(b.macro?.confidence_score) && b.macro.confidence_score < 0.40
-    : c === 'cio_selects_below_composite' ? num(b.cio?.composite) && b.cio.composite < 0.30 : false;
+  // Thresholds come from the policy, never from a literal here: `cio/agent.py` reads them from
+  // config/ips.yaml, so a hard-coded 0.40 would keep firing on the old number the moment anyone
+  // edits the escalation rule, and the page would disagree with the run it is describing. The
+  // comparison is `<`, matching `_escalations` in that file, so a value equal to the threshold
+  // does not fire. `e` is the rule itself, which carries its own threshold.
+  const fired = e => e.condition === 'hard_violation_unresolved' ? !b.cio
+    : !num(e.threshold) ? false
+    : e.condition === 'regime_confidence_below' ? num(b.macro?.confidence_score) && b.macro.confidence_score < e.threshold
+    : e.condition === 'cio_selects_below_composite' ? num(b.cio?.composite) && b.cio.composite < e.threshold : false;
   const bw = Object.entries(pol.benchmark.weights).sort((a, z) => z[1] - a[1]);
   el.innerHTML = `
     <div class="card polcard">
@@ -1018,7 +1027,7 @@ function renderPolicy(ev) {
         <p class="note" style="margin-top:10px">Rebalanced ${esc(pol.benchmark.rebalance)}. The paper gives the 60/40 split; the bond side — 75% intermediate Treasuries, 25% investment-grade corporates — and all three legs come from the same 18-asset universe, so tracking error uses the same covariance matrix the agents do.</p>
         <p class="k" style="margin-top:14px">Rebalancing the portfolio</p><p class="note">${esc(cap(pol.rebalancing.cadence))}${pol.rebalancing.drift_trigger_pct === null ? ', with no off-cycle drift trigger: drift is corrected at the next scheduled rebalancing.' : `, or on a drift of ${pct(pol.rebalancing.drift_trigger_pct, 1)}.`}</p></div>
       <div class="card polbox"><p class="k">Escalation triggers</p><p class="note">What makes the system stop and ask a human.</p>
-        <div class="escs">${pol.escalation.map(e => { const f2 = fired(e.condition);
+        <div class="escs">${pol.escalation.map(e => { const f2 = fired(e);
           return `<div class="esc ${f2 ? 'fired' : ''}"><div><b>${esc(cap(e.condition))}</b>${num(e.threshold) ? `<span class="thr">${f(e.threshold, 2)}</span>` : ''}</div><p>${esc(e.note)}</p><p class="fx">${esc(nice(e.action))} · ${f2 ? 'fired in this run' : 'did not fire'}</p></div>`; }).join('')}</div>
         ${(b.cio?.escalations || []).length ? `<p class="note" style="margin-top:10px;color:var(--orange)">${(b.cio.escalations || []).map(esc).join('<br>')}</p>` : '<p class="fx" style="margin-top:10px">No escalation was recorded in this run.</p>'}</div>
     </div>`;

@@ -89,6 +89,10 @@ class ConfidenceSettings(BaseModel):
     margin_full: float = Field(gt=0.0)
     dispersion_penalty: float = Field(ge=0.0, le=1.0)
     coverage_penalty: float = Field(ge=0.0, le=1.0)
+    # The haircut for a regime that only just changed. It was a literal 0.85 in the scorer;
+    # `_confidence` is the whole of the deterministic confidence, so every number in it belongs
+    # here where it can be read and changed.
+    regime_change_penalty: float = Field(default=0.15, ge=0.0, le=1.0)
 
 
 class MacroScoringConfig(BaseModel):

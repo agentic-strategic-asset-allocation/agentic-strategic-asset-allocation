@@ -50,6 +50,14 @@ produces §4.1's "late-cycle with stagflationary risk".
 regime, when the four dimensions disagree, when configured indicators have no data, and in the
 month a regime first changes.
 
+Every weight in it is in `config/macro_scoring.yaml` under `confidence:` — `margin_full`,
+`dispersion_penalty` (the share the four dimensions agreeing is worth; the margin carries the
+rest), `coverage_penalty` and `regime_change_penalty`. `dispersion_penalty` was settable and
+documented there but read by nothing until 2026-12-21: the weight was a literal 0.5 in the
+scorer, so editing the file changed no number. Wiring it to its configured 0.35 moved the
+deterministic confidence by 0.072 on average over 383 months and changed no regime label,
+which is what it should do — confidence describes the call, it does not make it.
+
 ## The ragged edge
 
 Monthly growth releases lag by weeks, so the newest month-ends usually have too few indicators
