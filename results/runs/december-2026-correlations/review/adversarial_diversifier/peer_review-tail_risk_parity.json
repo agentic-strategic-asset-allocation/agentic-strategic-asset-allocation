@@ -1,0 +1,182 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "peer_review",
+    "agent": "review-adversarial-diversifier",
+    "pipeline_run_id": "december-2026-correlations",
+    "as_of": "2026-12-21",
+    "generated_at": "2026-12-21T22:58:41.224522Z",
+    "produced_by": "llm",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261217T221238Z",
+        "sha256": "5307332ec5a3a71853a6ca706e9da3eb7e6e0418d2361bc1cab46885138f3ef7"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261217T221238Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261217T221238Z",
+        "sha256": "8aa9fd01818520453c33dfe8b03c3aa1f460b1724f89db1138b834a374308d3a"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261217T221238Z",
+        "sha256": "030ed81d742ffaa5782302b0ab31fd521fcd11aecacca08886e7b7b641706503"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      },
+      {
+        "contract": "pc_proposal",
+        "path": "pc/tail_risk_parity/pc_proposal.json",
+        "sha256": null
+      },
+      {
+        "contract": "cro_report",
+        "path": "review/tail_risk_parity/cro_report.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 4131,
+        "output_tokens": 5430,
+        "cache_read_tokens": 3401,
+        "cost_usd": 0.0632422,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": 53257541
+  },
+  "body": {
+    "reviewer_agent_id": "adversarial_diversifier",
+    "reviewer_category": "non_traditional",
+    "reviewed_agent_id": "tail_risk_parity",
+    "reviewed_category": "non_traditional",
+    "kind": "intra_category",
+    "strengths": [
+      "The numbers reconcile. Weights sum to 100%, the sleeves match the stated 23.6% equity and 62.4% fixed income, and the Herfindahl of 0.077 recomputes from the table. The benchmark implied by the active weights is 60/30/10, which is consistent. The tracking error is 4.95% on a 6% budget, which agrees with the CRO's 0.82 score.",
+      "The method is applied as described. It reads no CMAs, uses a convex risk-budget solver, and excludes cash and short Treasuries by an explicit, disclosed rule (decision 61). The result looks like a risk-balanced portfolio working normally. The weights are roughly inversely related to asset volatility, with the lowest-vol Treasuries and IG credit largest and equities near 4% each. No corner solution or degenerate input shows through.",
+      "The proposal is candid. It admits the volatility breach, does not claim compliance, and does not read the breach as grounds for dismissal. It names its own invalidation conditions: positive stock-bond correlation, an unrepresentative post-1993 tail history, and having to be held standalone.",
+      "Return-agnosticism is a reasonable posture in a late-cycle regime with disputed CMAs. The 0.35 Sharpe is correctly labelled as scored on the CMAs after the fact, not optimised against them. The breach is marginal, at 7.66% against an 8.0% floor, so the candidate is still usable as an ensemble component."
+    ],
+    "weaknesses": [
+      "The tail-aware selling point is not demonstrated. The CRO shows a -20.9% maximum drawdown, about 84% of the -25% limit, from a portfolio with volatility below the floor. A method built to protect against downside clustering should do better than that. The proposal offers no comparison against a variance-based risk parity build to show the semicovariance budget changed the weights in a useful way. The claim that plain risk parity cannot make the distinction is asserted, not shown.",
+      "The budget is equal per asset, not per risk factor. The universe holds four overlapping US equity sleeves (large, small, value, growth) and seven fixed-income lines. Equal budgets therefore make the outcome depend on how the asset list was cut. US equity gets about 16.4% of weight across near-duplicate sleeves, and fixed income gets 7 of 16 budget slots. The 62% bond weight is partly an artefact of universe composition, not a considered view. This is the main driver of the joint stock-bond sell-off exposure.",
+      "The 'diversified by risk' claim is supported by weight-based statistics, an effective N of 14.4 and a Herfindahl of 0.077. These measure dispersion of capital, not of risk. HY, EM debt, intl corporates, REITs and commodities carry equity-like downside, so the effective number of independent risk sources is much lower than 14.4. A risk-contribution effective N, or a factor decomposition, would be the right evidence.",
+      "The semicovariance is built from shortfalls below each asset's own mean, a co-lower-partial-moment matrix. It is positive semi-definite and a standard approximation, but it is not the portfolio's actual downside variance. It also uses a different threshold for each asset, so a low-mean asset such as a bond is measured against a lower bar than a high-mean equity. The proposal does not say how sensitive the weights are to that threshold choice, or to a zero or minimum-acceptable-return threshold. It also does not say whether the semicovariance was shrunk.",
+      "The statement that the method has no parameter to lift volatility short of leverage is overstated. Unequal risk budgets, such as tilting budget toward the equity sleeve, or a different treatment of the bond sleeve, would raise volatility without becoming a different method. The breach is therefore a build choice more than a structural limit, and a modest tilt could probably have brought the candidate into the band.",
+      "The ex-ante and backtest volatilities match to two decimals (7.66%). The CRO notes they share the same post-1993 history. That agreement is weak validation, and it also suggests the covariance used for the ex-ante figure reproduces the sample closely. Neither number says anything about the stock-bond correlation regime the proposal itself names as its invalidating risk.",
+      "There is no liquidity buffer, and tracking error already uses about 82% of the budget. Blending is the proposal's stated route to compliance, but a blend with a higher-risk, return-optimised proposal that has its own active positions could push tracking error past 6%. The 'small added risk budget' remedy is not tested."
+    ],
+    "technical_errors": [],
+    "score": 0.6,
+    "rationale": "Judged as an execution audit within the non-traditional family, the proposal is sound. The arithmetic ties out, the solver output has the shape of a risk-balanced portfolio, and no degenerate input is visible. Its volatility breach is small and honestly reported, so it is not decisive for an ensemble component. I found no outright technical error. The main shortfalls are about substance. The downside-aware advantage is asserted, not shown, and the drawdown is close to its limit. Equal per-asset budgets over a universe with overlapping equity styles and many bond lines produce a 62% fixed-income, equity-beta-laden book that is exposed to a joint stock-bond shock. Weight-based diversification statistics overstate how diversified the risk actually is. The claim that only leverage can fix the volatility shortfall is overstated. The IPS is ratified, so the breach is real. It binds on the final portfolio, not on this candidate. The score reflects a competent, honestly argued, but not demonstrably superior or well-protected portfolio."
+  }
+}

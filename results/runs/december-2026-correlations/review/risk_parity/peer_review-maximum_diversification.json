@@ -1,0 +1,184 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "peer_review",
+    "agent": "review-risk-parity",
+    "pipeline_run_id": "december-2026-correlations",
+    "as_of": "2026-12-21",
+    "generated_at": "2026-12-21T22:58:41.225337Z",
+    "produced_by": "llm",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261217T221238Z",
+        "sha256": "5307332ec5a3a71853a6ca706e9da3eb7e6e0418d2361bc1cab46885138f3ef7"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261217T221238Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261217T221238Z",
+        "sha256": "8aa9fd01818520453c33dfe8b03c3aa1f460b1724f89db1138b834a374308d3a"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261217T221238Z",
+        "sha256": "030ed81d742ffaa5782302b0ab31fd521fcd11aecacca08886e7b7b641706503"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      },
+      {
+        "contract": "pc_proposal",
+        "path": "pc/maximum_diversification/pc_proposal.json",
+        "sha256": null
+      },
+      {
+        "contract": "cro_report",
+        "path": "review/maximum_diversification/cro_report.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 3839,
+        "output_tokens": 3246,
+        "cache_read_tokens": 3401,
+        "cost_usd": 0.0408182,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": 53257541
+  },
+  "body": {
+    "reviewer_agent_id": "risk_parity",
+    "reviewer_category": "risk_structured",
+    "reviewed_agent_id": "maximum_diversification",
+    "reviewed_category": "risk_structured",
+    "kind": "intra_category",
+    "strengths": [
+      "The arithmetic reconciles. Weights sum to 100%, the equity sleeve is 20.7%, Treasuries are 46.5%, real assets are 32.8%, and the duration-plus-gold exposure is about 59%. The 6.4 effective assets matches exp(entropy) of the stated weights (I get about 6.41), and the proposal correctly uses the Meucci measure rather than 1/HHI.",
+      "The output looks like max-diversification working, not a degenerate input. Weight goes to low-correlation, high-vol-contribution diversifiers (long Treasuries, gold, commodities). Nine positions are held, none above 28.3%, and the near-zero weights in EM and value follow from the covariance-only objective.",
+      "The method is covariance-only and the proposal says so. It does not smuggle CMAs into the weights, and it describes the 0.34 Sharpe as a scorecard only. The 0.34 forward Sharpe against the 0.59 realised Sharpe is read correctly as history favouring duration and gold.",
+      "The IPS breaches are stated plainly. Volatility is 0.12 points under the floor and tracking error is 0.86 points over budget, and the proposal attributes the tracking error to the structural gap from 60/40. It frames the candidate as an ensemble component, not a standalone recommendation.",
+      "The invalidation conditions are specific and correct: a stock-bond or stock-commodity correlation shift, and reliable CMAs that favour the assets it underweights. Ex-ante volatility (7.88%) and backtest volatility (7.78%) are consistent."
+    ],
+    "weaknesses": [
+      "Concentration in one factor. About 59% of the portfolio (long Treasuries 28.3%, intermediate Treasuries 18.2%, gold 12.9%) loses when real yields rise. A 28.3% long-Treasury position drives the diversification ratio. In a late-cycle inflation or rate shock, as in 2022, the equity hedge fails and the sleeve adds to losses. The 16.7% backtest drawdown is likely a lower bound.",
+      "The diversification evidence is circular. The weights are chosen to exploit low estimated correlations, so a close match between ex-ante and backtest volatility is in-sample and says little about out-of-sample robustness. Max-diversification optimisation tends to overweight assets whose correlations are understated, and it is sensitive to the covariance estimate and shrinkage. The proposal says only the CMAs are kept out of the weights, which overstates the method's immunity to estimation error.",
+      "No diversification ratio is reported, and no comparison of weighted-average vol with portfolio vol is given. The proposal asserts the objective is being maximised but gives no number a reader can audit, and no risk-contribution breakdown to show equities are not the main driver.",
+      "The 17.0% commodity weight is large for a late-cycle growth-bust scenario. Commodities have equity-like or higher volatility, so they draw down together with the small equity sleeve, leaving only long Treasuries to offset.",
+      "The claim that there is no parameter to move toward the volatility band is too strong. The investable universe and the cash/short-Treasury exclusion (decision 61) are themselves choices that moved the result, and the proposal admits the method would otherwise collapse into cash. The portfolio is therefore partly a product of a universe constraint, not only of the objective. Calling the volatility shortfall 'conservative' also glosses over a breach of the IPS floor.",
+      "Expected return of 6.48% with a 0.34 forward Sharpe is modest. The portfolio gives up return in EM and value because it cannot see returns, and its 6.86% tracking error is not compensated by any return view."
+    ],
+    "technical_errors": [
+      "The notes state 'About 46% of the portfolio is in long Treasuries and gold'. Long Treasuries (28.3%) plus gold (12.9%) is 41.2%. The 46.5% figure is all Treasuries (long plus intermediate), so the figure is mislabelled. The CRO's 59% for Treasuries plus gold is the correct combined real-rate exposure, and the proposal's own sub-total is inconsistent with it."
+    ],
+    "score": 0.55,
+    "rationale": "As an execution audit, the proposal holds up. The weights reconcile, the effective-N is computed correctly, the allocation looks like a working max-diversification solution, and the objective is covariance-only as stated. The only factual slip is the '46% long Treasuries and gold' figure, which should be 41.2% (46.5% is all Treasuries); it does not affect the weights or statistics. Its weaknesses are the ones the framework carries. About 59% of the book sits in one real-rate factor, the diversification evidence is in-sample, and no diversification ratio is given to audit. The case also overstates the method's immunity to estimation error (covariance still matters) and its inflexibility on the volatility band (the universe exclusion was a choice). Both IPS breaches are modest and are driven by the method's structure. They are useful ensemble information and not a disqualification. The result is a coherent, honestly framed but non-diversified-by-factor component with a modest forward Sharpe, so I score it a little above the midpoint."
+  }
+}

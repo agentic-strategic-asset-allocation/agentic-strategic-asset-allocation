@@ -1,0 +1,92 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "cma",
+    "agent": "cma-judge",
+    "pipeline_run_id": "december-2026-correlations",
+    "as_of": "2026-12-21",
+    "generated_at": "2026-12-21T22:51:03.509561Z",
+    "produced_by": "hybrid",
+    "provenance": {},
+    "inputs": [
+      {
+        "contract": "cma_methods",
+        "path": "cma/us_small_cap/cma_methods.json",
+        "sha256": null
+      },
+      {
+        "contract": "signals",
+        "path": "cma/us_small_cap/signals.json",
+        "sha256": null
+      },
+      {
+        "contract": "historical_stats",
+        "path": "cma/us_small_cap/historical_stats.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-opus-5-5",
+        "tier": "flagship",
+        "effort": "high",
+        "input_tokens": 3876,
+        "output_tokens": 2487,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.100524,
+        "attempts": 1
+      }
+    ],
+    "report_path": "cma/us_small_cap/cma.md",
+    "seed": null
+  },
+  "body": {
+    "asset_id": "us_small_cap",
+    "horizon_years": 3,
+    "expected_return_pct": 9.59,
+    "volatility_pct": 19.4377,
+    "method_range": [
+      6.8425,
+      12.5356
+    ],
+    "judgment": {
+      "selection": "custom_blend",
+      "method_weights": [
+        {
+          "method": "historical_erp",
+          "weight": 0.15
+        },
+        {
+          "method": "regime_adjusted",
+          "weight": 0.15
+        },
+        {
+          "method": "bl_equilibrium",
+          "weight": 0.3
+        },
+        {
+          "method": "inverse_gordon",
+          "weight": 0.3
+        },
+        {
+          "method": "implied_erp_cape",
+          "weight": 0.1
+        }
+      ],
+      "expected_return_pct": 9.59,
+      "confidence": "medium",
+      "dispersion": "moderate",
+      "regime_logic": "Stage 1 calls the regime late_cycle, but only at low confidence (0.32). The rule-based prior is still expansion, and growth is flat rather than falling. The regime_adjusted candidate (12.04%) conditions on 155 past expansion months, which is the less likely reading today. Even under expansion it only matches the unconditional premium, and its 0.72 credibility weight pulls it back toward the historical figure, so it adds little independent information. For US Small Cap, Exhibit 4's late-cycle tilt toward valuation and regime-sensitive methods matters more than for any other equity sleeve. This index carries the most floating-rate and short-maturity debt in the equity universe (key consideration 3). With the monetary_policy score at -0.32 and real policy restrictive, higher short rates hit interest coverage directly, not just the discount rate. With recession odds of 20-35% and the strongest growth exposure in the universe (++), the downside skew is larger than for large cap. I therefore cut regime_adjusted and historical_erp to 15% each and moved weight to the equilibrium and cash-flow methods.",
+      "valuation_context": "I judged this asset relative to large cap and to corporate debt, as consideration 1 directs. The implied_erp_cape candidate (11.35%) rests on IWM's trailing earnings yield of 6.97%. The vendor P/E behind that figure excludes loss-makers, and roughly 40% of Russell 2000 constituents have negative trailing earnings (consideration 2). The 6.97% is therefore the earnings yield of the profitable subset, not the index's true claim on earnings. I treat it as a relative-value marker, not a return forecast, and gave it only 10%. On that profitable-subset yield, small caps roughly match a high-yield bond's starting yield in this environment while taking full equity volatility (19.4%). That is not a compelling relative-value case. The inverse_gordon candidate (6.84%) is low for a structural reason, not a data error: net buybacks are -0.87%, meaning small caps dilute shareholders through issuance. That drag is real and recurring, so I weighted it at 30% rather than dismissing it as an outlier. It assumes no valuation drift because no long valuation history exists. Price/book and EV/sales, the preferred lens, are not among the computed inputs, so I make no claim about the size of the discount to large cap. The final 9.59% is about 1.3pp above the US Large Cap blend (about 8.3%). That is a size premium consistent with a roughly 4-5pp volatility gap, not a call that small caps are deeply cheap.",
+      "signal_alignment": "The composite signal is essentially neutral at +0.07, and the components split. Relative momentum is strong (+0.67): small caps rank well against the other 17 classes after a 16.3% annualised 3-year run. Against that, the 36-month mean-reversion signal is -0.44 and price sits below its 10-month trend (-0.26), so the recent run looks stretched and is losing trend support. The macro alignment signals are all slightly negative or zero, led by inflation and monetary policy at -0.03 each. Those two are exactly the exposures the description flags: rates (--) and inflation (-). Nothing here confirms the high end of the range, where historical_erp and regime_adjusted sit. The signals instead support hedging below the 10.41% auto-blend, while the positive relative momentum argues against going all the way to the Gordon floor.",
+      "rationale": "Dispersion is moderate at 5.69pp, from 6.84% to 12.54%. The auto-blend of 10.41% weights by each method's own confidence and takes no view on whether its assumptions hold for this asset. I made three adjustments. First, implied_erp_cape is cut to 10%: its earnings yield comes from the profitable subset of an index in which about 40% of names lose money, so it overstates the index's claim on earnings (consideration 2). Second, historical_erp and regime_adjusted are cut to 15% each. Both draw on the 1990-2026 sample, in which falling rates flattered the most rate-sensitive equity sleeve, and regime_adjusted conditions on an expansion label that stage 1 now doubts. Third, bl_equilibrium and inverse_gordon get 30% each. The equilibrium view needs no small-cap earnings data, and the Gordon candidate captures the persistent share dilution peculiar to small caps. The result is 9.59%, inside the [6.84, 12.54] range. That implies an excess return of about 5.3pp over the 4.28% T-bill and a Sharpe ratio near 0.27, a modest premium over large cap and an unexciting one against high-yield debt. I hold confidence at medium, not higher, because the regime call is low-confidence and the preferred valuation lens (P/B, EV/sales) is not among the computed inputs. The governing IPS (config/ips.yaml) is ratified; this estimate is made under it."
+    }
+  }
+}

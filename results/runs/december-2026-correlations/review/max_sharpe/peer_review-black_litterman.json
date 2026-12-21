@@ -1,0 +1,183 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "peer_review",
+    "agent": "review-max-sharpe",
+    "pipeline_run_id": "december-2026-correlations",
+    "as_of": "2026-12-21",
+    "generated_at": "2026-12-21T22:58:41.226913Z",
+    "produced_by": "llm",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261217T221238Z",
+        "sha256": "5307332ec5a3a71853a6ca706e9da3eb7e6e0418d2361bc1cab46885138f3ef7"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261217T221238Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261217T221238Z",
+        "sha256": "8aa9fd01818520453c33dfe8b03c3aa1f460b1724f89db1138b834a374308d3a"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261217T221238Z",
+        "sha256": "030ed81d742ffaa5782302b0ab31fd521fcd11aecacca08886e7b7b641706503"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      },
+      {
+        "contract": "pc_proposal",
+        "path": "pc/black_litterman/pc_proposal.json",
+        "sha256": null
+      },
+      {
+        "contract": "cro_report",
+        "path": "review/black_litterman/cro_report.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 3628,
+        "output_tokens": 5399,
+        "cache_read_tokens": 3401,
+        "cost_usd": 0.061926199999999994,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": 53257541
+  },
+  "body": {
+    "reviewer_agent_id": "max_sharpe",
+    "reviewer_category": "return_optimized",
+    "reviewed_agent_id": "black_litterman",
+    "reviewed_category": "return_optimized",
+    "kind": "intra_category",
+    "strengths": [
+      "The numbers are internally consistent. Active weights net to roughly zero once an unheld 10% fixed-income benchmark sleeve is allowed for. Active equity of -14.7% matches 22+4.2+15+4.2 against a 60% benchmark large-cap weight. The +8.9% fixed-income tilt matches 48.9% held against a 40% benchmark. Ex-ante volatility of 8.00% against a backtest of 7.97% shows the Ledoit-Wolf covariance is behaving, with no sign of a degenerate input.",
+      "The result looks like Black-Litterman working. It has 5.0 effective assets, 8 of 18 held, 3.05% tracking error and no corner position. That is what shrinking toward an equilibrium prior should produce, as opposed to the corner solutions raw max-Sharpe gives on the same CMAs.",
+      "It is candid about the tuning. It reports the default (2% volatility, Sharpe 0.61), the gamma change to 3.766, and the Sharpe cost of 0.38. It says the IPS band, not the views, set the risk level, and it does not claim drawdown compliance before the CRO checks it.",
+      "It passes the ex-ante IPS checks and the CRO's backtest-inclusive check. Backtest Sharpe is 0.67 and VaR is moderate at 3.34%. Its invalidation conditions (biased duration or US-equity CMAs, a stock-bond correlation flip, a crude market-value proxy) are specific and testable."
+    ],
+    "weaknesses": [
+      "The 42.6% intermediate Treasury position is one-third of the risk budget and only partly an independent finding. It comes from the posterior and the covariance agreeing, and then from the volatility target forcing the optimiser to find return. It diversifies only while stock-bond correlation stays low or negative. The CRO notes the 1993-2026 window is the friendliest for this. In a 2022-style late-cycle shock, the 45% equity sleeve and the duration book lose together.",
+      "Drawdown leaves almost no cushion. The backtest max drawdown is -23.5% against a -25% limit, and a modestly worse path breaches it. The proposal acknowledges the drawdown limit is unchecked ex-ante, but its remedy was to raise risk to reach the volatility floor, which is the opposite of buying drawdown headroom.",
+      "The volatility target sits exactly on the 8% floor. Ex-ante volatility is 8.00% and backtest volatility is 7.97%, so there is no margin on the band. Any covariance re-estimate that lowers volatility slightly puts the portfolio below the floor. The binding constraint therefore decides the weights more than the views do.",
+      "The equity sleeve has odd structure for a market-anchored method. There is no developed-international exposure, and EM is only 4.2%. us_large_cap and us_value overlap heavily, so holding 22% and 15% of them is a partly collinear bet that the covariance matrix handles poorly. A market-cap prior should hold meaningful non-US developed equity, so its absence means the CMAs (or the crude ETF-value proxy) are overriding the prior more than the 'moderate tilt' framing implies.",
+      "The tangency portfolio at 2.00% volatility and Sharpe 0.61 is itself a warning sign. A fully invested long-only tangency that sits at 2% volatility means the posterior gives risky assets little excess return over the cash-like asset. The 8% portfolio is then largely the constraint's doing, not the posterior's. The proposal does not examine whether the posterior is too flat or the risk-free rate too high.",
+      "The final portfolio uses gamma of 3.766 against an equilibrium delta of 2.5, and the proposal does not show how the posterior was affected. A gamma above delta implies more risk aversion than the market, yet the result has to be pushed up to 8% volatility. That mismatch is worth explaining, because it is where the CMA signal is amplified or damped."
+    ],
+    "technical_errors": [
+      "The narrative says lowering gamma 'moved the portfolio along the same efficient frontier' from the long-only tangency. The tangency portfolio does not depend on gamma, so the 2% default and the 8% tuned portfolio come from different objectives: tangency versus a utility maximisation. The numbers can still be right, but the Sharpe drop from 0.61 to 0.38 reflects switching objectives, not tuning a parameter of the tangency. The 'Idzorek-style, looser for volatile assets' description also blends Idzorek confidence-to-omega mapping with the He-Litterman scaling of omega by P Σ P'. This is a description issue, and none of the reported weights or statistics is shown to be wrong."
+    ],
+    "score": 0.6,
+    "rationale": "As an execution audit, the estimator is applied sensibly. Weights, active weights, the equity and fixed-income tilts, and ex-ante versus backtest volatility all reconcile, and the output has the shape of Black-Litterman working: 5 effective assets, moderate tracking error, no corner solution. The proposal is also honest about the Sharpe cost of tuning to the band. The reservations are about how much of the portfolio the method actually chose. The 2% volatility tangency suggests a flat posterior. The 8% volatility is set by the band, which it sits on exactly. The 42.6% duration position is the product of the covariance structure and the volatility target, and it is also where CMA bias would pass straight into the weights. Equity is US-only and collinear (large cap plus value), with no developed-international exposure. The -23.5% backtest drawdown leaves about 1.5 points of headroom on a window favourable to Treasuries. One note for readers: the CRO's commentary says about 37% equity, but the weights give about 45.4% (50.1% with REITs), so its drawdown attribution to the equity sleeve should be read with that in mind. I treat the gamma-versus-tangency wording as a description error, not a calculation error. I rate the proposal as competent, compliant and honestly described. Its risk level is not driven by conviction, and its drawdown cushion is thin."
+  }
+}

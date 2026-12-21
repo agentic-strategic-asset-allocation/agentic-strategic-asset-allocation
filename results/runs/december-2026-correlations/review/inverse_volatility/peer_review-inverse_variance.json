@@ -1,0 +1,185 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "peer_review",
+    "agent": "review-inverse-volatility",
+    "pipeline_run_id": "december-2026-correlations",
+    "as_of": "2026-12-21",
+    "generated_at": "2026-12-21T22:58:41.223550Z",
+    "produced_by": "llm",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261217T221238Z",
+        "sha256": "5307332ec5a3a71853a6ca706e9da3eb7e6e0418d2361bc1cab46885138f3ef7"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261217T221238Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261217T221238Z",
+        "sha256": "8aa9fd01818520453c33dfe8b03c3aa1f460b1724f89db1138b834a374308d3a"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261217T221238Z",
+        "sha256": "030ed81d742ffaa5782302b0ab31fd521fcd11aecacca08886e7b7b641706503"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      },
+      {
+        "contract": "pc_proposal",
+        "path": "pc/inverse_variance/pc_proposal.json",
+        "sha256": null
+      },
+      {
+        "contract": "cro_report",
+        "path": "review/inverse_variance/cro_report.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 3845,
+        "output_tokens": 4362,
+        "cache_read_tokens": 3401,
+        "cost_usd": 0.0519902,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": 53257541
+  },
+  "body": {
+    "reviewer_agent_id": "inverse_volatility",
+    "reviewer_category": "heuristic",
+    "reviewed_agent_id": "inverse_variance",
+    "reviewed_category": "heuristic",
+    "kind": "intra_category",
+    "strengths": [
+      "The weights are arithmetically consistent. They sum to 100%. The active weights imply a 60/30/10 benchmark (us_large_cap 3.7% with -56.3% implies 60%, intermediate_treasuries 19.2% with -10.8% implies 30%, ig_corporates 15.7% with +5.7% implies 10%). The HHI of 0.107 matches the weights, and an entropy-based effective N of 11.8 is above 1/HHI of about 9.4, as it should be.",
+      "The weights look like inverse variance working as designed. Implied volatility ratios are plausible: intermediate Treasuries to large-cap about 2.3x, HY to large-cap about 1.75x, long to intermediate Treasuries about 1.9x. There is no sign of a degenerate input such as a near-zero variance asset dominating.",
+      "The proposal correctly attributes the zero cash and short-Treasury weights to the decision-61 build, not to the method. It also states that without that step the method would load into cash-like assets.",
+      "The proposal does not hide the IPS breach. It reports 6.94% against the 8% floor, explains why no parameter fixes it, and frames the portfolio as an ensemble sleeve. That is a sound use of the rule that a breach is evidence, not a verdict.",
+      "Ex-ante volatility (6.94%) and backtest volatility (6.96%) agree, so the covariance diagonal is well calibrated to the realised path. The weights are insensitive to CMA error by construction, which is a real benefit in a late-cycle regime."
+    ],
+    "weaknesses": [
+      "The proposal reads only own-variance, so it stacks correlated credit risk: IG 15.7%, HY 11.3%, intl corporates 9.5%, EM USD debt 4.1% and intl sovereigns 11.2%. This is the dominant weakness. The portfolio is 76% fixed income and about 41% credit, and it bites in a late-cycle spread-widening event. The Treasury ballast (24.4%) only helps if the shock is deflationary. The effective N of 11.8 overstates diversification because it counts assets, not risk factors.",
+      "Overlapping buckets are treated as independent. us_large_cap, us_value, us_growth and us_small_cap together are 12.2%, and intl_sovereigns and intl_corporates, and the IG/HY/EM credit lines, are close substitutes. Inverse variance gives each its own weight, so the universe design silently sets the factor tilts. The proposal's claim that the tilt is purely the method's own is therefore only partly true.",
+      "Volatility is 6.94%, below the ratified 8-12% band, with no internal lever to correct it. As a standalone candidate it is non-compliant. As a blend component it lowers ensemble volatility, which cuts the other way if the ensemble is already near or below 8%. The proposal's claim that it helps pull the ensemble into the band assumes a higher-volatility partner.",
+      "Tracking error of 5.41% uses about 90% of the 6% budget. The portfolio is about 43 points underweight equity and 36 points overweight fixed income. Backtest drawdown of -21.7% is only about 3 points inside the -25% limit. Low volatility therefore hides a thin margin on the tail limits, and the proposal's 'low-risk' label is generous.",
+      "The proposal's untested statement that the band is reachable 'only by flattening the tilt almost to equal weight' is asserted without any figure. It gives the CIO nothing to use in judging how far this sleeve can be scaled.",
+      "Sensitivity to the post-1993 sample is untested. The sample barely covers rising inflation or a sustained rise in yields, which is when a Treasury-and-credit-heavy portfolio and a variance-based weighting both fail."
+    ],
+    "technical_errors": [
+      "The proposal says the weights are 'exactly the minimum-variance solution if correlations are assumed equal', and repeats the claim in its notes. This is wrong. Inverse variance (weights proportional to 1/σ²) is the minimum-variance solution when correlations are zero, meaning a diagonal covariance matrix. Under a constant non-zero correlation, minimum-variance weights are not proportional to 1/σ² (they are more extreme, and can go negative without a long-only constraint). Constant correlation is the condition under which inverse volatility, not inverse variance, matches risk parity. The statement misstates the method's assumption.",
+      "The proposal says the 0.34 Sharpe 'reflects the covariance structure alone'. It does not. Sharpe is computed from the 6.21% expected return on the judged CMAs, so it depends on the CMAs as well as the covariance. The weights are CMA-free, but the reported Sharpe is not, and the text blurs the two."
+    ],
+    "score": 0.55,
+    "rationale": "On execution the proposal is mostly sound. The arithmetic is consistent and the weights are what inverse variance should produce on this universe, so I see no degenerate input. The mean-variance-free design suits a late-cycle regime. The IPS volatility breach is correctly disclosed and treated as a sleeve-level issue, and the proposal explains the zero cash weights. Two statements are wrong. The min-variance equivalence is stated for the wrong condition (it holds at zero correlation, not equal correlation). The Sharpe is described as covariance-only when it depends on the CMAs. These are errors of description and do not change the weights. The substantive weakness is that a variance-only rule on an overlapping, credit-rich universe builds a concentrated, correlated credit and duration position. It sits only about 3 points inside the drawdown limit and uses about 90% of the tracking-error budget. The proposal's own notes name these risks, which counts in its favour, but the 'low-risk ballast' framing is stronger than the CRO's data support. I rate it as a competent, transparent execution with a real tail-risk and compliance cost, and a moderate score."
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "peer_review",
+    "agent": "review-inverse-variance",
+    "pipeline_run_id": "december-2026-correlations",
+    "as_of": "2026-12-21",
+    "generated_at": "2026-12-21T22:58:41.221497Z",
+    "produced_by": "llm",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261217T221238Z",
+        "sha256": "5307332ec5a3a71853a6ca706e9da3eb7e6e0418d2361bc1cab46885138f3ef7"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261217T221238Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261217T221238Z",
+        "sha256": "8aa9fd01818520453c33dfe8b03c3aa1f460b1724f89db1138b834a374308d3a"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261217T221238Z",
+        "sha256": "030ed81d742ffaa5782302b0ab31fd521fcd11aecacca08886e7b7b641706503"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      },
+      {
+        "contract": "pc_proposal",
+        "path": "pc/volatility_targeting/pc_proposal.json",
+        "sha256": null
+      },
+      {
+        "contract": "cro_report",
+        "path": "review/volatility_targeting/cro_report.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 4018,
+        "output_tokens": 4350,
+        "cache_read_tokens": 3401,
+        "cost_usd": 0.0522162,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": 53257541
+  },
+  "body": {
+    "reviewer_agent_id": "inverse_variance",
+    "reviewer_category": "heuristic",
+    "reviewed_agent_id": "volatility_targeting",
+    "reviewed_category": "heuristic",
+    "kind": "intra_category",
+    "strengths": [
+      "Execution is internally consistent. 17 equal weights of 1/17 = 5.88% give an effective N of 17.0, which is the maximum for the held set. Dropping cash lifts each sleeve by 1/17 - 1/18, about 0.33 points, as the proposal says.",
+      "The volatility scalar logic checks out. Ex-ante volatility is 8.89%, below the 10% target, so the unconstrained scalar would be about 1.12. With no leverage it is capped at 1.0 and no cash is held. The proposal reads its own output correctly and tells reviewers to judge it as static equal weight ex-cash, which the CRO confirms.",
+      "The weights use no return forecasts, so CMA error cannot reach the allocation. That is a real property when return views are weakest, and it holds in the numbers.",
+      "The statistics tie out. The active weights imply a 60/30/10 benchmark. The CRO's 35.3% equity and 23.5% equity-like figures are 6 and 4 sleeves at 5.88%. A 4.39% tracking error is plausible given beta 0.86 and portfolio volatility of 8.89%.",
+      "The self-assessment is candid. It names the risk-agnostic weighting, the lagging trailing-volatility measure, the inactive brake and the drawdown risk as failure modes. The CRO later confirms the drawdown breach, so the case did not overclaim on that point.",
+      "Ex-ante volatility (8.89%) and backtest volatility (8.90%) agree almost exactly, so the shrunk covariance describes typical-month risk well for these weights. It sits inside the 8-12% band without tuning."
+    ],
+    "weaknesses": [
+      "The distinguishing feature, the volatility brake, is inactive. The submitted portfolio is equal weight excluding cash and differs from plain equal weight only by the cash omission. It adds little as a separate candidate, and its 'built-in de-risking' selling point has no effect on today's weights or on the backtest.",
+      "The base allocation is risk-agnostic. Equal dollars give about 58.8% in equity-like risk (six equity sleeves, HY, EM debt, REITs, commodities) against a 60% equity benchmark. The CRO's beta of 0.86 on 35% nominal equity shows how much equity risk sits in the non-equity sleeves. This is the main cause of the -28.14% drawdown, 3.1 points past the -25% limit. The sleeves fall together in the stress episodes that matter.",
+      "The brake would help less than the case implies. A trailing 12-month volatility scalar reacts only after a spike, so it does little in a fast crash. The backtest also holds the proposed weights and does not simulate the brake, so the drawdown cannot be credited to or against it.",
+      "The case claims the method suits a regime that favours covariance-driven methods, but the weights use no covariance information. The covariance enters only through the scalar, which is switched off. The late-cycle argument is therefore mostly an argument for equal weight, not for volatility targeting.",
+      "The achieved volatility of 8.89% is below the 10% target the method says it tracks. The headline description (exposure scaled to match 10%) is not what this run delivers. This is the cap behaving as designed, not an error.",
+      "Several overlapping US equity sleeves (large cap, value, growth, small cap) get equal weight, which double-counts US beta. us_large_cap is cut by 54 points against the benchmark while its sub-style sleeves are added back. The 4.39% tracking error is a by-product of equal weighting, not a chosen risk budget.",
+      "The backtest starts in 1993 and favours long Treasuries. The CRO notes that a stagflationary tail is not visible, so the -28% drawdown may be understated. Equal weight in duration, equity and credit has no protection against a joint bond and equity sell-off.",
+      "The Moreira-Muir (2017) attribution is loose. That paper scales by the inverse of the previous month's realised variance. A 12-month volatility match to a band midpoint is an adaptation, and its slower lag weakens the cited benefit.",
+      "The comparison claims (beats risk-parity-style methods when leverage is barred, beats return-optimised methods when CMA error dominates) are asserted without evidence in this run. This review does not rank the proposal against others."
+    ],
+    "technical_errors": [],
+    "score": 0.45,
+    "rationale": "As a heuristic, the proposal is executed correctly. The scalar cap is applied consistently, the weights and active weights reconcile, effective N is correct, and the CRO's aggregates check against the table. I found no wrong numbers, so I did not enter any technical errors. Its quality as a candidate is middling because the one feature that sets it apart from equal weight does nothing in this run. What remains is an equal-dollar portfolio that is roughly 59% equity-like in risk terms, and it breaches the ratified -25% drawdown limit by about 3 points in the backtest. The ex-ante limits pass, and the volatility estimate is credible. The breach does not disqualify it, but it shows the diversification is nominal, not risk-based. It still offers a transparent, estimation-free anchor with modest volatility and low concentration. It has no mechanism that addresses the drawdown, which is the binding risk, and the case overstates the brake's relevance. A reader should treat it as a no-estimation baseline with a known equity-beta tail problem, not as a defensive allocation. Score 0.45."
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "cma",
+    "agent": "cma-judge",
+    "pipeline_run_id": "december-2026-correlations",
+    "as_of": "2026-12-21",
+    "generated_at": "2026-12-21T22:51:03.531272Z",
+    "produced_by": "hybrid",
+    "provenance": {},
+    "inputs": [
+      {
+        "contract": "cma_methods",
+        "path": "cma/gold/cma_methods.json",
+        "sha256": null
+      },
+      {
+        "contract": "signals",
+        "path": "cma/gold/signals.json",
+        "sha256": null
+      },
+      {
+        "contract": "historical_stats",
+        "path": "cma/gold/historical_stats.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-opus-5-5",
+        "tier": "flagship",
+        "effort": "high",
+        "input_tokens": 3621,
+        "output_tokens": 2424,
+        "cache_read_tokens": 7056,
+        "cost_usd": 0.0657864,
+        "attempts": 1
+      }
+    ],
+    "report_path": "cma/gold/cma.md",
+    "seed": null
+  },
+  "body": {
+    "asset_id": "gold",
+    "horizon_years": 3,
+    "expected_return_pct": 5.87,
+    "volatility_pct": 17.9209,
+    "method_range": [
+      5.5364,
+      8.7488
+    ],
+    "judgment": {
+      "selection": "custom_blend",
+      "method_weights": [
+        {
+          "method": "bl_equilibrium",
+          "weight": 0.8
+        },
+        {
+          "method": "regime_adjusted",
+          "weight": 0.2
+        }
+      ],
+      "expected_return_pct": 5.87,
+      "confidence": "low",
+      "dispersion": "moderate",
+      "regime_logic": "Stage 1 calls late-cycle, but at low confidence (0.32). The rule-based prior is still expansion, and the regime_adjusted candidate conditions on expansion months. Gold's own regime-specific forward excess return after expansion months is only +1.48% a year. The candidate's 7.20% comes mostly from credibility shrinkage toward the 1990-2026 unconditional +6.64%, which is a sample dominated by two secular gold bull markets. That regime-specific premium sits close to BL's +1.26%, so both estimates point to a small premium over cash. The late-cycle features in the macro view are restrictive real policy (monetary_policy -0.32) and inflation not accelerating (inflation -0.17). These cut against gold through the real-yield channel rather than for it. Recession risk of 20-35% is gold's main upside tail, but it is a tail and not the base case. I keep regime_adjusted at only 20% weight because its headline is shrinkage-driven, and I tilt the blend toward the equilibrium anchor.",
+      "valuation_context": "Gold has no cash flow, so there is no valuation in the yield sense. Its lens is the real 10-year yield, inflation expectations and the dollar. With T-bills at 4.28% and real policy restrictive, the opportunity cost of holding a zero-coupon real asset is high. Long-run, gold's real return is close to zero, with a small negative storage carry. At roughly 2.3-2.5% breakeven inflation, a purchasing-power-preserving nominal return would be about 2.5-3% geometric. Adding back half the variance at 17.9% volatility (about 1.6pp) gives roughly 4-4.5% arithmetic. That lies below the lowest available candidate, 5.54%. The range constraint therefore already forces an implied positive real return, so I sit near the floor rather than adding to that claim. The 36-month run of +20.7% a year took price well above its long-run real trend. Elevated central-bank buying is price-insensitive and absent from pre-2010 history, and it argues against assuming full reversion. It does not argue for extrapolating the recent rally. Inverse_gordon and implied_erp_cape are structurally inapplicable: no dividends, earnings or buybacks. Yield_building_block and survey_consensus do not exist for this asset. I gave no weight to any of them.",
+      "signal_alignment": "Signals point down and confirm a low estimate. The composite is -0.43. Trend is -0.84, with price below its 10-month average after a 31% drawdown. Relative momentum is -0.89, near the bottom of the 18 asset classes. The mean-reversion signal is -0.43 after a stretched three-year run. The macro alignment signals are all near zero, consistent with gold having weak correlation to the growth, inflation-score and financial-conditions dimensions. Regime_fit at -0.20 says expansion-labelled months have historically been below-average for gold. Nothing in the signal set argues for the upper half of the range. The bearish technicals over a 3-year horizon are noisy, though, and the range constraint stops me going below 5.54% anyway. I therefore express the signals by weighting the lowest candidate most heavily.",
+      "rationale": "Custom blend: 80% bl_equilibrium (5.54%) and 20% regime_adjusted (7.20%), giving 5.87%, near the bottom of the 5.54-8.75% range. I gave historical_erp zero weight. Its +4.47% excess over T-bills across 1990-2026 measures a price trend through two secular gold bull markets, not a premium earned from a cash flow. Gold has no yield to anchor such a premium, so treating that trend as a forward return would assert a regime change. The auto-blend (7.28%) gives that method its largest single weight (38%), so I did not accept it. BL is the most defensible anchor. Gold's near-zero correlation with the equity-heavy market portfolio (-0.02 with US large cap) earns it only a small CAPM premium of +1.26%. That matches its role as a diversifier rather than a return source. The return-based optimisers will see a modest gold return, while risk-based PC methods will still allocate to it for its diversification. That disagreement is expected and correct. The small regime_adjusted weight acknowledges structural central-bank demand and the recession tail. Even 5.87% arithmetic implies about 4.3% geometric, a real return of roughly +1.5-2% a year, already above gold's long-run near-zero real return. That is a further reason not to move higher. Confidence is low: only three candidates are available, none is cash-flow based, the BL weight uses ETF AUM inflated by the recent rally, and volatility is 17.9%. The governing IPS (config/ips.yaml) is ratified."
+    }
+  }
+}
