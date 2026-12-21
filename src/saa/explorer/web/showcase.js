@@ -429,15 +429,54 @@ function reviewRing(ev, size = 300) {
     side.forEach((id, i) => { slot[id] = cy - span / 2 + (side.length === 1 ? 0 : span * i / (side.length - 1)); });
   }
   const rv = on('peer_review') ? (S.b.committee?.reviews || []).filter(r => P[r.reviewer] && P[r.reviewed]) : [];
+  // A review has a direction, and the undirected version could not show it: with thirty arcs on
+  // one ring there was no way to tell a review an agent wrote from one it received. Each link is
+  // therefore trimmed clear of both dots and carries a head on the reviewed end, and hovering an
+  // agent splits its four links into the two it wrote and the two it received (`focusReviews`).
+  const DOT = 6, GAP = 3, HEAD = 5.5, HALF = 3.2;
+  const unit = (dx, dy) => { const m = Math.hypot(dx, dy) || 1; return [dx / m, dy / m]; };
   const arcs = rv.map(r => { const a = P[r.reviewer], z = P[r.reviewed];
-    return `<path d="M${a.x},${a.y} Q${cx + ((a.x + z.x) / 2 - cx) * 0.2},${cy + ((a.y + z.y) / 2 - cy) * 0.2} ${z.x},${z.y}" stroke="${scoreCol(r.score)}" stroke-width="${1 + 2.2 * r.score}" fill="none" opacity=".55"><title>${esc(mname(r.reviewer))} reviews ${esc(mname(r.reviewed))}: ${f(r.score, 2)}</title></path>`; }).join('');
+    const qx = cx + ((a.x + z.x) / 2 - cx) * 0.2, qy = cy + ((a.y + z.y) / 2 - cy) * 0.2;
+    const [lx0, ly0] = unit(qx - a.x, qy - a.y);  // tangent leaving the reviewer
+    const [lx1, ly1] = unit(z.x - qx, z.y - qy);  // tangent arriving at the reviewed
+    const sx = a.x + lx0 * (DOT + 1), sy = a.y + ly0 * (DOT + 1);
+    const tx = z.x - lx1 * (DOT + GAP), ty = z.y - ly1 * (DOT + GAP);  // the head's tip
+    const ex = tx - lx1 * HEAD, ey = ty - ly1 * HEAD;                 // its base, where the arc ends
+    const col = scoreCol(r.score);
+    return `<g class="rvlink" data-out="${esc(r.reviewer)}" data-in="${esc(r.reviewed)}">` +
+      `<title>${esc(mname(r.reviewer))} reviews ${esc(mname(r.reviewed))}: ${f(r.score, 2)}</title>` +
+      `<path class="rvarc" d="M${sx},${sy} Q${qx},${qy} ${ex},${ey}" stroke="${col}" stroke-width="${1 + 2.2 * r.score}" fill="none"/>` +
+      `<polygon class="rvhead" points="${tx},${ty} ${ex - ly1 * HALF},${ey + lx1 * HALF} ${ex + ly1 * HALF},${ey - lx1 * HALF}" fill="${col}"/></g>`; }).join('');
   const marks = ids.map(id => { const q = P[id], ly = slot[id], lx = q.right ? cx + R + LEAD : cx - R - LEAD;
     const lead = `<path d="M${q.x + (q.right ? 7 : -7)},${q.y} C${lx + (q.right ? -8 : 8)},${q.y} ${lx + (q.right ? -8 : 8)},${ly} ${lx},${ly}" stroke="var(--line)" stroke-width="1" fill="none"/>`;
-    return `${lead}<circle cx="${q.x}" cy="${q.y}" r="6" fill="${FAM[famOf(id)] || 'var(--grey)'}" stroke="var(--card)" stroke-width="2"><title>${esc(names[id])}</title></circle>` +
-      `<text x="${lx + (q.right ? 4 : -4)}" y="${ly + fs / 3}" text-anchor="${q.right ? 'start' : 'end'}" font-size="${fs}" fill="var(--soft)">${esc(names[id])}</text>`; }).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Peer reviews">${arcs}${marks}` +
+    // The transparent disc is the hit target: a 6px dot is too small to hover reliably.
+    return `${lead}<g class="rvnode" data-agent="${esc(id)}"><title>${esc(names[id])}</title>` +
+      `<circle cx="${q.x}" cy="${q.y}" r="11" fill="transparent"/>` +
+      `<circle class="rvdot" cx="${q.x}" cy="${q.y}" r="6" fill="${FAM[famOf(id)] || 'var(--grey)'}" stroke="var(--card)" stroke-width="2"/></g>` +
+      `<text class="rvlabel" data-agent="${esc(id)}" x="${lx + (q.right ? 4 : -4)}" y="${ly + fs / 3}" text-anchor="${q.right ? 'start' : 'end'}" font-size="${fs}">${esc(names[id])}</text>`; }).join('');
+  return `<svg class="rvring" viewBox="0 0 ${W} ${H}" role="img" aria-label="Peer reviews, drawn from each reviewer to the agent it reviewed">${arcs}${marks}` +
     `${rv.length ? '' : `<text x="${cx}" y="${cy}" text-anchor="middle" font-size="13" fill="var(--soft)">Peer review is off</text>`}</svg>`;
 }
+// Hovering one agent is the only way to read four links out of thirty. Its outgoing reviews stay
+// solid, its incoming ones go dashed, and the rest fade; leaving the ring restores all of them.
+// Delegated once, because the ring is drawn in three places and redrawn on every what-if.
+function focusReviews(svg, id) {
+  svg.querySelectorAll('.rvlink').forEach(g => {
+    const out = g.dataset.out === id, got = g.dataset.in === id;
+    g.classList.toggle('out', out);
+    g.classList.toggle('in', got);
+    g.classList.toggle('dim', id != null && !out && !got);
+  });
+  svg.querySelectorAll('[data-agent]').forEach(n => {
+    n.classList.toggle('on', n.dataset.agent === id);
+    n.classList.toggle('dim', id != null && n.dataset.agent !== id);
+  });
+}
+document.addEventListener('pointerover', e => {
+  const svg = e.target.closest?.('.rvring') || null;
+  const node = svg ? e.target.closest('[data-agent]') : null;
+  document.querySelectorAll('.rvring').forEach(s => focusReviews(s, s === svg && node ? node.dataset.agent : null));
+}, true);
 // One strip per asset class. `judged` is off for stage 2's first half: the forecast methods run
 // before any judge exists, so showing the judged mark there would put the next stage's decision
 // inside this one. The legend's marks carry the same colours the strip draws.
@@ -665,7 +704,7 @@ function reviewMatrix(ev) {
   const ids = ev.ids, rv = S.b.committee.reviews.filter(r => S.pc.has(r.reviewer) && S.pc.has(r.reviewed));
   return `<div style="overflow-x:auto"><div class="mx" style="grid-template-columns:128px repeat(${ids.length},minmax(30px,1fr));min-width:${128 + 32 * ids.length}px"><span></span>${ids.map(c => `<span class="vh" title="${esc(mname(c))}">${esc(mname(c))}</span>`).join('')}
     ${ids.map(r => `<span class="lab">${esc(mname(r))}</span>${ids.map(c => { const x = rv.find(q => q.reviewer === r && q.reviewed === c); return x ? `<span data-rv="${esc(r)}|${esc(c)}" style="background:color-mix(in srgb, ${scoreCol(x.score)} 40%, var(--card));cursor:pointer" title="${esc(mname(r))} reviews ${esc(mname(c))}: ${f(x.score, 2)}">${f(x.score, 1).replace(/^0/, '')}</span>` : '<span></span>'; }).join('')}`).join('')}</div></div>
-    <p class="fx" style="margin-top:8px">Rows review columns. Tap a score to read the review.</p><div id="rvtext"></div>`;
+    <p class="fx" style="margin-top:8px">One row is an agent's two <b>outgoing</b> reviews; one column is the two it <b>received</b>. Read across for what it wrote, down for what was written about it. Tap a score to read the review.</p><div id="rvtext"></div>`;
 }
 function techGrid(ev) {
   const list = S.b.ensembles;
@@ -826,7 +865,9 @@ function renderTransport(ev) {
     <p class="tcap"><b>${cur ? `${S.step + 1}. ` : ''}${esc(t)}</b> <span>${cur ? esc(AG[cur].name) : esc(s)}</span></p>
     <div class="tsegs">${ids.map((id, i) => `<button class="${i === S.step ? 'on' : i < S.step ? 'done' : ''}" data-s="${i}" title="${esc(AG[id].name)}" aria-label="Step ${i + 1}: ${esc(AG[id].name)}"></button>`).join('')}</div>`;
   $('#tp').onclick = () => go(S.step - 1); $('#tn').onclick = () => go(S.step + 1);
-  $('#tplay').onclick = () => (S.playing ? stopPlay() : startPlay());
+  // Both branches have to redraw: `stopPlay` only clears the timer, so without this the button
+  // keeps the pause icon after a pause and the step looks stuck. `startPlay` redraws itself.
+  $('#tplay').onclick = () => { if (S.playing) { stopPlay(); renderTransport(evaluate()); } else startPlay(); };
   document.querySelectorAll('.tsegs button').forEach(x => x.onclick = () => go(+x.dataset.s));
 }
 function renderNow(ev) {
@@ -960,7 +1001,7 @@ function renderPolicy(ev) {
   el.innerHTML = `
     <div class="card polcard">
       <div class="pol-top">
-        <div><p class="k">Investment Policy Statement</p><h3>Version ${esc(pol.version)}, ${esc(pol.status)}.</h3>
+        <div><p class="k">Investment Policy Statement</p><h3>Version ${esc(pol.version)}${pol.status === 'ratified' ? '' : `, ${esc(pol.status)}`}.</h3>
           ${ipsProvenance(pol)}
           <p class="note">${pol.ratified_on ? `Dated ${esc(pol.ratified_on)}. ` : ''}Four measured limits, five structural rules and three escalation triggers. Every agent reads it; the risk officer checks every candidate against it by one shared function, and the CIO may only recommend a portfolio that passes.</p></div>
         <div class="pol-score"><div class="big ${r?.compliant === false ? 'no' : 'ok'}">${r ? (r.compliant ? 'Passes' : 'Breaches') : '–'}</div><p class="k">${ev.ids.filter(i => ev.version(i).compliant).length} of ${ev.ids.length} candidates pass on their own</p></div>
@@ -991,7 +1032,7 @@ function renderBento(ev) {
   const risk = ev.ids.map(i => [mname(i), ev.byId[i].risk.score || 0, ev.version(i).compliant ? 'var(--green)' : 'var(--red)']).sort((x, z) => z[1] - x[1]);
   $('#bento').innerHTML = `
     <div class="bx w3" data-open="vote"><p class="k">Borda vote</p><h3>${on('vote') ? `${esc(mname(ev.tally.ranked[0]))} leads with ${ev.tally.points[ev.tally.ranked[0]]} points.` : 'The vote is off.'}</h3><div id="race">${race(ev, S.race)}</div><button class="play-btn" id="recount">Count the ballots one by one</button></div>
-    <div class="bx w3" data-open="peer_review"><p class="k">Peer review</p><div class="big">${rv.length ? f(rv.reduce((s, x) => s + x.score, 0) / rv.length, 2) : '–'}</div><p class="k">mean score across ${rv.length} reviews</p><div class="ringwrap tile">${reviewRing(ev, 190)}</div><p class="fx"><span style="color:var(--blue)">—</span> ≥ 0.7 · <span style="color:var(--grey)">—</span> 0.4–0.7 · <span style="color:var(--orange)">—</span> below 0.4</p></div>
+    <div class="bx w3" data-open="peer_review"><p class="k">Peer review</p><div class="big">${rv.length ? f(rv.reduce((s, x) => s + x.score, 0) / rv.length, 2) : '–'}</div><p class="k">mean score across ${rv.length} reviews</p><div class="ringwrap tile">${reviewRing(ev, 190)}</div><p class="fx">Each arrow points at the agent reviewed. Hover one to see the two reviews it wrote and the two it received. <span style="color:var(--blue)">—</span> ≥ 0.7 · <span style="color:var(--grey)">—</span> 0.4–0.7 · <span style="color:var(--orange)">—</span> below 0.4</p></div>
     <div class="bx w6" data-open="vote" data-tab="judging"><p class="k">Every ballot</p><h3>Who voted for whom.</h3>${ballotMatrix(ev)}</div>
     <div class="bx w3" data-open="vote" data-tab="judging"><p class="k">From points to the shortlist</p><h3>Vote plus metric.</h3>${composite(ev)}</div>
     <div class="bx w3" data-open="cma_judge"><p class="k">18 forecast judges</p><div class="big">${sgn(shift, 2)}<span style="font-size:20px"> pp</span></div><p class="k">from the rule-based blend, on average</p>${judgeStrips(10)}</div>
@@ -1128,7 +1169,8 @@ function judgingBody(id, ev) {
       return `${judgeStrips(18)}${pick ? `<p class="k" style="margin-top:14px;font-size:14px;color:var(--soft)">The biggest call: ${esc(pick.name)}, ${pct(pick.blend_pct, 2)} → ${pct(pick.final_pct, 2)}</p>${more(pick.rationale, 520)}` : ''}`; }
     case 'covariance': return covEvidence() + (b.covariance?.what_would_change_it ? `<p class="fx-h" style="margin-top:16px">What would change this choice</p>${more(b.covariance.what_would_change_it, 420)}` : '');
     case 'cro': return `${rows(ev.ids.map(i => [mname(i), ev.byId[i].risk.score || 0, ev.version(i).compliant ? 'var(--green)' : 'var(--red)']).sort((x, z) => z[1] - x[1]), {max: 1, d: 2, unit: ''})}${ev.ids.slice(0, 15).map(i => `<details class="more"><summary>${esc(mname(i))}: what binds</summary>${more(ev.byId[i].risk.commentary, 420, 'note')}</details>`).join('')}`;
-    case 'peer_review': return `<div class="ringwrap">${reviewRing(ev, 215)}</div>${reviewMatrix(ev)}`;
+    case 'peer_review': return `<div class="ringwrap">${reviewRing(ev, 215)}</div>
+      <p class="fx" style="margin-top:-8px;text-align:center">Every arrow runs from the reviewer to the agent it reviewed. Hover an agent to keep only its own four links: the two it wrote stay solid, the two it received turn dashed.</p>${reviewMatrix(ev)}`;
     case 'vote': return `<p class="k" style="font-size:15px;font-weight:600;margin-bottom:8px">Every ballot</p>${ballotMatrix(ev)}<p class="k" style="font-size:15px;font-weight:600;margin:18px 0 8px">From points to the shortlist</p>${composite(ev)}`;
     case 'revision': return dumbbells(ev);
     case 'cio': return `${techGrid(ev)}${b.cio ? `<div style="margin-top:14px">${more(b.cio.rationale, 620)}</div>` : ''}`;
@@ -1148,9 +1190,14 @@ function candBody(id, ev) {
   if (S.tab === 'io') return pair(fileCard('cma.json × 18', rows(b.cma.map(a => [short(a.asset), a.final_pct, GC[S.groupOf[a.asset]]]), {d: 1})) + fileCard('covariance.json', `<b>${esc(cap(b.covariance?.method))}</b>`),
     fileCard(`pc_proposal.json${p === c.revised ? ' (revised)' : ''}`, `<div style="width:170px;margin:auto">${donut(p.weights, {size: 170, thick: 24})}</div><div class="kv"><div><b>${pct(p.return_pct, 2)}</b><span>return</span></div><div><b>${pct(p.vol_pct, 2)}</b><span>volatility</span></div><div><b>${f(p.effective_n, 1)}</b><span>effective assets</span></div></div>${p.compliant ? '<div class="guard">' + IC.shield + '<span>Meets every policy limit on its own.</span></div>' : `<p class="note" style="color:var(--red);margin-top:8px">${(p.violations || []).map(esc).join('<br>')}</p>`}${weightRows(p.weights)}`));
   const got = b.committee.reviews.filter(r => r.reviewed === id && S.pc.has(r.reviewer));
+  // Both sides, named for the direction: the sheet used to show only what was written about this
+  // agent, which is half of what the protocol gives it and the half a reader cannot infer.
+  const sent = b.committee.reviews.filter(r => r.reviewer === id && S.pc.has(r.reviewed));
+  const review = (r, who) => `<p style="font-size:13.5px;margin-top:6px"><b>${esc(mname(who))}</b> <span class="chg ${r.score >= 0.5 ? 'up' : 'down'}">${f(r.score, 2)}</span><br><span class="note">${esc((r.weaknesses || [])[0] || r.rationale || '')}</span></p>`;
   const votes = b.committee.ballots.filter(v => S.pc.has(v.voter)).map(v => [mname(v.voter), ballotPoints(v)[id] || 0]).filter(x => x[1]);
   return pair(fileCard('Risk officer', `<div class="kv"><div><b>${f(c.risk.score, 2)}</b><span>risk score</span></div><div><b>${pct(c.risk.drawdown_pct, 1)}</b><span>backtest drawdown</span></div></div><ul style="margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--soft)">${(c.risk.key_risks || []).map(k => `<li>${esc(k)}</li>`).join('')}</ul>`)
-    + fileCard(`Reviews received · ${got.length}`, got.map(r => `<p style="font-size:13.5px;margin-top:6px"><b>${esc(mname(r.reviewer))}</b> <span class="chg ${r.score >= 0.5 ? 'up' : 'down'}">${f(r.score, 2)}</span><br><span class="note">${esc((r.weaknesses || [])[0] || r.rationale || '')}</span></p>`).join('') || '<p class="note">none</p>'),
+    + fileCard(`Reviews received · ${got.length}`, got.map(r => review(r, r.reviewer)).join('') || '<p class="note">none</p>', 'what the other agents wrote about this portfolio')
+    + fileCard(`Reviews written · ${sent.length}`, sent.map(r => review(r, r.reviewed)).join('') || '<p class="note">none</p>', 'what this agent wrote about two others'),
     fileCard(`Ballots · ${ev.tally.points[id] ?? 0} points · rank ${ev.tally.ranked.indexOf(id) + 1}`, votes.length ? rows(votes, {max: 5, d: 0, unit: '', c: 'var(--orange)'}) : '<p class="note">No voter ranked it.</p>') + (c.revised ? fileCard('Revision', dumbbells({...ev, tally: {...ev.tally, shortlist: [id]}})) : ''));
 }
 function renderSheet() {

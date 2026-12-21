@@ -411,6 +411,21 @@ details.terms{margin-top:8px}
 .ringwrap{max-width:640px;margin:16px auto 18px}
 .ringwrap.tile{max-width:none;margin:2px 0 0;flex:1;display:grid;place-items:center}
 .ringwrap svg{width:100%;height:auto;display:block;overflow:visible}
+/* A review points from the reviewer to the agent it reviewed. Resting state is every link at
+   once, which is only legible in aggregate; hovering an agent is what separates the two it wrote
+   from the two it received, so the states below are the figure's real reading mode. Transitions
+   are short because the pointer moves between adjacent dots quickly. */
+.rvring .rvlink{opacity:.55;transition:opacity .12s ease}
+.rvring .rvlabel{fill:var(--soft);transition:opacity .12s ease,fill .12s ease}
+.rvring .rvnode{cursor:pointer}
+.rvring .rvlink.dim{opacity:.06}
+.rvring .rvlink.out,.rvring .rvlink.in{opacity:1}
+/* Dashed is the received side. Direction is already in the arrowhead; the dash is what survives
+   when two links overlap near a dot and the heads sit on top of each other. */
+.rvring .rvlink.in .rvarc{stroke-dasharray:4 3}
+.rvring [data-agent].dim{opacity:.28}
+.rvring .rvlabel.on{fill:var(--ink);font-weight:600}
+.rvring .rvnode.on .rvdot{r:8}
 .strip-key{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px}
 .strip-key span{display:inline-flex;align-items:center;gap:5px}
 .strip-key i{font-style:normal;font-size:13px;line-height:1}

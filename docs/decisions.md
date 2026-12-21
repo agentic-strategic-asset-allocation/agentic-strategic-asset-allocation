@@ -1759,3 +1759,37 @@ model calls and $2.53, because it had already passed the point where the data qu
   passes `--no-wrds` to every child, so a twenty-date backtest pays one connection check, not
   twenty, and cannot change its answer halfway through. The flag sits on each subcommand
   (`saa-backtest run --no-wrds`), not before it, because that is where a person would type it.
+
+## 88. A peer review is drawn as an arrow, and one agent's four links can be read on their own
+
+Faculty review, 2026-12-21: on the peer-review figure "it is difficult to distinguish incoming
+from outgoing peer reviews". It was: the ring drew thirty undirected arcs between fifteen dots,
+and a review has a direction the drawing threw away. Nothing on the page said whether an arc
+was a review an agent wrote or one it received, and the two carry opposite meanings — one is
+its judgment of a peer, the other is the criticism it has to answer in the revision stage.
+
+**The figure now draws direction three ways, in order of how hard the reader has to work.**
+
+1. **An arrowhead on the reviewed end.** Each link is trimmed clear of both dots along the
+   curve's own tangent, so the head sits in open space rather than under the dot it points at.
+   Readable without interacting at all, which is what the website's visitors get.
+2. **Hovering an agent keeps only its own four links**, the two it wrote solid and the two it
+   received dashed, with the rest at 6% opacity and its label bolded. Four links out of thirty
+   is the only way the question "what happened to *this* agent" is answerable on one ring.
+3. **The dash, not just the head.** Reviews are frequently reciprocal — `equal_weight` and
+   `inverse_variance` review each other in `december-2026` — and two reciprocal arcs share
+   almost the same curve, so their heads overlap at the dots. The dash is what survives that.
+
+`focusReviews` is bound once, by delegation, because the ring is drawn in three places and
+redrawn on every what-if; the figure itself stays a pure string-returning function.
+
+**The other two surfaces say it in words rather than redraw.** The matrix caption now reads
+"one row is an agent's two outgoing reviews; one column is the two it received" instead of
+"rows review columns", which was correct and still left the reader to work out which end was
+which. The agent sheet showed only `Reviews received` — half of what the protocol gives an
+agent, and the half a reader cannot infer — so `Reviews written` sits beside it.
+
+**Rejected:** an SVG `marker-end` with `context-stroke` fill. One marker definition would have
+been less markup than thirty polygons, but the arc colour varies with the review's score and
+`context-stroke` is the only way a shared marker can follow it. Drawing the triangle per link
+costs about fifteen characters each and has no browser question attached.
