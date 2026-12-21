@@ -299,13 +299,14 @@ def _estimator_table(run_dir: Path) -> list[dict]:
 def _correlation_backfill(run_dir: Path, records: list[dict], config, store) -> str | None:
     """Fill in the matrix-wide correlation figures for a run made before decision 91.
 
-    The record is a deterministic function of the lake, the run's as-of and the benchmark, so
-    these are the run's own figures rather than estimates -- but the agent never saw them, and
-    its rationale argues only from the volatility error. They are therefore computed here and
-    marked, never written back into the run: the stored record has to stay what the agent was
-    shown. Same shape as the grounding gauge's `source: "recomputed"`.
+    The record is a property of the estimators given the data, not of the run: it is a
+    deterministic function of the lake, the run's as-of and the benchmark. Filling it in here
+    therefore gives the run's own figures rather than estimates, and the point-in-time windows
+    hold -- an as-of in 2008 is scored on year-ends up to 2008, not on today's.
 
-    Returns the source marker, or None when there is nothing to fill or no lake to fill from.
+    It is never written back into the run folder. The stored record has to stay what the agent
+    was shown, so the filling is a property of the bundle and lasts only as long as it. The
+    returned marker is kept in the bundle for debugging and is not rendered.
     """
     if not records or all(r.get("correlation_error") is not None for r in records):
         return None
@@ -371,7 +372,7 @@ def _covariance(run_dir: Path, config=None, store=None) -> dict | None:
         "vols_pct": b.get("volatilities_pct"),
         "corr": np.round(corr, 3).tolist(),
         "validation": validation,
-        # Set only when the figures above were filled in after the run; the page says so.
+        # Metadata only, for working out where a run's figures came from. Nothing renders it.
         "correlation_source": corr_source,
         "estimators": _estimator_table(run_dir),
         "rationale": j.get("rationale"),

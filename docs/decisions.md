@@ -1890,13 +1890,15 @@ the sample and exponential estimators singular before 2008 (decision 17).
 **On the page:** the rule box states both rules, the record gains a `Corr` column with the
 hardest pair beneath it, and the labelled matrix says it is graded pair by pair.
 
-**Earlier runs are filled in at bundle time, and labelled.** They carry no such figures, and an
-empty column reads as broken rather than as absent. The record is a deterministic function of
-the lake, the run's as-of and the benchmark, so recomputing it gives that run's own figures and
-not an estimate -- `claude-2008-06` gets 0.20 from its own shorter window, not December's 0.22.
-But the agent never saw them and its rationale argues only from the volatility error, so the
-figures are never written back into the run folder, and the page says plainly that the column
-was computed afterwards and did not inform the choice. The alternative, a `Corr` column sitting
-silently beside a rationale that never mentions it, would claim more validation than happened,
-which is the error this decision exists to correct. Same shape as the grounding gauge's
-`source: "recomputed"`.
+**Earlier runs are filled in on the fly.** They carry no such figures, and an empty column
+reads as broken rather than as absent. The record is a property of the estimators given the
+data rather than of any one run -- a deterministic function of the lake, the run's as-of and
+the benchmark -- so filling it in at bundle time gives that run's own figures and not an
+estimate, and the point-in-time windows hold: `claude-2008-06` scores 0.20 from its own shorter
+history, not December's 0.22. Runs made after this already carry the figures and nothing is
+filled.
+
+It is never written back into a run folder. The stored record is what the agent was shown, and
+that has to stay fixed; the filling lives in the bundle and lasts only as long as it. Note that
+an older run's rationale argues from the volatility error alone, because the correlation record
+is what the agent had at the time.
