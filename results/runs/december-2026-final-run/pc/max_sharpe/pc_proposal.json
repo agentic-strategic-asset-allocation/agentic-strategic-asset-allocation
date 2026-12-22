@@ -1,0 +1,181 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "pc_proposal",
+    "agent": "pc-max-sharpe",
+    "pipeline_run_id": "december-2026-final-run",
+    "as_of": "2026-12-21",
+    "generated_at": "2026-12-21T22:52:59.116513Z",
+    "produced_by": "hybrid",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261217T221238Z",
+        "sha256": "5307332ec5a3a71853a6ca706e9da3eb7e6e0418d2361bc1cab46885138f3ef7"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261217T221238Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261217T221238Z",
+        "sha256": "8aa9fd01818520453c33dfe8b03c3aa1f460b1724f89db1138b834a374308d3a"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261217T221238Z",
+        "sha256": "030ed81d742ffaa5782302b0ab31fd521fcd11aecacca08886e7b7b641706503"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 1046,
+        "output_tokens": 1265,
+        "cache_read_tokens": 7801,
+        "cost_usd": 0.0163022,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": null
+  },
+  "body": {
+    "agent_id": "max_sharpe",
+    "method": "Maximum Sharpe ratio",
+    "category": "return_optimized",
+    "weights": {
+      "us_value": 0.5010466660433337,
+      "short_treasuries": 0.26472041961703197,
+      "long_treasuries": 0.19282283589327712,
+      "reits": 0.014766925837114721,
+      "gold": 0.026643152609242545
+    },
+    "expected_return_pct": 7.43074822299076,
+    "expected_volatility_pct": 8.000645328923023,
+    "sharpe_ratio": 0.45005722350592703,
+    "effective_n": 3.2358924702378618,
+    "ex_ante_tracking_error_pct": 4.08296971506616,
+    "ips_compliance": {
+      "compliant": true,
+      "violations": [],
+      "not_evaluated": [
+        "objectives.max_drawdown"
+      ]
+    },
+    "rationale": "This is maximum Sharpe at a different setting, not the tangency portfolio. The default tangency point has only 1.92% volatility and a Sharpe of 0.64, which is a near-cash portfolio far below the IPS 8-12% band. I lowered risk aversion to gamma = 4.522 to walk along the same long-only efficient frontier until volatility reached 8.00%, the band floor. The tuning cost Sharpe, from 0.64 to 0.45, in exchange for 7.43% expected return and an IPS-compliant ex-ante result. The IPS is ratified. Ex-ante compliance covers return, volatility and tracking error only; the CRO still has to test the drawdown limit in a backtest, so this is not a fully compliant result yet.\n\nThe portfolio is a barbell: one equity position paired with short and long Treasuries, plus small real-asset sleeves. At 3.2 effective assets, it is much more concentrated than the heuristic and risk-structured proposals. I read that as the method following the CMA spread. The judged CMAs favour one equity exposure over the rest of the equity block, and the optimiser pays for that view by funding it from low-risk ballast. It may also reflect near-collinearity among the equity assets, which lets small differences in expected return decide which one wins. I cannot separate those two explanations from the output alone, and a reviewer should treat the 50% equity position as only as reliable as the CMA gap behind it.\n\nIn a late-cycle regime the paper found that agents preferred covariance-driven methods over return-forecast methods. This proposal sits on the other side of that argument. Its case is narrow: if the judged CMAs carry real information about relative value, this is the portfolio that uses it directly, and it reaches the volatility floor without leverage. The ensemble's other members mostly ignore return forecasts, so this one adds a return-forecast view that they do not have.",
+    "revision_of": null,
+    "notes": "Key assumption: The judged CMAs, especially the expected-return gap between the large equity position and the other equity-like assets, are accurate enough to concentrate on. The optimiser treats them as known, so the weights are only as reliable as that gap. Main weakness: It inherits all the estimation error in the CMAs and amplifies it. Half the portfolio rests on one equity position, and the effective number of assets is only 3.2 of 18. A modest error in that one CMA, or in its covariance with the other equities, would change the allocation heavily. Tuning gamma also moved the portfolio off the tangency point, so the Sharpe of 0.45 is a compliance-driven choice rather than the method's optimum. The weights are not robust or diversified, and the 4.08% tracking error to the benchmark is mostly a bet on one asset. Preferred when: It should be preferred when the CMA judge's views are well supported and the regime does not make return forecasts unusually noisy. It also suits a CIO who wants a return-forecast tilt in an otherwise covariance-driven ensemble and accepts concentration to get it. As an ensemble component, it adds the CMA-driven value tilt and long-duration Treasury ballast that the heuristic and risk-parity proposals lack, which diversifies the ensemble's sources of return. Invalidated if: This portfolio is the wrong choice if the equity CMA gap proves spurious, for instance if the value premium it assumes is smaller than the judge estimated or if the covariance matrix is understating the overlap between equity exposures. It is also wrong if the late-cycle regime brings an equity drawdown that breaches the IPS drawdown limit in the CRO's backtest, or if the CRO finds the portfolio fails on a measure the ex-ante check does not cover. A peer-review finding that the CMAs for the concentrated asset are low-confidence would also undermine it.",
+    "tuning": {
+      "parameter": "risk_aversion",
+      "value": 4.522040760621748,
+      "untuned_volatility_pct": 1.916503498872797,
+      "reached_band": true,
+      "untuned_sharpe": 0.6417711793157049
+    }
+  }
+}

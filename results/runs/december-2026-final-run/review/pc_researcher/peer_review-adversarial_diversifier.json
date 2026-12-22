@@ -1,0 +1,185 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "peer_review",
+    "agent": "review-pc-researcher",
+    "pipeline_run_id": "december-2026-final-run",
+    "as_of": "2026-12-21",
+    "generated_at": "2026-12-21T22:58:41.239829Z",
+    "produced_by": "llm",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261217T221238Z",
+        "sha256": "5307332ec5a3a71853a6ca706e9da3eb7e6e0418d2361bc1cab46885138f3ef7"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261217T221238Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261217T221238Z",
+        "sha256": "8aa9fd01818520453c33dfe8b03c3aa1f460b1724f89db1138b834a374308d3a"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261217T221238Z",
+        "sha256": "030ed81d742ffaa5782302b0ab31fd521fcd11aecacca08886e7b7b641706503"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      },
+      {
+        "contract": "pc_proposal",
+        "path": "pc/adversarial_diversifier/pc_proposal.json",
+        "sha256": null
+      },
+      {
+        "contract": "cro_report",
+        "path": "review/adversarial_diversifier/cro_report.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 3854,
+        "output_tokens": 3130,
+        "cache_read_tokens": 3401,
+        "cost_usd": 0.0396882,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": 53257541
+  },
+  "body": {
+    "reviewer_agent_id": "pc_researcher",
+    "reviewer_category": "pc_researcher",
+    "reviewed_agent_id": "adversarial_diversifier",
+    "reviewed_category": "non_traditional",
+    "kind": "inter_category",
+    "strengths": [
+      "It is candid about what it is. It calls itself a boundary marker rather than an allocation, states the three IPS breaches without minimising them, and says it should never be preferred standalone.",
+      "The numbers hang together. A 4.61% return, 1.62% volatility and 0.48 Sharpe imply a risk-free rate near 3.8%. The CRO's backtest volatility (1.62%) matches the ex-ante figure and the backtest Sharpe (0.45) is close to 0.48, so the covariance for two low-variance assets is not the problem.",
+      "It flags its own fragility. It notes that the Sharpe sits on a roughly 0.8% excess-return numerator over a 1.6% denominator, so small errors in the CMA carry or the risk-free input move it a lot. This is the right caveat and the CRO echoes it.",
+      "The proposal states its invalidation conditions (falling short rates, an ensemble risk-asset Sharpe clearly above 0.48 after estimation error). That makes the cash-corner reading testable.",
+      "As a diagnostic it is legible. The near-zero equity beta (0.02), the 0.45% monthly VaR and the -5.08% drawdown make it a clean low-risk reference leg."
+    ],
+    "weaknesses": [
+      "Premise: the Sharpe floor is scale-invariant, so it says nothing about whether a portfolio can meet the IPS return or volatility targets. Passing it admits any low-vol, cash-like portfolio. The proposal treats clearing the floor as evidence of quality, but the floor is silent on the dimension where this portfolio fails.",
+      "The 'distance from the consensus' is largely a measure of absent risk assets. It is not a discovered idea. The proposal concedes this, which leaves its informational value small. The 7.29% tracking error to the centroid mostly reflects missing equity and credit, not an alternative view.",
+      "The 0.48 Sharpe is a term-premium estimate in disguise. A 95% short-Treasury portfolio earns excess return only from short-Treasury carry over cash. The premise therefore needs the judged short-Treasury-over-cash spread to be stable, and it is the only source of return. A change in the rate path or the curve shape (cuts, flattening, a bill/cash spread that compresses) pushes the Sharpe under the floor.",
+      "The Sharpe comparison across volatility levels is weaker than presented. A 0.48 at 1.6% volatility and a ~0.4 at 8-12% volatility are not interchangeable. A cash corner Sharpe cannot be scaled to the band without leverage or financing costs, so the claim that it 'prices the risk premium the ensemble is being paid' overreaches.",
+      "Real-return and regime risk are understated. The 1993+ panel omits a high-inflation, rising-rate episode. In a late-cycle regime where inflation or short-rate surprises are live, a portfolio that is all short-rate carry has a real return of 1.77%, about 4 points under CPI+3%. The nominal VaR and drawdown look benign but do not capture purchasing-power loss.",
+      "Effective N of 1.2 means the result rests on one exposure with no diversification against a failure of that exposure. Its likely use as a 'ballast sleeve' is also questionable, because the ensemble already holds cash-like assets and this adds little beyond a cash allocation."
+    ],
+    "technical_errors": [
+      "The proposal's description of the target is inconsistent. It refers to the ensemble reaching 'the 8% floor' and to the '8% volatility floor'. The IPS has an 8-12% volatility band and a CPI+3% return target, not an 8% return floor. The wording conflates the two constraints.",
+      "It calls this the 'high-Sharpe, near-zero-volatility corner'. A Sharpe of 0.48 is only above the 75%-of-maximum floor. It is not shown to be the highest Sharpe available, and it is not the opposite vertex of the simplex in any proven sense. Maximising distance from the centroid subject to a Sharpe floor does not by itself pick the 'opposite corner', so this is a descriptive overstatement."
+    ],
+    "score": 0.35,
+    "rationale": "As a stress-test of the premise 'a Sharpe floor is enough', this proposal is honest and internally consistent. The statistics reconcile, the CRO confirms volatility, and the proposer names the fragility of its own Sharpe. The problem is the premise. A scale-invariant Sharpe floor does not protect against missing the IPS return and volatility targets, and a roughly 0.8% excess return over cash on a 1.6% denominator is thin and CMA-sensitive evidence. The distance it achieves from the consensus is mostly the absence of risk assets. The late-cycle regime does favour defensiveness, but this portfolio is the extreme of that and it would fail the return objective by about 4 points of real return. Its value is as a low-weight diagnostic or reference leg, not as a candidate. I put it at the low-middle of the range because the diagnostic is clearly labelled and its inputs are sound. There are no estimation errors, only an overstated argument for what the cash corner tells the ensemble. The IPS breaches are expected for a vertex portfolio and say what it contributes (ballast, low carry), not that it is invalid."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "cma",
+    "agent": "cma-judge",
+    "pipeline_run_id": "december-2026-final-run",
+    "as_of": "2026-12-21",
+    "generated_at": "2026-12-21T22:51:03.525857Z",
+    "produced_by": "hybrid",
+    "provenance": {},
+    "inputs": [
+      {
+        "contract": "cma_methods",
+        "path": "cma/hy_corporates/cma_methods.json",
+        "sha256": null
+      },
+      {
+        "contract": "signals",
+        "path": "cma/hy_corporates/signals.json",
+        "sha256": null
+      },
+      {
+        "contract": "historical_stats",
+        "path": "cma/hy_corporates/historical_stats.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-opus-5-5",
+        "tier": "flagship",
+        "effort": "high",
+        "input_tokens": 3833,
+        "output_tokens": 2144,
+        "cache_read_tokens": 7056,
+        "cost_usd": 0.0610344,
+        "attempts": 1
+      }
+    ],
+    "report_path": "cma/hy_corporates/cma.md",
+    "seed": null
+  },
+  "body": {
+    "asset_id": "hy_corporates",
+    "horizon_years": 3,
+    "expected_return_pct": 6.46,
+    "volatility_pct": 8.4245,
+    "method_range": [
+      6.0308,
+      7.9843
+    ],
+    "judgment": {
+      "selection": "custom_blend",
+      "method_weights": [
+        {
+          "method": "yield_building_block",
+          "weight": 0.7
+        },
+        {
+          "method": "bl_equilibrium",
+          "weight": 0.15
+        },
+        {
+          "method": "regime_adjusted",
+          "weight": 0.15
+        }
+      ],
+      "expected_return_pct": 6.46,
+      "confidence": "medium",
+      "dispersion": "tight",
+      "regime_logic": "Stage 1 calls a borderline late cycle at low confidence (0.32), with a 20-35% recession probability, restrictive real policy and flat rather than falling growth. HY's dominant exposure is the credit cycle (Growth ++), not the Fed, because duration is only 3-4 years. In late cycle the main risk is that realised defaults exceed the 2.5pp loss assumption, so I tilt toward the yield-based anchor and the equilibrium method rather than toward backward-looking averages. The regime_adjusted candidate keeps a 15% weight. It is conditioned on the 'expansion' label, the rule-based prior, and shows a weaker forward excess (+2.35%) than the unconditional figure. That is directionally consistent with late-cycle caution, but the regime classification is uncertain, so I do not lean on it heavily.",
+      "valuation_context": "Valuation is attractive on its own history: yield-level +0.85 and spread +0.84, with an 8.60% yield to worst against a 4.28% T-bill. Key consideration 1 applies directly. The yield is not the return, and yield_building_block already nets a 2.50pp expected credit loss, in line with roughly 4% defaults at 40% recovery. I did not subtract a loss again, because the starting spread is already netted once (no double count). I also did not add back a valuation premium, because the yield level already is the valuation signal. Consideration 2 (callability and left skew) argues against going above the yield-based figure: when spreads tighten, issuers refinance and cap the upside, while widening passes through in full. Wide spreads compensate, but in a late cycle they partly reflect higher prospective defaults.",
+      "signal_alignment": "The +0.29 composite is almost entirely the valuation pair. Technicals point the other way: trend -0.32, 12-1 momentum -0.23, mean reversion -0.12, and a 1-year return of only 0.35%. That pattern is consistent with recent spread widening that has raised the starting yield. The macro alignment signals are near zero. I read this as valuation confirming the yield-based anchor, while the weak technicals and late-cycle backdrop hedge against reaching above it. The 15% BL weight (6.03) supplies that hedge: it prices HY as an equity-like risk asset (0.72 correlation with US large cap, consideration 3), which is how it behaves in a growth shock.",
+      "rationale": "For a 3-4 year duration bond over a 3-year horizon, yield_building_block is the strongest single candidate. It takes 70% weight, and it is already net of the expected credit loss, so it meets consideration 1. historical_erp (7.98) gets zero weight for three reasons. Its 1990-2026 sample rode a secular fall in yields. The liquid index excludes the weakest issuers, so its history is cleaner than the asset class (consideration 5). And realised returns embed call-truncated upside that a forward view should not extrapolate (consideration 2). BL (15%) adds an equity-beta-consistent equilibrium view. Regime_adjusted (15%) adds the weaker forward excess observed after expansion-labelled months. The blend comes to 0.70×6.45 + 0.15×6.03 + 0.15×6.92 = 6.46%, slightly below the auto-blend's 6.69%. The difference is that I removed the historical method rather than accepting its confidence-weighted share. Dispersion is tight (1.95pp), so the choice is a modest refinement, not a large adjustment. Confidence is medium rather than high because of default risk in a late cycle at low regime confidence, and because the return distribution is left-skewed beyond its 8.42% volatility. The governing IPS (config/ips.yaml) is ratified."
+    }
+  }
+}

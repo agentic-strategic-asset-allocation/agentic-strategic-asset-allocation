@@ -1,0 +1,184 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "peer_review",
+    "agent": "review-market-cap-weight",
+    "pipeline_run_id": "december-2026-final-run",
+    "as_of": "2026-12-21",
+    "generated_at": "2026-12-21T22:58:41.226172Z",
+    "produced_by": "llm",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261217T221238Z",
+        "sha256": "5307332ec5a3a71853a6ca706e9da3eb7e6e0418d2361bc1cab46885138f3ef7"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261217T221238Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261217T221238Z",
+        "sha256": "8aa9fd01818520453c33dfe8b03c3aa1f460b1724f89db1138b834a374308d3a"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261217T221238Z",
+        "sha256": "030ed81d742ffaa5782302b0ab31fd521fcd11aecacca08886e7b7b641706503"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      },
+      {
+        "contract": "pc_proposal",
+        "path": "pc/inverse_volatility/pc_proposal.json",
+        "sha256": null
+      },
+      {
+        "contract": "cro_report",
+        "path": "review/inverse_volatility/cro_report.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 4230,
+        "output_tokens": 4171,
+        "cache_read_tokens": 3401,
+        "cost_usd": 0.0508502,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": 53257541
+  },
+  "body": {
+    "reviewer_agent_id": "market_cap_weight",
+    "reviewer_category": "heuristic",
+    "reviewed_agent_id": "inverse_volatility",
+    "reviewed_category": "heuristic",
+    "kind": "intra_category",
+    "strengths": [
+      "The execution is internally consistent. Weights sum to about 100%. The Herfindahl recomputed from the table is 0.073, matching the stated value. Active weights imply a 60/30/10 benchmark, and the stated equity (-33%) and fixed-income (+20.7%) active positions follow from it. The 14.8 effective assets (Meucci entropy) is below the 16 held, as it must be.",
+      "The weights look like inverse volatility working as designed rather than a degenerate input. Volatile sleeves (us_small_cap, REITs, commodities, gold) get 3.9-4.3%. Calmer bond sleeves get 9-12%. Nothing is pinned to a corner or dominated by one estimate.",
+      "The proposal states plainly what the method does not use. The weights never see the CMAs, and the 6.68% return and 0.36 Sharpe are an after-the-fact score, not an optimised output. It also treats the near-floor volatility as calibration luck, not a feature.",
+      "The assumption it names is the right one. Inverse volatility matches risk-contribution weighting only if correlations are similar across assets, and matches mean-variance only if Sharpe ratios are also similar. Its stated invalidation conditions (correlation spike across bonds and credit, CMAs carrying signal, spread widening) are the ones the CRO independently identifies.",
+      "Ex-ante volatility of 8.02% and backtest volatility of 8.03% agree, so the shrunk covariance diagonal describes the realised path well. The portfolio is IPS-compliant ex-ante and with the backtest drawdown (-22.85% vs a -25% limit).",
+      "Decision 61, excluding cash and short Treasuries, is disclosed as a design choice and its rationale is correct. Without it, the 1/σ rule would collapse into a cash fund."
+    ],
+    "weaknesses": [
+      "The method sees only asset-level volatility, so the 14.8 effective assets overstates factor diversification. Fixed income is about 61% of the portfolio, and about 43% sits in IG, HY, international sovereigns, international corporates and EM debt. These share rates and spread exposure. The realised benchmark beta of 0.76 with only 27% in equities shows how much equity-like risk sits in HY, EM debt, REITs and commodities. In a spread-widening or rising stock-bond-correlation episode, this is the portfolio's main exposure.",
+      "Drawdown headroom is thin. -22.85% against a -25% limit is about 2 points, and the CRO flags the backtest as favourable to a bond tilt because yields fell over the sample. The true rate-shock drawdown could be worse, and a breach is plausible in a regime different from 1993-2026.",
+      "Trailing volatility understates tail risk for HY and USD EM debt. These are sized as calm assets (9.1% and 5.5%) but behave like equity in stress. The 1/σ rule has no way to see this.",
+      "The universe cut is a discretionary input. Excluding cash and short Treasuries is justified, but where the exclusion line falls drives the whole result. Inverse volatility is sensitive to which low-volatility assets are admitted. Keeping intermediate Treasuries at 11.8% while dropping short Treasuries is a judgment the method does not make for itself.",
+      "There is no mechanism keeping volatility in the IPS band. At 8.02% against an 8% floor, a modest compression in asset volatilities would breach the floor. Compliance here is coincidental and fragile. If the CIO adopts anything close to this portfolio, the floor margin should not be relied on.",
+      "Tracking error of 4.55%, from a 55-point underweight in us_large_cap, makes it lag badly in an equity-led late-cycle rally. This is a relative-return cost, not a loss risk.",
+      "The rationale has two minor inconsistencies. It says the drawdown check 'remains' and that full compliance is not established, but the CRO's backtest check now shows it compliant. It also calls the regime a 'limited history' case while the backtest uses a 1993-2026 sample."
+    ],
+    "technical_errors": [],
+    "score": 0.62,
+    "rationale": "I audited execution because we share a framework. I found no misapplied estimator or number that fails to follow from the method. The Herfindahl, active weights, benchmark implied by the active weights, fixed-income and credit sums, and the implied risk-free rate behind the 0.36 Sharpe all reconcile. The weight pattern is what 1/σ produces: low weights for volatile equities, REITs and commodities, and high weights for calmer bond sleeves. The ex-ante and backtest volatility agree to 0.01 point. This is a clean, honest, transparent implementation, and the author is candid about its limits.\n\nThe score is held down by the limits of the method itself, not by execution errors. A weight-level effective N of 14.8 hides a heavily shared rates-and-credit factor, and the realised equity beta of 0.76 is far above what a 27% equity weight suggests. The 2-point drawdown margin sits on a sample that favours bonds. The volatility floor is met by coincidence. The universe truncation that avoids a cash-fund outcome is discretionary and isn't a neutral output of the rule. The portfolio is a defensible, estimation-error-free anchor, but its diversification is weaker in a late-cycle credit shock than the headline statistics suggest. An IPS breach is not what limits this score. It is compliant, but with little margin on drawdown and on the volatility floor."
+  }
+}

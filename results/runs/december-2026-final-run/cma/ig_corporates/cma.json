@@ -1,0 +1,80 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "cma",
+    "agent": "cma-judge",
+    "pipeline_run_id": "december-2026-final-run",
+    "as_of": "2026-12-21",
+    "generated_at": "2026-12-21T22:51:03.524686Z",
+    "produced_by": "hybrid",
+    "provenance": {},
+    "inputs": [
+      {
+        "contract": "cma_methods",
+        "path": "cma/ig_corporates/cma_methods.json",
+        "sha256": null
+      },
+      {
+        "contract": "signals",
+        "path": "cma/ig_corporates/signals.json",
+        "sha256": null
+      },
+      {
+        "contract": "historical_stats",
+        "path": "cma/ig_corporates/historical_stats.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-opus-5-5",
+        "tier": "flagship",
+        "effort": "high",
+        "input_tokens": 3829,
+        "output_tokens": 2178,
+        "cache_read_tokens": 7056,
+        "cost_usd": 0.0616984,
+        "attempts": 1
+      }
+    ],
+    "report_path": "cma/ig_corporates/cma.md",
+    "seed": null
+  },
+  "body": {
+    "asset_id": "ig_corporates",
+    "horizon_years": 3,
+    "expected_return_pct": 5.98,
+    "volatility_pct": 7.127,
+    "method_range": [
+      5.2492,
+      6.9961
+    ],
+    "judgment": {
+      "selection": "custom_blend",
+      "method_weights": [
+        {
+          "method": "yield_building_block",
+          "weight": 0.9
+        },
+        {
+          "method": "bl_equilibrium",
+          "weight": 0.1
+        }
+      ],
+      "expected_return_pct": 5.98,
+      "confidence": "medium_high",
+      "dispersion": "tight",
+      "regime_logic": "Stage 1 calls the regime borderline late-cycle at low confidence (0.32): sticky inflation, restrictive real policy, flat growth and a 20-35% recession probability. The return comes through two legs. The Treasury leg, at roughly eight years of duration, gains if restrictive policy eases into a slowdown. The spread leg loses if late-cycle stress widens spreads and accelerates downgrades. Over three years these partly offset, so the regime does not justify a big move away from the starting yield. It does argue for a small haircut for downgrade and mark-to-market risk that a 0.10% loss assumption leaves out. Regime_adjusted (6.90%) is conditioned on past 'expansion' months, a label the macro agent explicitly doubts. It was also earned during the 1990-2026 secular fall in yields. I give it zero weight.",
+      "valuation_context": "Both valuation signals are positive. The BAMLC0A0CM spread scores +0.67, wide against its own history, and the BAA yield level scores +0.48, high against history. A 5.91% starting yield against a 4.28% T-bill means most of the yield is the Treasury leg, with a credit kicker on top. My view is mainly about the Treasury leg: the yield locked in now is the dominant predictor of return over a horizon near duration. Spread mean reversion makes the starting point favourable rather than capped (key consideration 4). Even so, I do not add a spread-tightening gain on top of the yield, for two reasons. The index's BBB share is now about half (key consideration 3), so 'wide against history' partly reflects lower quality rather than cheapness. And a late-cycle backdrop makes further widening as plausible as compression. Expected credit loss is small for IG (key consideration 2) and is netted only once, inside the building block.",
+      "signal_alignment": "The signal composite is mildly positive (+0.10) but split. Valuation is clearly bullish (spread +0.67, yield +0.48), while the technicals are bearish: 12-1 momentum -0.44, relative momentum -0.56 and trend -0.34. These reflect a -2.6% trailing year as yields rose. The macro alignment signals are close to zero. Over a 3-year horizon I let valuation dominate, which confirms the yield-based anchor rather than the higher historical figures. The weak momentum and late-cycle risk are hedged with a modest tilt toward the lower bl_equilibrium figure rather than ignored. No flow or positioning view is claimed, since none can be sourced.",
+      "rationale": "Dispersion is tight (5.25-7.00%), and yield_building_block (6.06%, confidence 0.80) is structurally the right anchor for an eight-year-duration bond over a 3-year horizon. I weight it 90%. The other 10% goes to bl_equilibrium (5.25%) as a deliberate small haircut. It covers downgrade migration in a BBB-heavy index, possible late-cycle spread widening, and the mark-to-market risk at a horizon shorter than duration. I am aware that BL is a CAPM/ETF-weight construct and do not lean on it beyond this hedge. historical_erp (7.00%) and regime_adjusted (6.90%) get zero weight. Both were earned over a secular decline in yields, on a higher-quality index (key consideration 3), and regime_adjusted is conditioned on an expansion label the macro view disputes. The auto-blend (6.16%) gives those two 31% combined, which overstates the forward return. Result: 0.9 x 6.06 + 0.1 x 5.25 = 5.98%, within range, about 1.7pp over T-bills, against 7.13% volatility. Portfolio construction should note key consideration 5: with a 0.58 correlation to US large cap that rises in stress, this is not a Treasury substitute for equity hedging. Governing IPS (config/ips.yaml) is ratified."
+    }
+  }
+}

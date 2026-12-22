@@ -1,0 +1,185 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "peer_review",
+    "agent": "review-black-litterman",
+    "pipeline_run_id": "december-2026-final-run",
+    "as_of": "2026-12-21",
+    "generated_at": "2026-12-21T22:58:41.222495Z",
+    "produced_by": "llm",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261217T221238Z",
+        "sha256": "5307332ec5a3a71853a6ca706e9da3eb7e6e0418d2361bc1cab46885138f3ef7"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261217T221238Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261217T221238Z",
+        "sha256": "8aa9fd01818520453c33dfe8b03c3aa1f460b1724f89db1138b834a374308d3a"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261217T221238Z",
+        "sha256": "030ed81d742ffaa5782302b0ab31fd521fcd11aecacca08886e7b7b641706503"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      },
+      {
+        "contract": "pc_proposal",
+        "path": "pc/resampled_efficient_frontier/pc_proposal.json",
+        "sha256": null
+      },
+      {
+        "contract": "cro_report",
+        "path": "review/resampled_efficient_frontier/cro_report.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 4248,
+        "output_tokens": 4170,
+        "cache_read_tokens": 3401,
+        "cost_usd": 0.050876199999999996,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": 53257541
+  },
+  "body": {
+    "reviewer_agent_id": "black_litterman",
+    "reviewer_category": "return_optimized",
+    "reviewed_agent_id": "resampled_efficient_frontier",
+    "reviewed_category": "return_optimized",
+    "kind": "intra_category",
+    "strengths": [
+      "The resampling is applied in the way that matters for this family. Each draw is solved with the tuned risk aversion before averaging, so the averaged portfolio is the resampled solution at that setting. It is not a resampled tangency portfolio that was rescaled afterwards.",
+      "The output looks like resampling working, not a degenerate input. All 18 assets are held and the weight entropy gives 13.8 effective assets. I recomputed HHI from the table and got about 0.0835, matching the stated 0.083. The entropy-based effective count above 1/HHI (about 12.0) is the expected relationship. Active weights and the 60/30/10 benchmark arithmetic check out.",
+      "Ex-ante volatility of 8.00% against backtest volatility of 7.97% shows the shrunk covariance matrix describes this portfolio well. That agreement supports the covariance side of the execution.",
+      "The proposal is candid about the cost of tuning (Sharpe 0.51 to 0.40), its floor-hugging position, and its key assumption that CMA errors are noise and not bias. It also states its own invalidation conditions, including drawdown, and does not call itself fully compliant.",
+      "The tilts are attributed to the CMAs and covariance structure, not to a macro call added by the proposer. That is the right framing for a method-driven candidate. The ex-ante limits for return, volatility and tracking error are met."
+    ],
+    "weaknesses": [
+      "The tuning targeted only the volatility floor. The result sits at 8.00% ex-ante volatility, and backtest volatility is 7.97%, so it is a few basis points inside or outside the band depending on the measure. Max drawdown is -25.02%, 2bp through the limit. A slightly different gamma, seed or draw length could flip both. The portfolio is calibrated to the edge of the feasible region, so its IPS status is fragile.",
+      "The drawdown breach is not noise. The sleeves that resampling favours (REITs 9.3%, value and small cap 14.8%, HY 4.8%, commodities 5.9%, long Treasuries 13.0%) share inflation and rate sensitivity, and they fell together in 2022. Resampling averages out estimation error in the weights but does not diversify this common factor exposure. The 13.8 effective assets overstates stress diversification.",
+      "The 0.3% in us_large_cap against a 60% benchmark weight accounts for most of the 4.43% tracking error. The portfolio replaces it with value, growth, small cap and REITs. Large cap overlaps heavily with value and growth, so the optimiser treats these as near-substitutes. Whether the near-zero large-cap weight reflects a real CMA signal or collinearity among the style sleeves is not examined. The proposal does not show it, and resampling is meant to wash out exactly this kind of near-tie.",
+      "Two inputs that drive the result were never tested: the resampling seed and the 10-year draw length. The number of draws (200) and the sampling uncertainty of the averaged weights are not reported either. For a method whose purpose is robustness to input noise, the proposal gives no evidence that the weights are stable across seeds.",
+      "The tuned portfolio loses the main selling point of resampling. At this gamma it is close to a diluted mean-variance solution with some weight smoothing. Moving along the resampled frontier to reach 8% volatility adds return-forecast exposure, which is where estimation risk concentrates. Backtest Sharpe (0.60) well above ex-ante Sharpe (0.40) mostly reflects realised returns exceeding the CMAs and says nothing about the method's skill.",
+      "The claim that the paper's agents leaned toward covariance-driven methods in late cycle is asserted, not shown, and it is used as support for the 'splits the difference' argument. It should not carry weight."
+    ],
+    "technical_errors": [
+      "The description of the tuning is internally inconsistent. It says the risk-aversion parameter was 'raised' to 5.597 and in the same sentence says this lowered it from the tangency point. In mean-variance, raising risk aversion lowers volatility, and reaching 8% from 3% needs less risk aversion. At most one of these is true. Either the direction is misstated or the parameterisation differs from the standard one. The reported value cannot be audited from the text, and the stated 3.00% to 8.00% move is only consistent with a reduction.",
+      "The proposal says volatility 'landed' on the 8.00% floor. A volatility that equals the IPS floor to two decimals after a continuous tuning parameter looks like a calibration to the band edge, so the setting was fitted to the constraint, not left to fall where it did. This is not an error in itself, but the wording hides a back-fitted parameter that was never checked against the drawdown limit."
+    ],
+    "score": 0.55,
+    "rationale": "As an execution of Michaud resampling, the portfolio is mostly sound. It is diversified (HHI and effective-count figures reconcile with the table), ex-ante and backtest volatility agree, and the tilts are CMA-driven rather than a hidden thesis. The problems are in the tuning and the risk it leaves. Gamma was set to hit the volatility floor and nothing else, so the portfolio sits exactly on the volatility floor and 2bp through the drawdown limit. The description of the gamma adjustment contradicts itself on direction, so the key parameter cannot be audited. The seed and draw length are untested, which is a gap for a method built to be robust to input noise. The real-asset and duration sleeves it favours share the inflation and rate exposure that caused the drawdown, and resampling does not address that. The IPS drawdown breach is useful evidence about what the portfolio contributes, and it does not disqualify the candidate. As a diversified, return-aware component with a known drawdown flaw, it is a respectable but not strong proposal. It would improve with a robustness check across seeds and draw lengths and a gamma set slightly inside both the volatility and drawdown limits."
+  }
+}

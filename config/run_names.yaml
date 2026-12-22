@@ -4,6 +4,9 @@
 #     name: <what the page calls it>
 #     publish: true    # shown on the website; false or missing keeps it on this computer
 
+december-2026-final-run:
+  name: December 2026, final run
+  publish: true
 claude5:
   name: December 2026
   publish: true
