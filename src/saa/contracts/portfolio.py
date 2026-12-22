@@ -62,9 +62,9 @@ class EstimatorValidation(Contract):
     abs_log_error: float = Field(ge=0.0)
     # Mean absolute error of the US large cap / intermediate Treasuries correlation.
     stock_bond_correlation_error: float | None = Field(default=None, ge=0.0)
-    # The same error over every off-diagonal pair (153 of them for 18 assets), so the record
-    # scores the matrix and not one pair of it. A covariance matrix is volatilities on the
-    # diagonal and correlations off it; grading only the diagonal leaves half of it unchecked.
+    # The same error over every off-diagonal pair (153 of them for 18 assets). A covariance
+    # matrix is volatilities on the diagonal and correlations off it, and the record grades
+    # both sides.
     correlation_error: float | None = Field(default=None, ge=0.0)
     # The worst single pair, and which one: a mean over 153 hides a near-collinear pair, and
     # that is the pair that makes a matrix hard to invert.

@@ -94,13 +94,12 @@ one and that is the pair an optimiser chokes on. As of 2026-12-17, year-ends 199
 | recent_volatility (6m) | 26 | 0.82 | **0.346** | 0.22 | 0.36 | long_treasuries / reits (0.64) |
 | regime_blend | 26 | 0.86 | 0.356 | 0.24 | 0.40 | intl_developed / long_treasuries (0.85) |
 
-**The stock-bond pair is not representative of the matrix.** Every estimator forecasts the
-matrix as a whole (0.20-0.24) far better than it forecasts that one pair (0.30-0.40). Read it
-as the hardest pair that matters, never as a stand-in for the rest: doing so overstates the
-correlation error by about half. The two measures also differ by margin. Exponential is best
-on both, but its edge over Ledoit-Wolf is 0.02 across the matrix against 0.06 on the single
-pair, and only the first is well inside the noise. The pair keeps its own column because it is
-the one the mandate turns on.
+**The two measures say different things.** Every estimator forecasts the matrix as a whole
+(0.20-0.24) better than it forecasts the stock-bond pair (0.30-0.40), which is one of the
+harder pairs in the set. The margins differ with them: exponential leads on both, by 0.02
+across the matrix and 0.06 on the pair, and only the first is well inside the noise. Both are
+reported, the matrix because it is what an optimiser consumes and the pair because it is what
+a 60/30/10 mandate turns on.
 
 (The record fits the blend with a neutral 0.5 confidence on the label current at each year-end
 and no recession override, since the macro agent's figures are not on record for past dates.

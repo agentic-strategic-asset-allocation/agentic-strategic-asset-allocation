@@ -61,10 +61,10 @@ the evidence say so (decision 63).
   - *corr error*, the mean absolute error over every off-diagonal pair -- all 153 of them --
     against the correlations realised over the next 36 months. Correlations need a longer
     window to measure than volatilities, which is why the horizon differs;
-  - *stock-bond error*, the same for that one pair. It decides how much a bond allocation
-    diversifies equity risk and it changed sign after 2020, so it is reported on its own as
-    well as inside the matrix-wide figure. Expect it to be the worse of the two: it is a hard
-    pair, not a representative one;
+  - *stock-bond error*, the same error for that one pair, reported on its own as well as
+    inside the matrix-wide figure. It decides how much a bond allocation diversifies equity
+    risk, and it changed sign after 2020. Expect it to run above the matrix-wide figure: it is
+    one of the harder pairs to forecast;
   - *worst pair*, the pair that came out hardest most often, named. A mean over 153 pairs
     hides a near-collinear one, and that is the pair an optimiser chokes on.
 
