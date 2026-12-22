@@ -66,8 +66,8 @@ class EstimatorValidation(Contract):
     # scores the matrix and not one pair of it. A covariance matrix is volatilities on the
     # diagonal and correlations off it; grading only the diagonal leaves half of it unchecked.
     correlation_error: float | None = Field(default=None, ge=0.0)
-    # The worst single pair, and which one: a mean hides a near-collinear pair, and that is the
-    # pair that makes a matrix hard to invert.
+    # The worst single pair, and which one: a mean over 153 hides a near-collinear pair, and
+    # that is the pair that makes a matrix hard to invert.
     worst_pair_error: float | None = Field(default=None, ge=0.0)
     worst_pair: str | None = None
 

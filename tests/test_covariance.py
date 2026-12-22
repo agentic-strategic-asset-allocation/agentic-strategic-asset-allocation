@@ -276,7 +276,7 @@ def test_validation_scores_every_estimator_out_of_sample(store, tmp_config):
 
 def test_the_record_grades_every_correlation_and_not_one_pair(store, tmp_config):
     """Volatility is the diagonal; this is the other half. All 153 off-diagonal pairs are
-    graded against the correlations realised over the next 36 months (decision 91)."""
+    graded against the correlations realised over the next 36 months."""
     dates = pd.date_range("1994-01-31", "2026-07-31", freq="ME")
     records = validate_estimators(
         store,
@@ -298,8 +298,8 @@ def test_the_record_grades_every_correlation_and_not_one_pair(store, tmp_config)
 
 
 def test_the_matrix_wide_error_is_not_the_stock_bond_error(store, tmp_config):
-    """They are different measures and the record must not quietly report one as the other:
-    on real data the single pair runs well above the matrix (0.36 against 0.22)."""
+    """Two different measures, and the record must not report one as the other: on real data
+    the single pair runs well above the matrix as a whole (0.36 against 0.22)."""
     dates = pd.date_range("1994-01-31", "2026-07-31", freq="ME")
     records = validate_estimators(
         store,

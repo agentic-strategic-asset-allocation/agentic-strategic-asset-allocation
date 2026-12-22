@@ -213,9 +213,8 @@ def _confidence(
     agreement = 1.0 - (dispersion / dispersion.max() if dispersion.max() else 0.0)
 
     # `dispersion_penalty` is how much of the base confidence the four dimensions agreeing is
-    # worth; the margin to the nearest classification threshold carries the rest. It was settable
-    # in config/macro_scoring.yaml and documented there, but the weight was written as a literal
-    # 0.5 here and the key was read by nothing, so editing it changed no number in any run.
+    # worth; the margin to the nearest classification threshold carries the rest. Both weights
+    # come from config/macro_scoring.yaml, so tuning the file moves the numbers a run reports.
     w = settings.dispersion_penalty
     base = (1.0 - w) * margin.fillna(0.0) + w * agreement.clip(0.0, 1.0)
     penalty = settings.coverage_penalty * (1.0 - coverage)

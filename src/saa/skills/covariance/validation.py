@@ -13,9 +13,6 @@ date only, and two of its forecasts are compared with what followed:
   missed the post-2020 sign change). The worst pair of each year is kept too: a mean over 153
   pairs hides a near-collinear one, and that is the pair that makes a matrix hard to invert.
 
-  Until 2026-12-21 only the stock-bond pair was scored, which left 152 of the 153 ungraded
-  while the agent chose an estimator and the dashboard drew the whole matrix (decision 91).
-
 The record is what the covariance agent weighs when it chooses an estimator for the current
 regime. Deterministic; no LLM.
 """

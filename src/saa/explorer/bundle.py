@@ -297,16 +297,15 @@ def _estimator_table(run_dir: Path) -> list[dict]:
 
 
 def _correlation_backfill(run_dir: Path, records: list[dict], config, store) -> str | None:
-    """Fill in the matrix-wide correlation figures for a run made before decision 91.
+    """Complete a validation record that carries no matrix-wide correlation figures.
 
-    The record is a property of the estimators given the data, not of the run: it is a
-    deterministic function of the lake, the run's as-of and the benchmark. Filling it in here
-    therefore gives the run's own figures rather than estimates, and the point-in-time windows
-    hold -- an as-of in 2008 is scored on year-ends up to 2008, not on today's.
+    The record is a property of the estimators given the data rather than of the run that
+    reads it: a deterministic function of the lake, the run's as-of and the benchmark. Deriving
+    it here therefore gives that run's own figures, and the point-in-time windows hold -- an
+    as-of in 2008 is scored on year-ends to 2008, never on today's.
 
-    It is never written back into the run folder. The stored record has to stay what the agent
-    was shown, so the filling is a property of the bundle and lasts only as long as it. The
-    returned marker is kept in the bundle for debugging and is not rendered.
+    The run folder is left untouched. A run's stored output is the record of what its agents
+    were given, so anything derived for the page lives in the bundle and lasts as long as it.
     """
     if not records or all(r.get("correlation_error") is not None for r in records):
         return None
@@ -372,7 +371,7 @@ def _covariance(run_dir: Path, config=None, store=None) -> dict | None:
         "vols_pct": b.get("volatilities_pct"),
         "corr": np.round(corr, 3).tolist(),
         "validation": validation,
-        # Metadata only, for working out where a run's figures came from. Nothing renders it.
+        # Where the figures came from, for debugging a bundle. Nothing renders it.
         "correlation_source": corr_source,
         "estimators": _estimator_table(run_dir),
         "rationale": j.get("rationale"),
@@ -920,8 +919,8 @@ def _asset_reference(config, store) -> list[dict]:
 def _policy(config) -> dict:
     """Every rule in `config/ips.yaml`, in the shape the policy panel draws.
 
-    The page used to carry five numbers out of this file. A visitor could see that a portfolio
-    was compliant without ever seeing what it was compliant with, which is the question a board
+    Carrying only a handful of numbers out of this file lets a visitor see that a portfolio was
+    compliant without ever seeing what it was compliant with, which is the question a board
     asks first.
     """
     ips = config.ips

@@ -251,12 +251,12 @@ def test_the_published_history_never_reads_or_carries_licensed_data(monkeypatch)
         public_asset_returns(load_config(), store)
 
 
-def test_a_run_made_before_the_matrix_record_is_filled_in_and_marked(tmp_path):
-    """Decision 91 added the matrix-wide correlation figures. Runs made before it carry none,
-    and the page would show an empty column; they are recomputed at bundle time and marked.
+def test_a_record_without_matrix_figures_is_completed_and_one_with_them_is_not(tmp_path):
+    """A validation record carrying no matrix-wide figures is completed at bundle time, so the
+    page never shows an empty column.
 
-    What must not happen is the opposite: a run that has its own figures being relabelled as
-    recomputed, which would understate evidence the agent actually weighed.
+    The guard that matters is the other direction: a record that already has its own figures
+    must be left exactly as it is, never overwritten by a fresh computation.
     """
     from saa.explorer.bundle import _correlation_backfill
 

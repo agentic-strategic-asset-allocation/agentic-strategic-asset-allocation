@@ -89,8 +89,8 @@ function fitLines(s, maxW, font, maxLines = 2) {
 }
 
 // ============================================================ long narratives: show a little, offer the rest
-// Every LLM narrative on this page used to be cut at a fixed length with no way to read on.
-// `more()` keeps the same opening and adds a control; the full text is held in the element so
+// An LLM narrative cut at a fixed length with no way to read on is worse than no excerpt at
+// all. `more()` keeps the opening and adds a control; the full text is held in the element so
 // nothing has to be fetched or re-rendered to expand it.
 let moreN = 0;
 function more(text, n = 420, cls = 'excerpt') {
@@ -871,8 +871,8 @@ function renderTransport(ev) {
     <p class="tcap"><b>${cur ? `${S.step + 1}. ` : ''}${esc(t)}</b> <span>${cur ? esc(AG[cur].name) : esc(s)}</span></p>
     <div class="tsegs">${ids.map((id, i) => `<button class="${i === S.step ? 'on' : i < S.step ? 'done' : ''}" data-s="${i}" title="${esc(AG[id].name)}" aria-label="Step ${i + 1}: ${esc(AG[id].name)}"></button>`).join('')}</div>`;
   $('#tp').onclick = () => go(S.step - 1); $('#tn').onclick = () => go(S.step + 1);
-  // Both branches have to redraw: `stopPlay` only clears the timer, so without this the button
-  // keeps the pause icon after a pause and the step looks stuck. `startPlay` redraws itself.
+  // Both branches redraw: `stopPlay` only clears the timer, so without this the button would
+  // keep the pause icon after a pause and the step would look stuck. `startPlay` redraws itself.
   $('#tplay').onclick = () => { if (S.playing) { stopPlay(); renderTransport(evaluate()); } else startPlay(); };
   document.querySelectorAll('.tsegs button').forEach(x => x.onclick = () => go(+x.dataset.s));
 }
@@ -920,9 +920,9 @@ function setTech(id) { S.tech = id; toast(`The CIO now combines with ${nice(id)}
 function toggleAgent(id, want) { if (!AG[id]?.toggle) return; if (want) S.off.delete(id); else S.off.add(id); S.step = -1; toast(`${AG[id].name} ${want ? 'joined the pipeline' : 'switched off: its inputs flow straight on'}`); render(); }
 
 // ============================================================ the policy
-// Every rule in config/ips.yaml, drawn as the margin it actually is. Before this the page could
-// say a portfolio was "compliant" without ever showing what it was compliant with, which is the
-// first thing a board asks. Each track shades the permitted region, marks the recommendation,
+// Every rule in config/ips.yaml, drawn as the margin it actually is. A page can otherwise call
+// a portfolio "compliant" without ever showing what it was compliant with, which is the first
+// thing a board asks. Each track shades the permitted region, marks the recommendation,
 // and scatters the fifteen candidates behind it so the spread is visible too.
 const SEV = s => s === 'hard' ? '<span class="sev hard" title="A hard rule: a portfolio that breaks it cannot be recommended">hard</span>' : `<span class="sev" title="A soft rule: recorded and reported, but never disqualifying">${esc(s || 'soft')}</span>`;
 
@@ -1001,8 +1001,8 @@ function renderPolicy(ev) {
   if (!pol) { el.innerHTML = '<p class="note">The policy is not in this bundle.</p>'; return; }
   const b = S.b, r = ev.result, d = b.deflator;
   // Thresholds come from the policy, never from a literal here: `cio/agent.py` reads them from
-  // config/ips.yaml, so a hard-coded 0.40 would keep firing on the old number the moment anyone
-  // edits the escalation rule, and the page would disagree with the run it is describing. The
+  // config/ips.yaml, so a hard-coded 0.40 would fire on a stale number the moment anyone edits
+  // the escalation rule, and the page would disagree with the run it is describing. The
   // comparison is `<`, matching `_escalations` in that file, so a value equal to the threshold
   // does not fire. `e` is the rule itself, which carries its own threshold.
   const fired = e => e.condition === 'hard_violation_unresolved' ? !b.cio
@@ -1202,8 +1202,8 @@ function candBody(id, ev) {
   if (S.tab === 'io') return pair(fileCard('cma.json × 18', rows(b.cma.map(a => [short(a.asset), a.final_pct, GC[S.groupOf[a.asset]]]), {d: 1})) + fileCard('covariance.json', `<b>${esc(cap(b.covariance?.method))}</b>`),
     fileCard(`pc_proposal.json${p === c.revised ? ' (revised)' : ''}`, `<div style="width:170px;margin:auto">${donut(p.weights, {size: 170, thick: 24})}</div><div class="kv"><div><b>${pct(p.return_pct, 2)}</b><span>return</span></div><div><b>${pct(p.vol_pct, 2)}</b><span>volatility</span></div><div><b>${f(p.effective_n, 1)}</b><span>effective assets</span></div></div>${p.compliant ? '<div class="guard">' + IC.shield + '<span>Meets every policy limit on its own.</span></div>' : `<p class="note" style="color:var(--red);margin-top:8px">${(p.violations || []).map(esc).join('<br>')}</p>`}${weightRows(p.weights)}`));
   const got = b.committee.reviews.filter(r => r.reviewed === id && S.pc.has(r.reviewer));
-  // Both sides, named for the direction: the sheet used to show only what was written about this
-  // agent, which is half of what the protocol gives it and the half a reader cannot infer.
+  // Both sides, named for the direction. What an agent received is half of what the protocol
+  // gives it; what it wrote is the other half, and neither can be inferred from the other.
   const sent = b.committee.reviews.filter(r => r.reviewer === id && S.pc.has(r.reviewed));
   const review = (r, who) => `<p style="font-size:13.5px;margin-top:6px"><b>${esc(mname(who))}</b> <span class="chg ${r.score >= 0.5 ? 'up' : 'down'}">${f(r.score, 2)}</span><br><span class="note">${esc((r.weaknesses || [])[0] || r.rationale || '')}</span></p>`;
   const votes = b.committee.ballots.filter(v => S.pc.has(v.voter)).map(v => [mname(v.voter), ballotPoints(v)[id] || 0]).filter(x => x[1]);

@@ -169,9 +169,9 @@ future relaxation of either limit has to change a test that says why.
 That file is the only one a policy edit should redden. Every other test reads the band from
 this document's machine-readable form, or names the band it needs with
 `tests.conftest.with_band` where it is testing something that only happens outside the band —
-a tuned parameter, a repaired blend, a lever that creates a breach. Before that, moving the
-band by one point failed ten tests across seven files, which buried the two that meant
-something. README step 4 is the procedure.
+a tuned parameter, a repaired blend, a lever that creates a breach. A suite that pins the
+figures instead buries the two failures that mean something under a dozen that do not.
+README step 4 is the procedure.
 
 ## Provenance of every figure
 

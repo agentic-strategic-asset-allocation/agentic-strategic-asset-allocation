@@ -80,7 +80,7 @@ volatility forecast for the IPS benchmark and equal weight is compared with the 
 realised over the next 12 months, and its correlations with those realised over the next 36.
 
 A covariance matrix is volatilities on the diagonal and correlations off it, and each side is
-graded on its own (decision 91). *Corr error* is the mean absolute error over **all 153**
+graded on its own. *Corr error* is the mean absolute error over **all 153**
 off-diagonal pairs; *stock-bond* is the same for the US large cap / intermediate Treasuries
 pair alone, the single number that most moves the benchmark and risk parity. *Worst pair* is
 the pair that came out hardest most often, because a mean over 153 pairs hides a near-collinear
@@ -94,13 +94,13 @@ one and that is the pair an optimiser chokes on. As of 2026-12-17, year-ends 199
 | recent_volatility (6m) | 26 | 0.82 | **0.346** | 0.22 | 0.36 | long_treasuries / reits (0.64) |
 | regime_blend | 26 | 0.86 | 0.356 | 0.24 | 0.40 | intl_developed / long_treasuries (0.85) |
 
-**The single pair was not representative.** Every estimator forecasts the matrix as a whole
-(0.20-0.24) far better than it forecasts the stock-bond pair (0.30-0.40), so reading the old
-single-pair column as "the correlation error" overstated it by about half. The ranking
-survives -- exponential is still best on correlations -- but its edge over Ledoit-Wolf is 0.02
-across the matrix rather than the 0.06 the one pair suggested, which is well inside the noise.
-The stock-bond pair keeps its own column because it is the one the mandate turns on, not
-because it stands for the rest.
+**The stock-bond pair is not representative of the matrix.** Every estimator forecasts the
+matrix as a whole (0.20-0.24) far better than it forecasts that one pair (0.30-0.40). Read it
+as the hardest pair that matters, never as a stand-in for the rest: doing so overstates the
+correlation error by about half. The two measures also differ by margin. Exponential is best
+on both, but its edge over Ledoit-Wolf is 0.02 across the matrix against 0.06 on the single
+pair, and only the first is well inside the noise. The pair keeps its own column because it is
+the one the mandate turns on.
 
 (The record fits the blend with a neutral 0.5 confidence on the label current at each year-end
 and no recession override, since the macro agent's figures are not on record for past dates.

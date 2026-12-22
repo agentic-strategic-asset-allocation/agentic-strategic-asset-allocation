@@ -29,10 +29,10 @@ def band(config):
     """The volatility band as `(floor, cap)` in percent, read from `config/ips.yaml`.
 
     A test that needs a portfolio inside the band, or one point below the floor, asks here
-    rather than writing 8.0 and 12.0. Editing the policy is a governance act, not a code change,
-    and before this every such test failed on the edit — ten of them, for a band that moved one
-    point. `test_ips.py` is the one place that still asserts the numbers themselves, because
-    something has to notice when the ratified policy moves (docs/ips.md).
+    rather than writing 8.0 and 12.0: editing the policy is a governance act, not a code
+    change, and a suite that pins the numbers turns every such edit into a day of red.
+    `test_ips.py` is the one place that asserts the figures themselves, because something has
+    to notice when the ratified policy moves (docs/ips.md).
     """
     vol = config.ips.objectives.volatility
     return vol.min_pct, vol.max_pct
@@ -42,9 +42,9 @@ def with_band(config, min_pct: float, max_pct: float):
     """``config`` with the volatility band replaced, for a test that needs a *particular* band.
 
     A test of the tuning machinery has to know the untuned portfolio falls outside the band, or
-    it is asserting nothing. Pinning that to the ratified 8-12 made the test a hostage of the
-    policy; naming the band it needs makes it independent of the policy and says what it is
-    testing. Use `band` instead when the question really is "what does the live policy do".
+    it is asserting nothing. Reading the live band makes such a test a hostage of the policy;
+    naming the band it needs keeps it independent and says what it is testing. Use `band`
+    instead when the question really is "what does the live policy do".
     """
     vol = config.ips.objectives.volatility.model_copy(
         update={"min_pct": min_pct, "max_pct": max_pct}
