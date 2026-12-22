@@ -717,7 +717,7 @@ function techGrid(ev) {
   const items = list ? list.map(e => [e.method, e.score, e.offered, e.compliant, e.repair_moved_pct]) : S.meta.methods.ensembles.map(e => [e.id, null]);
   const max = Math.max(...items.map(x => x[1] || 0), 1e-9);
   return `<div class="tech-grid">${items.map(([m, sc, off, comp, moved]) => `<div class="tg ${m === S.tech ? 'on' : ''}" data-tech="${esc(m)}" style="cursor:pointer" title="${esc(formulaTip(ENS_FORMULA[m]))}"><b>${esc(cap(m))}${m === S.b.cio?.method ? ' ★' : ''}${m === S.b.cio?.rule_choice ? ' · rule' : ''}</b>${sc !== null ? `<div class="sc"><i style="width:${100 * sc / max}%"></i></div><span class="fx">${f(sc, 3)} · ${off ? 'offered' : comp ? 'withheld' : 'breaches'}${moved > 0.05 ? ` · ${pct(moved, 1)} moved` : ''}</span>` : ''}${ev.unavailable[m] ? `<span class="fx" style="color:var(--red)">unavailable in your workflow</span>` : ''}</div>`).join('')}</div>
-    <p class="fx" style="margin-top:8px">★ the CIO's choice in this run · "rule" the deterministic rule's · tap one to use it.${S.b.ensembles_source === 'reconstructed' ? ' This run was made before the blends were saved with it, so they were rebuilt afterwards from its files; a score can differ slightly from the memo.' : ''}</p>`;
+    <p class="fx" style="margin-top:8px">★ the CIO's choice in this run · "rule" the deterministic rule's · tap one to use it.</p>`;
 }
 function dumbbells(ev) {
   const moved = i => { const a = ev.byId[i].proposal.weights, z = ev.byId[i].revised.weights; return 50 * Object.keys({...a, ...z}).reduce((s, k) => s + Math.abs((a[k] || 0) - (z[k] || 0)), 0); };
@@ -982,12 +982,11 @@ function ipsProvenance(pol) {
     return `<p class="fx ipsprov">These are the limits this run was judged by${which}
       frozen into the run folder when it was built.${esc(since)}</p>`;
   }
+  // The version in config/ips.yaml is the one this run recorded, so the limits below are the
+  // run's own and need no qualification. The branch after this is the case that does.
   if (pv.matches_config) {
-    const still = mine
-      ? `which still holds ${esc(mine)}, the version the run recorded`
-      : 'which still matches the version the run recorded';
-    return `<p class="fx ipsprov">This run was made before policy snapshots. The limits below come
-      from config/ips.yaml, ${still}.</p>`;
+    const which = mine ? `, ${esc(mine)}` : '';
+    return `<p class="fx ipsprov">These are the limits this run was judged by${which}.</p>`;
   }
   return `<p class="fx ipsprov drift"><b>These limits are not this run's own.</b> It recorded
     ${mine ? esc(mine) : 'no policy version'} and left no snapshot, so what you see is
