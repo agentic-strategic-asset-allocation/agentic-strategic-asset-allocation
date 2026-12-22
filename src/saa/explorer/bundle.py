@@ -24,7 +24,7 @@ from saa.skills.grounding import evidence_values, quoted_spans
 log = logging.getLogger(__name__)
 
 # Bump when the bundle's shape or content changes, so cached bundles are rebuilt.
-BUNDLE_VERSION = 12
+BUNDLE_VERSION = 13
 RUNS = PROJECT_ROOT / "results" / "runs"
 BACKTESTS = PROJECT_ROOT / "results" / "backtests"
 RUN_NAMES = PROJECT_ROOT / "config" / "run_names.yaml"
@@ -296,7 +296,63 @@ def _estimator_table(run_dir: Path) -> list[dict]:
     return out
 
 
-def _covariance(run_dir: Path) -> dict | None:
+def _correlation_backfill(run_dir: Path, records: list[dict], config, store) -> str | None:
+    """Complete a validation record that carries no matrix-wide correlation figures.
+
+    The record is a property of the estimators given the data rather than of the run that
+    reads it: a deterministic function of the lake, the run's as-of and the benchmark. Deriving
+    it here therefore gives that run's own figures, and the point-in-time windows hold -- an
+    as-of in 2008 is scored on year-ends to 2008, never on today's.
+
+    The run folder is left untouched. A run's stored output is the record of what its agents
+    were given, so anything derived for the page lives in the bundle and lasts as long as it.
+    """
+    if not records or all(r.get("correlation_error") is not None for r in records):
+        return None
+    if store is None:
+        return None
+    from saa.skills.covariance.validation import validate_estimators
+    from saa.skills.portfolio_construction.analysis import benchmark_weights
+
+    loaded = _load(run_dir / "pc" / "covariance.json") or {}
+    as_of = (loaded.get("header") or {}).get("as_of")
+    if not as_of:
+        return None
+    try:
+        fresh = validate_estimators(
+            store,
+            as_of=as_of,
+            benchmark=benchmark_weights(config),
+            regime_labels=_regime_labels(run_dir),
+        )
+    except Exception as exc:  # noqa: BLE001 - the rest of the bundle still stands
+        log.warning("explorer: could not rebuild %s's correlation record: %s", run_dir.name, exc)
+        return None
+    by_method = {r.method.value: r for r in fresh}
+    filled = False
+    for row in records:
+        got = by_method.get(row.get("method"))
+        if got is None or row.get("correlation_error") is not None:
+            continue
+        row["correlation_error"] = got.correlation_error
+        row["worst_pair"] = got.worst_pair
+        row["worst_pair_error"] = got.worst_pair_error
+        filled = True
+    return "recomputed" if filled else None
+
+
+def _regime_labels(run_dir: Path):
+    """The run's own month-end regime labels, which the regime estimators condition on."""
+    body = _body(run_dir / "macro" / "regime_history.json")
+    months = (body or {}).get("months") or []
+    if not months:
+        return None
+    return pd.Series(
+        [m["regime"] for m in months], index=pd.to_datetime([m["date"] for m in months])
+    )
+
+
+def _covariance(run_dir: Path, config=None, store=None) -> dict | None:
     b = _body(run_dir / "pc" / "covariance.json")
     if b is None:
         return None
@@ -304,6 +360,8 @@ def _covariance(run_dir: Path) -> dict | None:
     sd = np.sqrt(np.clip(np.diag(cov), 1e-12, None))
     corr = cov / np.outer(sd, sd)
     j = b.get("judgment") or {}
+    validation = b.get("validation", [])
+    corr_source = _correlation_backfill(run_dir, validation, config, store)
     return {
         "assets": b["asset_ids"],
         "method": b["method"],
@@ -312,7 +370,9 @@ def _covariance(run_dir: Path) -> dict | None:
         "regime_weights": b.get("regime_weights"),
         "vols_pct": b.get("volatilities_pct"),
         "corr": np.round(corr, 3).tolist(),
-        "validation": b.get("validation", []),
+        "validation": validation,
+        # Where the figures came from, for debugging a bundle. Nothing renders it.
+        "correlation_source": corr_source,
         "estimators": _estimator_table(run_dir),
         "rationale": j.get("rationale"),
         "what_would_change_it": j.get("what_would_change_it"),
@@ -607,7 +667,7 @@ def run_bundle(run_dir: Path, *, store=None, config=None) -> dict:
         "timing": _stage_timing(headers),
         "macro": _macro(run_dir),
         "cma": _cma(run_dir, config),
-        "covariance": _covariance(run_dir),
+        "covariance": _covariance(run_dir, config, store),
         "committee": _committee(run_dir),
         "cio": cio,
         "ensembles": (recomputed or {}).get("ensembles"),
@@ -859,8 +919,8 @@ def _asset_reference(config, store) -> list[dict]:
 def _policy(config) -> dict:
     """Every rule in `config/ips.yaml`, in the shape the policy panel draws.
 
-    The page used to carry five numbers out of this file. A visitor could see that a portfolio
-    was compliant without ever seeing what it was compliant with, which is the question a board
+    Carrying only a handful of numbers out of this file lets a visitor see that a portfolio was
+    compliant without ever seeing what it was compliant with, which is the question a board
     asks first.
     """
     ips = config.ips

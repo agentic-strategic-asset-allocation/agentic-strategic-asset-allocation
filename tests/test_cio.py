@@ -306,7 +306,9 @@ def test_the_model_chooses_only_among_compliant_ensembles(full_run):
     assert result.chosen is EnsembleMethod.META_OPTIMIZATION
     # §3.6's inputs: the IPS limits, the candidates with their CRO reports and peer reviews.
     prompt = fake.messages.calls[0]["messages"][0]["content"]
-    assert "8% (floor) and 12% (ceiling)" in prompt
+    # The band the prompt quotes is the policy's own, whatever the policy says today.
+    vol = cfg.ips.objectives.volatility
+    assert f"{vol.min_pct:g}% (floor) and {vol.max_pct:g}% (ceiling)" in prompt
     assert "candidates held" in prompt and "largest share" in prompt
     assert "## The candidates" in prompt and "review by `" in prompt and "CRO" in prompt
     for agent_id in load_proposals(run):
@@ -391,6 +393,12 @@ def test_the_memo_carries_the_scripts_escalations(full_run):
 
 def test_reweighting_will_not_lean_on_a_method_the_vote_rejected(ensemble_inputs, config):
     """Decision 62: an increase is priced at 1 / vote composite, a cut at 1."""
+    # The repair only runs on a blend that misses the band, so the band is named here instead
+    # of read from the policy: with the fixture's candidates inside it there is nothing to
+    # repair and the test asserts an increase that never happens.
+    from tests.conftest import with_band
+
+    config = with_band(config, 8.0, 12.0)
     recipe = simple_average(ensemble_inputs)
     flat = dataclasses.replace(
         ensemble_inputs, tally_composite={c: 1.0 for c in ensemble_inputs.candidates}

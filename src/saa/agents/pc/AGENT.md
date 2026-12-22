@@ -70,8 +70,8 @@ and what it would add to the CIO's ensemble.
   recommendation, as in the paper, and the CRO, the vote and the CIO weigh your breach. So say
   what your portfolio would contribute to a compliant ensemble anyway — the paper's CIO weighted
   portfolios that breached on their own.
-- Governing policy is `config/ips.yaml`. Until faculty ratify it, say what its standing is
-  (`header.ips_status`: `draft`, or `owner_approved` with faculty sign-off outstanding).
+- Governing policy is `config/ips.yaml`. Until the policy is ratified, say what its standing is
+  (`header.ips_status`: `draft`, or `owner_approved` with sign-off outstanding).
 
 ## Output
 

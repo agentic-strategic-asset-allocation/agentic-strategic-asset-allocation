@@ -1,0 +1,212 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "cro_report",
+    "agent": "cro",
+    "pipeline_run_id": "december-2026-final-run",
+    "as_of": "2026-12-21",
+    "generated_at": "2026-12-21T22:54:50.936771Z",
+    "produced_by": "hybrid",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261217T221238Z",
+        "sha256": "5307332ec5a3a71853a6ca706e9da3eb7e6e0418d2361bc1cab46885138f3ef7"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261217T221238Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261217T221238Z",
+        "sha256": "8aa9fd01818520453c33dfe8b03c3aa1f460b1724f89db1138b834a374308d3a"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261217T221238Z",
+        "sha256": "030ed81d742ffaa5782302b0ab31fd521fcd11aecacca08886e7b7b641706503"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 2823,
+        "output_tokens": 4662,
+        "cache_read_tokens": 4113,
+        "cost_usd": 0.0530886,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": null
+  },
+  "body": {
+    "portfolio_agent_id": "hierarchical_risk_parity",
+    "method": "Hierarchical risk parity",
+    "category": "risk_structured",
+    "ex_ante_volatility_pct": 6.777253252907443,
+    "backtest_volatility_pct": 6.792768358548789,
+    "var_95_pct": 2.977595541893232,
+    "cvar_95_pct": 4.297650554597056,
+    "max_drawdown_pct": -21.275099061721235,
+    "backtest_sharpe": 0.48426554248790865,
+    "ex_ante_tracking_error_pct": 6.139277991603168,
+    "backtest_months": 402,
+    "effective_n": 11.488346986905459,
+    "concentration_hhi": 0.10849474842203786,
+    "factor_tilts": {
+      "active_cash": 0.0,
+      "active_equity": -0.4861651303399577,
+      "active_fixed_income": 0.377888431398537,
+      "active_real_assets": 0.10827669894142065,
+      "benchmark_beta": 0.554350878827951
+    },
+    "ips_compliance": {
+      "compliant": false,
+      "violations": [
+        {
+          "rule": "objectives.volatility",
+          "severity": "hard",
+          "message": "expected volatility 6.78% outside the 8.0-12.0% band",
+          "observed": 6.777253252907443,
+          "limit": 8.0,
+          "entity": null
+        },
+        {
+          "rule": "active_risk.tracking_error",
+          "severity": "hard",
+          "message": "ex-ante tracking error 6.14% exceeds the 6.0% budget vs. 60/40 equity-bond benchmark",
+          "observed": 6.139277991603168,
+          "limit": 6.0,
+          "entity": null
+        }
+      ],
+      "not_evaluated": []
+    },
+    "risk_score": 0.4495450850493095,
+    "risk_score_components": {
+      "volatility": 0.0,
+      "concentration": 0.05605326303509892,
+      "drawdown": 0.8510039624688495,
+      "tail": 0.5225740331788823,
+      "tracking_error": 1.0
+    },
+    "judgment": {
+      "key_risks": [
+        "Benchmark-relative risk binds: tracking error (6.14% against a 6.0% budget) scores 1.00 on its component. It comes almost entirely from us_large_cap at 2.2% against a 60% benchmark weight, which leaves about -48.6% active equity and +37.8% active fixed income. The portfolio is a large, deliberate departure from the 60/40 reference, so how far its absolute outcomes diverge from the benchmark's is governed by the equity-bond relationship.",
+        "Drawdown is the binding absolute risk. A -21.28% maximum drawdown at roughly 6.8% volatility leaves about 3.7 points of room to the -25% limit, despite the low volatility. With VaR modest, this looks like a prolonged grind in rates and spreads rather than a one-month shock. Candidate drivers are intermediate_treasuries 19.2%, long_treasuries 7.6%, ig_corporates 15.7% and intl_sovereigns 11.8% on the duration side, and hy_corporates 9.9%, intl_corporates 10.0% and usd_em_debt 3.6% on the credit side.",
+        "A shared duration and credit-spread factor sits behind about 78% of the weight. Ten or so bond lines look diversified by name, but a joint rates-and-spread shock would hit most of them at once. Equities are only about 11.3% (the largest is intl_developed and us_value at 2.4% each), so there is little growth buffer to offset a bond-led loss.",
+        "Stock-bond correlation regime risk. The covariance the method clusters on reflects 1993 onward, when bonds mostly diversified equities. If that correlation turns positive, as in 2022 or the 1970s, the clusters would stop offsetting each other and both the low volatility and the drawdown figure would be understated.",
+        "Real-asset sleeve of 10.8% (gold 4.0%, commodities 3.5%, reits 3.3%) adds three return streams with different drivers. Gold and commodities have fat-tailed histories that the panel only partly captures, and reits carry rate sensitivity that overlaps with the bond book."
+      ],
+      "concentration_assessment": "This is the method working, not failing. The largest position is 19.2% in intermediate_treasuries, there is no near-singular-matrix signature, and 16 of 18 assets are held with an effective N of 11.5 and a Herfindahl of 0.108. HRP splits budgets down a correlation tree and does not invert the covariance matrix, so the spread follows from the construction. The concentration that matters is by factor, not by name: about 78% sits in fixed income, which is the inverse-variance logic loading onto the lowest-variance clusters, as designed. The effective N of 11.5 therefore overstates the diversification of risk drivers, because most of those names share rates and spread exposure. The exclusion of cash and short Treasuries (decision 61) also pushes low-variance weight into intermediate and long Treasuries, so the portfolio carries more duration than the method alone would imply. The concentration component (0.06) is not where the risk is.",
+      "tail_risk_assessment": "Monthly VaR of 2.98% is about what the volatility alone would predict. CVaR of 4.30% sits roughly 1.3 points beyond it, so the worst months are somewhat worse than the 95% threshold suggests, but the distribution is not dramatically fat-tailed. The drawdown is the more informative tail figure. The backtest contains 2000-02, 2008, 2020 and the 2022 rate shock, so the credit and duration tails are tested. It does not contain the 1970s inflation or the 1979-81 rate surge, which is the episode that matters most for the 7.6% in long_treasuries and the intermediate Treasury and sovereign book. It also catches only the late stage of gold's 1980-2001 bear market, and commodities are held for 3.5% against a history with no 1970s run-up. For a portfolio this duration-heavy, the backtest tail is credible for credit stress and for a 2022-type rates move but likely understates a sustained inflationary bond sell-off. Read the -21.28% as a floor for that scenario, not a ceiling.",
+      "ips_assessment": "The IPS is ratified, so both breaches are findings against settled policy, not a draft. Volatility of 6.78% is about 1.2 points under the 8% floor. For this candidate it means the portfolio is under-risked against the return objective and would pull any blend toward the floor rather than into the band. It does not make the portfolio dangerous, and the volatility component scores 0 for that reason. Tracking error of 6.14% against the 6.0% budget is a small overage in size, but it is the same root cause as the volatility breach, not an independent one: too little equity beta relative to a 60/40 reference. HRP has no lever to fix either breach without becoming a different method. The overage is small enough that it sits within plausible covariance-estimation error, so the finding is that the portfolio lies at the edge of the budget, not far outside it. Neither breach disqualifies the candidate, since the hard limits bind on the CIO's final portfolio. What matters is what the candidate would contribute to an ensemble: a lot of benchmark-relative bond exposure and too little volatility.",
+      "commentary": "The composite of 0.45 averages two extremes: a tracking-error component at its maximum, a drawdown component of 0.85, and a volatility component of zero. That mix is the picture. This is a low-volatility, bond-led portfolio whose risk is relative to the benchmark and shows up in drawdown, not in day-to-day volatility. The proposing agent presents it as defensive and drawdown-aware. The volatility is low, but a -21.28% maximum drawdown that close to the -25% limit shows that the defensiveness has a cost in a rates-and-spread bear market, because the bond clusters it diversifies across share the same driver.\n\nEx-ante volatility (6.78%) and backtest volatility (6.79%) agree almost exactly, which is reassuring about the covariance estimate as a description of the 1993-2026 sample. It is not independent confirmation, because both draw on the same history and neither tests a regime in which stock-bond correlation is persistently positive. Trust the volatility figures for the sample they describe. Do not trust them to bound the portfolio's behaviour in an inflationary shock, where the duration-heavy book is the exposure and the drawdown figure, not volatility, is the better guide.\n\nOne note for reviewers: the proposing agent's case cites a Sharpe of 0.33, whereas the computed backtest Sharpe is 0.48. The computed figure is the one to use. Its late-cycle argument that HRP is robust to CMA error is a statement about the method, not about this risk profile. What the risk profile says is that the portfolio avoids forecast error and concentration in single assets, but has substantial exposure to a single macro factor, bond duration and credit spreads, and minimal exposure to equities. Whether that fits the IPS return objective depends on the policy's tolerance for relative risk, which a ratified 6% tracking-error budget has already put at its limit."
+    }
+  }
+}

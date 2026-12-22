@@ -1,0 +1,1992 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "stress",
+    "agent": "stress",
+    "pipeline_run_id": "december-2026-final-run",
+    "as_of": "2026-12-21",
+    "generated_at": "2026-12-21T23:01:30.374790Z",
+    "produced_by": "script",
+    "provenance": {
+      "market/asset_returns_monthly": {
+        "run_id": "20261217T221238Z",
+        "sha256": "030ed81d742ffaa5782302b0ab31fd521fcd11aecacca08886e7b7b641706503"
+      }
+    },
+    "inputs": [],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [],
+    "report_path": "reports/stress.md",
+    "seed": null
+  },
+  "body": {
+    "as_of": "2026-12-21",
+    "scenarios": [
+      {
+        "name": "bond_rout_1994",
+        "kind": "historical",
+        "description": "Fed tightening surprise; Treasuries and mortgages sell off",
+        "start": "1994-02-28",
+        "end": "1994-11-30",
+        "shocks_pct": {},
+        "default_pct": 0.0
+      },
+      {
+        "name": "ltcm_russia_1998",
+        "kind": "historical",
+        "description": "Russian default and the LTCM unwind; credit and EM sell off",
+        "start": "1998-07-31",
+        "end": "1998-09-30",
+        "shocks_pct": {},
+        "default_pct": 0.0
+      },
+      {
+        "name": "dot_com_bust",
+        "kind": "historical",
+        "description": "US equities fall about 45% from the March 2000 peak",
+        "start": "2000-04-30",
+        "end": "2002-09-30",
+        "shocks_pct": {},
+        "default_pct": 0.0
+      },
+      {
+        "name": "global_financial_crisis",
+        "kind": "historical",
+        "description": "Lehman and the credit crisis, peak to trough of US equities",
+        "start": "2007-11-30",
+        "end": "2009-02-28",
+        "shocks_pct": {},
+        "default_pct": 0.0
+      },
+      {
+        "name": "euro_crisis_2011",
+        "kind": "historical",
+        "description": "Euro sovereign stress and the US downgrade",
+        "start": "2011-05-31",
+        "end": "2011-09-30",
+        "shocks_pct": {},
+        "default_pct": 0.0
+      },
+      {
+        "name": "taper_tantrum_2013",
+        "kind": "historical",
+        "description": "Bond yields jump on the Fed's tapering signal",
+        "start": "2013-05-31",
+        "end": "2013-06-30",
+        "shocks_pct": {},
+        "default_pct": 0.0
+      },
+      {
+        "name": "china_oil_2015",
+        "kind": "historical",
+        "description": "China devaluation and the oil collapse",
+        "start": "2015-06-30",
+        "end": "2016-02-29",
+        "shocks_pct": {},
+        "default_pct": 0.0
+      },
+      {
+        "name": "q4_2018",
+        "kind": "historical",
+        "description": "Fed tightening and growth scare",
+        "start": "2018-10-31",
+        "end": "2018-12-31",
+        "shocks_pct": {},
+        "default_pct": 0.0
+      },
+      {
+        "name": "covid_crash",
+        "kind": "historical",
+        "description": "The February-March 2020 crash",
+        "start": "2020-02-29",
+        "end": "2020-03-31",
+        "shocks_pct": {},
+        "default_pct": 0.0
+      },
+      {
+        "name": "inflation_shock_2022",
+        "kind": "historical",
+        "description": "Stocks and bonds fall together as rates rise",
+        "start": "2022-01-31",
+        "end": "2022-10-31",
+        "shocks_pct": {},
+        "default_pct": 0.0
+      },
+      {
+        "name": "equity_crash",
+        "kind": "hypothetical",
+        "description": "A 30% equity drawdown with a flight to quality",
+        "start": null,
+        "end": null,
+        "shocks_pct": {
+          "us_large_cap": -30.0,
+          "us_small_cap": -35.0,
+          "us_value": -30.0,
+          "us_growth": -33.0,
+          "intl_developed": -30.0,
+          "emerging_markets": -35.0,
+          "reits": -30.0,
+          "hy_corporates": -10.0,
+          "usd_em_debt": -12.0,
+          "ig_corporates": -3.0,
+          "intl_corporates": -4.0,
+          "short_treasuries": 0.5,
+          "intermediate_treasuries": 4.0,
+          "long_treasuries": 8.0,
+          "intl_sovereigns": 2.0,
+          "gold": 5.0,
+          "commodities": -15.0
+        },
+        "default_pct": 0.0
+      },
+      {
+        "name": "stagflation",
+        "kind": "hypothetical",
+        "description": "Inflation surprise with weak growth; real assets the only refuge",
+        "start": null,
+        "end": null,
+        "shocks_pct": {
+          "us_large_cap": -20.0,
+          "us_small_cap": -22.0,
+          "us_value": -15.0,
+          "us_growth": -25.0,
+          "intl_developed": -20.0,
+          "emerging_markets": -22.0,
+          "reits": -15.0,
+          "short_treasuries": -1.0,
+          "intermediate_treasuries": -7.0,
+          "long_treasuries": -15.0,
+          "ig_corporates": -9.0,
+          "hy_corporates": -12.0,
+          "intl_sovereigns": -8.0,
+          "intl_corporates": -9.0,
+          "usd_em_debt": -15.0,
+          "gold": 15.0,
+          "commodities": 20.0,
+          "cash": 0.5
+        },
+        "default_pct": 0.0
+      },
+      {
+        "name": "rates_up_200bp",
+        "kind": "hypothetical",
+        "description": "A parallel 200bp rise in yields; bonds lose about duration x 2%",
+        "start": null,
+        "end": null,
+        "shocks_pct": {
+          "short_treasuries": -3.8,
+          "intermediate_treasuries": -15.0,
+          "long_treasuries": -34.0,
+          "ig_corporates": -16.0,
+          "hy_corporates": -8.0,
+          "intl_sovereigns": -16.0,
+          "intl_corporates": -14.0,
+          "usd_em_debt": -14.0,
+          "us_large_cap": -8.0,
+          "us_small_cap": -10.0,
+          "us_value": -6.0,
+          "us_growth": -12.0,
+          "intl_developed": -8.0,
+          "emerging_markets": -10.0,
+          "reits": -12.0,
+          "gold": -5.0
+        },
+        "default_pct": 0.0
+      },
+      {
+        "name": "stock_bond_correlation_flip",
+        "kind": "hypothetical",
+        "description": "Stocks and bonds fall together, as in 2022",
+        "start": null,
+        "end": null,
+        "shocks_pct": {
+          "us_large_cap": -20.0,
+          "us_small_cap": -22.0,
+          "us_value": -15.0,
+          "us_growth": -28.0,
+          "intl_developed": -18.0,
+          "emerging_markets": -20.0,
+          "reits": -25.0,
+          "short_treasuries": -3.0,
+          "intermediate_treasuries": -12.0,
+          "long_treasuries": -25.0,
+          "ig_corporates": -15.0,
+          "hy_corporates": -12.0,
+          "intl_sovereigns": -14.0,
+          "intl_corporates": -15.0,
+          "usd_em_debt": -18.0,
+          "gold": 0.0,
+          "commodities": 10.0
+        },
+        "default_pct": 0.0
+      }
+    ],
+    "outcomes": [
+      {
+        "scenario": "bond_rout_1994",
+        "kind": "historical",
+        "portfolio": "recommendation",
+        "return_pct": -5.637817392631628,
+        "max_drawdown_pct": -6.4407216436195185
+      },
+      {
+        "scenario": "bond_rout_1994",
+        "kind": "historical",
+        "portfolio": "benchmark",
+        "return_pct": -5.18269319896384,
+        "max_drawdown_pct": -6.867021024149745
+      },
+      {
+        "scenario": "bond_rout_1994",
+        "kind": "historical",
+        "portfolio": "equal_weight_18",
+        "return_pct": -4.67334150626133,
+        "max_drawdown_pct": -5.957800596464901
+      },
+      {
+        "scenario": "bond_rout_1994",
+        "kind": "historical",
+        "portfolio": "adversarial_diversifier",
+        "return_pct": -0.4331863776741107,
+        "max_drawdown_pct": -1.532467212556765
+      },
+      {
+        "scenario": "bond_rout_1994",
+        "kind": "historical",
+        "portfolio": "black_litterman",
+        "return_pct": -6.708207509872032,
+        "max_drawdown_pct": -7.3345984740523456
+      },
+      {
+        "scenario": "bond_rout_1994",
+        "kind": "historical",
+        "portfolio": "cvar_minimization",
+        "return_pct": -5.570308540187119,
+        "max_drawdown_pct": -6.132341743644043
+      },
+      {
+        "scenario": "bond_rout_1994",
+        "kind": "historical",
+        "portfolio": "equal_weight",
+        "return_pct": -4.67334150626133,
+        "max_drawdown_pct": -5.957800596464901
+      },
+      {
+        "scenario": "bond_rout_1994",
+        "kind": "historical",
+        "portfolio": "hierarchical_risk_parity",
+        "return_pct": -5.886072406937881,
+        "max_drawdown_pct": -6.314096571767047
+      },
+      {
+        "scenario": "bond_rout_1994",
+        "kind": "historical",
+        "portfolio": "inverse_variance",
+        "return_pct": -5.675303398114362,
+        "max_drawdown_pct": -6.61048398446863
+      },
+      {
+        "scenario": "bond_rout_1994",
+        "kind": "historical",
+        "portfolio": "inverse_volatility",
+        "return_pct": -5.552189276555042,
+        "max_drawdown_pct": -6.699117722330527
+      },
+      {
+        "scenario": "bond_rout_1994",
+        "kind": "historical",
+        "portfolio": "market_cap_weight",
+        "return_pct": -4.384955883468011,
+        "max_drawdown_pct": -5.7354408190157695
+      },
+      {
+        "scenario": "bond_rout_1994",
+        "kind": "historical",
+        "portfolio": "max_sharpe",
+        "return_pct": -6.131984522288603,
+        "max_drawdown_pct": -6.131984522288603
+      },
+      {
+        "scenario": "bond_rout_1994",
+        "kind": "historical",
+        "portfolio": "maximum_diversification",
+        "return_pct": -7.311522624758604,
+        "max_drawdown_pct": -7.311522624758604
+      },
+      {
+        "scenario": "bond_rout_1994",
+        "kind": "historical",
+        "portfolio": "pc_researcher",
+        "return_pct": -2.990684063304805,
+        "max_drawdown_pct": -3.6238739732446623
+      },
+      {
+        "scenario": "bond_rout_1994",
+        "kind": "historical",
+        "portfolio": "resampled_efficient_frontier",
+        "return_pct": -5.609142504543541,
+        "max_drawdown_pct": -6.039362438468709
+      },
+      {
+        "scenario": "bond_rout_1994",
+        "kind": "historical",
+        "portfolio": "risk_parity",
+        "return_pct": -5.576135346924593,
+        "max_drawdown_pct": -6.43173075864798
+      },
+      {
+        "scenario": "bond_rout_1994",
+        "kind": "historical",
+        "portfolio": "tail_risk_parity",
+        "return_pct": -5.6729569815975545,
+        "max_drawdown_pct": -6.638954126990015
+      },
+      {
+        "scenario": "bond_rout_1994",
+        "kind": "historical",
+        "portfolio": "volatility_targeting",
+        "return_pct": -5.1310504290665415,
+        "max_drawdown_pct": -6.384778292388937
+      },
+      {
+        "scenario": "ltcm_russia_1998",
+        "kind": "historical",
+        "portfolio": "recommendation",
+        "return_pct": -2.8591481083789283,
+        "max_drawdown_pct": -8.204965333036473
+      },
+      {
+        "scenario": "ltcm_russia_1998",
+        "kind": "historical",
+        "portfolio": "benchmark",
+        "return_pct": -3.232844954535108,
+        "max_drawdown_pct": -8.084921073467722
+      },
+      {
+        "scenario": "ltcm_russia_1998",
+        "kind": "historical",
+        "portfolio": "equal_weight_18",
+        "return_pct": -4.799235763988063,
+        "max_drawdown_pct": -9.728591438303313
+      },
+      {
+        "scenario": "ltcm_russia_1998",
+        "kind": "historical",
+        "portfolio": "adversarial_diversifier",
+        "return_pct": 3.256971939063802,
+        "max_drawdown_pct": 0.0
+      },
+      {
+        "scenario": "ltcm_russia_1998",
+        "kind": "historical",
+        "portfolio": "black_litterman",
+        "return_pct": -1.8562347264719392,
+        "max_drawdown_pct": -7.043846234060003
+      },
+      {
+        "scenario": "ltcm_russia_1998",
+        "kind": "historical",
+        "portfolio": "cvar_minimization",
+        "return_pct": -1.6532147891090254,
+        "max_drawdown_pct": -7.5655699368833655
+      },
+      {
+        "scenario": "ltcm_russia_1998",
+        "kind": "historical",
+        "portfolio": "equal_weight",
+        "return_pct": -4.799235763988063,
+        "max_drawdown_pct": -9.728591438303313
+      },
+      {
+        "scenario": "ltcm_russia_1998",
+        "kind": "historical",
+        "portfolio": "hierarchical_risk_parity",
+        "return_pct": 0.825713443448417,
+        "max_drawdown_pct": -4.013247354684502
+      },
+      {
+        "scenario": "ltcm_russia_1998",
+        "kind": "historical",
+        "portfolio": "inverse_variance",
+        "return_pct": -0.2893257984005304,
+        "max_drawdown_pct": -4.830976316713265
+      },
+      {
+        "scenario": "ltcm_russia_1998",
+        "kind": "historical",
+        "portfolio": "inverse_volatility",
+        "return_pct": -2.9823610836803405,
+        "max_drawdown_pct": -7.942796826685639
+      },
+      {
+        "scenario": "ltcm_russia_1998",
+        "kind": "historical",
+        "portfolio": "market_cap_weight",
+        "return_pct": -7.780929440387164,
+        "max_drawdown_pct": -13.100310784303225
+      },
+      {
+        "scenario": "ltcm_russia_1998",
+        "kind": "historical",
+        "portfolio": "max_sharpe",
+        "return_pct": -3.821812850950057,
+        "max_drawdown_pct": -7.944634734206968
+      },
+      {
+        "scenario": "ltcm_russia_1998",
+        "kind": "historical",
+        "portfolio": "maximum_diversification",
+        "return_pct": 1.5666530941184753,
+        "max_drawdown_pct": -5.54412505792774
+      },
+      {
+        "scenario": "ltcm_russia_1998",
+        "kind": "historical",
+        "portfolio": "pc_researcher",
+        "return_pct": -0.11259816888773422,
+        "max_drawdown_pct": -2.8866968391491055
+      },
+      {
+        "scenario": "ltcm_russia_1998",
+        "kind": "historical",
+        "portfolio": "resampled_efficient_frontier",
+        "return_pct": -4.115055974396375,
+        "max_drawdown_pct": -8.89694033825661
+      },
+      {
+        "scenario": "ltcm_russia_1998",
+        "kind": "historical",
+        "portfolio": "risk_parity",
+        "return_pct": -2.555185074867794,
+        "max_drawdown_pct": -7.771570066170163
+      },
+      {
+        "scenario": "ltcm_russia_1998",
+        "kind": "historical",
+        "portfolio": "tail_risk_parity",
+        "return_pct": -2.914938858142546,
+        "max_drawdown_pct": -8.158853902994089
+      },
+      {
+        "scenario": "ltcm_russia_1998",
+        "kind": "historical",
+        "portfolio": "volatility_targeting",
+        "return_pct": -5.150991709296737,
+        "max_drawdown_pct": -10.347335278650572
+      },
+      {
+        "scenario": "dot_com_bust",
+        "kind": "historical",
+        "portfolio": "recommendation",
+        "return_pct": -2.75991505569525,
+        "max_drawdown_pct": -6.9976787187419625
+      },
+      {
+        "scenario": "dot_com_bust",
+        "kind": "historical",
+        "portfolio": "benchmark",
+        "return_pct": -19.251988982596004,
+        "max_drawdown_pct": -21.13684524807575
+      },
+      {
+        "scenario": "dot_com_bust",
+        "kind": "historical",
+        "portfolio": "equal_weight_18",
+        "return_pct": -4.188448586201021,
+        "max_drawdown_pct": -8.341145542972816
+      },
+      {
+        "scenario": "dot_com_bust",
+        "kind": "historical",
+        "portfolio": "adversarial_diversifier",
+        "return_pct": 22.251103747258718,
+        "max_drawdown_pct": -0.8034138643946975
+      },
+      {
+        "scenario": "dot_com_bust",
+        "kind": "historical",
+        "portfolio": "black_litterman",
+        "return_pct": -1.055236160590689,
+        "max_drawdown_pct": -5.718524579106443
+      },
+      {
+        "scenario": "dot_com_bust",
+        "kind": "historical",
+        "portfolio": "cvar_minimization",
+        "return_pct": -9.087372412262528,
+        "max_drawdown_pct": -10.814646370904757
+      },
+      {
+        "scenario": "dot_com_bust",
+        "kind": "historical",
+        "portfolio": "equal_weight",
+        "return_pct": -4.188448586201021,
+        "max_drawdown_pct": -8.341145542972816
+      },
+      {
+        "scenario": "dot_com_bust",
+        "kind": "historical",
+        "portfolio": "hierarchical_risk_parity",
+        "return_pct": 11.486353284875772,
+        "max_drawdown_pct": -2.618799887492651
+      },
+      {
+        "scenario": "dot_com_bust",
+        "kind": "historical",
+        "portfolio": "inverse_variance",
+        "return_pct": 6.874517703091776,
+        "max_drawdown_pct": -3.3179964885654556
+      },
+      {
+        "scenario": "dot_com_bust",
+        "kind": "historical",
+        "portfolio": "inverse_volatility",
+        "return_pct": -0.047139545192076415,
+        "max_drawdown_pct": -5.732683060194765
+      },
+      {
+        "scenario": "dot_com_bust",
+        "kind": "historical",
+        "portfolio": "market_cap_weight",
+        "return_pct": -29.15216609186183,
+        "max_drawdown_pct": -30.19414369300415
+      },
+      {
+        "scenario": "dot_com_bust",
+        "kind": "historical",
+        "portfolio": "max_sharpe",
+        "return_pct": 1.0817445060604225,
+        "max_drawdown_pct": -8.379349438571849
+      },
+      {
+        "scenario": "dot_com_bust",
+        "kind": "historical",
+        "portfolio": "maximum_diversification",
+        "return_pct": 8.563778287202206,
+        "max_drawdown_pct": -6.588744810356895
+      },
+      {
+        "scenario": "dot_com_bust",
+        "kind": "historical",
+        "portfolio": "pc_researcher",
+        "return_pct": 10.440084673519179,
+        "max_drawdown_pct": -1.4890874033200774
+      },
+      {
+        "scenario": "dot_com_bust",
+        "kind": "historical",
+        "portfolio": "resampled_efficient_frontier",
+        "return_pct": 1.7313559119048305,
+        "max_drawdown_pct": -5.683503275454649
+      },
+      {
+        "scenario": "dot_com_bust",
+        "kind": "historical",
+        "portfolio": "risk_parity",
+        "return_pct": 1.382873701816667,
+        "max_drawdown_pct": -5.544710384234985
+      },
+      {
+        "scenario": "dot_com_bust",
+        "kind": "historical",
+        "portfolio": "tail_risk_parity",
+        "return_pct": 0.3324508386969516,
+        "max_drawdown_pct": -5.841684241247281
+      },
+      {
+        "scenario": "dot_com_bust",
+        "kind": "historical",
+        "portfolio": "volatility_targeting",
+        "return_pct": -4.983937174223774,
+        "max_drawdown_pct": -9.108330634627727
+      },
+      {
+        "scenario": "global_financial_crisis",
+        "kind": "historical",
+        "portfolio": "recommendation",
+        "return_pct": -23.18072551467739,
+        "max_drawdown_pct": -24.053925344810633
+      },
+      {
+        "scenario": "global_financial_crisis",
+        "kind": "historical",
+        "portfolio": "benchmark",
+        "return_pct": -30.352533477624434,
+        "max_drawdown_pct": -30.352533477624434
+      },
+      {
+        "scenario": "global_financial_crisis",
+        "kind": "historical",
+        "portfolio": "equal_weight_18",
+        "return_pct": -26.49147432843667,
+        "max_drawdown_pct": -27.237879920782316
+      },
+      {
+        "scenario": "global_financial_crisis",
+        "kind": "historical",
+        "portfolio": "adversarial_diversifier",
+        "return_pct": 7.941559035712298,
+        "max_drawdown_pct": -1.1227361919978862
+      },
+      {
+        "scenario": "global_financial_crisis",
+        "kind": "historical",
+        "portfolio": "black_litterman",
+        "return_pct": -24.380302734179192,
+        "max_drawdown_pct": -24.380302734179192
+      },
+      {
+        "scenario": "global_financial_crisis",
+        "kind": "historical",
+        "portfolio": "cvar_minimization",
+        "return_pct": -21.725213021152356,
+        "max_drawdown_pct": -21.957730876011862
+      },
+      {
+        "scenario": "global_financial_crisis",
+        "kind": "historical",
+        "portfolio": "equal_weight",
+        "return_pct": -26.49147432843667,
+        "max_drawdown_pct": -27.237879920782316
+      },
+      {
+        "scenario": "global_financial_crisis",
+        "kind": "historical",
+        "portfolio": "hierarchical_risk_parity",
+        "return_pct": -11.322398803780132,
+        "max_drawdown_pct": -15.1429837139331
+      },
+      {
+        "scenario": "global_financial_crisis",
+        "kind": "historical",
+        "portfolio": "inverse_variance",
+        "return_pct": -14.594539418210562,
+        "max_drawdown_pct": -16.88916216013262
+      },
+      {
+        "scenario": "global_financial_crisis",
+        "kind": "historical",
+        "portfolio": "inverse_volatility",
+        "return_pct": -22.408544593857606,
+        "max_drawdown_pct": -23.503622967898576
+      },
+      {
+        "scenario": "global_financial_crisis",
+        "kind": "historical",
+        "portfolio": "market_cap_weight",
+        "return_pct": -41.297288982249455,
+        "max_drawdown_pct": -41.297288982249455
+      },
+      {
+        "scenario": "global_financial_crisis",
+        "kind": "historical",
+        "portfolio": "max_sharpe",
+        "return_pct": -27.403076664706106,
+        "max_drawdown_pct": -27.403076664706106
+      },
+      {
+        "scenario": "global_financial_crisis",
+        "kind": "historical",
+        "portfolio": "maximum_diversification",
+        "return_pct": -10.010455909555183,
+        "max_drawdown_pct": -17.695335994759354
+      },
+      {
+        "scenario": "global_financial_crisis",
+        "kind": "historical",
+        "portfolio": "pc_researcher",
+        "return_pct": -9.133427107760062,
+        "max_drawdown_pct": -10.671510675550543
+      },
+      {
+        "scenario": "global_financial_crisis",
+        "kind": "historical",
+        "portfolio": "resampled_efficient_frontier",
+        "return_pct": -25.016836704505398,
+        "max_drawdown_pct": -25.82825670804022
+      },
+      {
+        "scenario": "global_financial_crisis",
+        "kind": "historical",
+        "portfolio": "risk_parity",
+        "return_pct": -20.771438895622563,
+        "max_drawdown_pct": -22.526359530097352
+      },
+      {
+        "scenario": "global_financial_crisis",
+        "kind": "historical",
+        "portfolio": "tail_risk_parity",
+        "return_pct": -22.094106182168726,
+        "max_drawdown_pct": -23.534858430812598
+      },
+      {
+        "scenario": "global_financial_crisis",
+        "kind": "historical",
+        "portfolio": "volatility_targeting",
+        "return_pct": -28.034146333945397,
+        "max_drawdown_pct": -28.74342768273862
+      },
+      {
+        "scenario": "euro_crisis_2011",
+        "kind": "historical",
+        "portfolio": "recommendation",
+        "return_pct": -4.763115223153635,
+        "max_drawdown_pct": -4.763115223153635
+      },
+      {
+        "scenario": "euro_crisis_2011",
+        "kind": "historical",
+        "portfolio": "benchmark",
+        "return_pct": -6.001768610957248,
+        "max_drawdown_pct": -6.194792626799616
+      },
+      {
+        "scenario": "euro_crisis_2011",
+        "kind": "historical",
+        "portfolio": "equal_weight_18",
+        "return_pct": -7.630406985410765,
+        "max_drawdown_pct": -7.630406985410765
+      },
+      {
+        "scenario": "euro_crisis_2011",
+        "kind": "historical",
+        "portfolio": "adversarial_diversifier",
+        "return_pct": 0.8476064815182927,
+        "max_drawdown_pct": -0.09770290890577238
+      },
+      {
+        "scenario": "euro_crisis_2011",
+        "kind": "historical",
+        "portfolio": "black_litterman",
+        "return_pct": -2.64820887357774,
+        "max_drawdown_pct": -3.356166673528793
+      },
+      {
+        "scenario": "euro_crisis_2011",
+        "kind": "historical",
+        "portfolio": "cvar_minimization",
+        "return_pct": -3.8367345074925785,
+        "max_drawdown_pct": -4.103572119135402
+      },
+      {
+        "scenario": "euro_crisis_2011",
+        "kind": "historical",
+        "portfolio": "equal_weight",
+        "return_pct": -7.630406985410765,
+        "max_drawdown_pct": -7.630406985410765
+      },
+      {
+        "scenario": "euro_crisis_2011",
+        "kind": "historical",
+        "portfolio": "hierarchical_risk_parity",
+        "return_pct": -0.3120587529958474,
+        "max_drawdown_pct": -2.645624134231983
+      },
+      {
+        "scenario": "euro_crisis_2011",
+        "kind": "historical",
+        "portfolio": "inverse_variance",
+        "return_pct": -1.8573456532766874,
+        "max_drawdown_pct": -3.0254833244497625
+      },
+      {
+        "scenario": "euro_crisis_2011",
+        "kind": "historical",
+        "portfolio": "inverse_volatility",
+        "return_pct": -5.139059174149807,
+        "max_drawdown_pct": -5.201757042531185
+      },
+      {
+        "scenario": "euro_crisis_2011",
+        "kind": "historical",
+        "portfolio": "market_cap_weight",
+        "return_pct": -12.266343780265721,
+        "max_drawdown_pct": -12.266343780265721
+      },
+      {
+        "scenario": "euro_crisis_2011",
+        "kind": "historical",
+        "portfolio": "max_sharpe",
+        "return_pct": -3.973493965781638,
+        "max_drawdown_pct": -4.188073497142108
+      },
+      {
+        "scenario": "euro_crisis_2011",
+        "kind": "historical",
+        "portfolio": "maximum_diversification",
+        "return_pct": 2.9080942778064722,
+        "max_drawdown_pct": -2.257439328313482
+      },
+      {
+        "scenario": "euro_crisis_2011",
+        "kind": "historical",
+        "portfolio": "pc_researcher",
+        "return_pct": -1.633080839248835,
+        "max_drawdown_pct": -1.8997627744320011
+      },
+      {
+        "scenario": "euro_crisis_2011",
+        "kind": "historical",
+        "portfolio": "resampled_efficient_frontier",
+        "return_pct": -4.859149440316757,
+        "max_drawdown_pct": -4.859149440316757
+      },
+      {
+        "scenario": "euro_crisis_2011",
+        "kind": "historical",
+        "portfolio": "risk_parity",
+        "return_pct": -4.301970110272801,
+        "max_drawdown_pct": -4.4402030686024
+      },
+      {
+        "scenario": "euro_crisis_2011",
+        "kind": "historical",
+        "portfolio": "tail_risk_parity",
+        "return_pct": -4.91426886089733,
+        "max_drawdown_pct": -4.996897993525984
+      },
+      {
+        "scenario": "euro_crisis_2011",
+        "kind": "historical",
+        "portfolio": "volatility_targeting",
+        "return_pct": -8.075678184685387,
+        "max_drawdown_pct": -8.075678184685387
+      },
+      {
+        "scenario": "taper_tantrum_2013",
+        "kind": "historical",
+        "portfolio": "recommendation",
+        "return_pct": -4.8880713264406905,
+        "max_drawdown_pct": -4.8880713264406905
+      },
+      {
+        "scenario": "taper_tantrum_2013",
+        "kind": "historical",
+        "portfolio": "benchmark",
+        "return_pct": -1.7126167960764382,
+        "max_drawdown_pct": -1.872906893927051
+      },
+      {
+        "scenario": "taper_tantrum_2013",
+        "kind": "historical",
+        "portfolio": "equal_weight_18",
+        "return_pct": -4.820664310589729,
+        "max_drawdown_pct": -4.820664310589729
+      },
+      {
+        "scenario": "taper_tantrum_2013",
+        "kind": "historical",
+        "portfolio": "adversarial_diversifier",
+        "return_pct": -0.2208965029205645,
+        "max_drawdown_pct": -0.2208965029205645
+      },
+      {
+        "scenario": "taper_tantrum_2013",
+        "kind": "historical",
+        "portfolio": "black_litterman",
+        "return_pct": -3.356121175275617,
+        "max_drawdown_pct": -3.356121175275617
+      },
+      {
+        "scenario": "taper_tantrum_2013",
+        "kind": "historical",
+        "portfolio": "cvar_minimization",
+        "return_pct": -4.048514957827443,
+        "max_drawdown_pct": -4.048514957827443
+      },
+      {
+        "scenario": "taper_tantrum_2013",
+        "kind": "historical",
+        "portfolio": "equal_weight",
+        "return_pct": -4.820664310589729,
+        "max_drawdown_pct": -4.820664310589729
+      },
+      {
+        "scenario": "taper_tantrum_2013",
+        "kind": "historical",
+        "portfolio": "hierarchical_risk_parity",
+        "return_pct": -6.177831967814395,
+        "max_drawdown_pct": -6.177831967814395
+      },
+      {
+        "scenario": "taper_tantrum_2013",
+        "kind": "historical",
+        "portfolio": "inverse_variance",
+        "return_pct": -5.601215762313361,
+        "max_drawdown_pct": -5.601215762313361
+      },
+      {
+        "scenario": "taper_tantrum_2013",
+        "kind": "historical",
+        "portfolio": "inverse_volatility",
+        "return_pct": -5.492038157917389,
+        "max_drawdown_pct": -5.492038157917389
+      },
+      {
+        "scenario": "taper_tantrum_2013",
+        "kind": "historical",
+        "portfolio": "market_cap_weight",
+        "return_pct": -2.065754535027109,
+        "max_drawdown_pct": -2.2852126603585377
+      },
+      {
+        "scenario": "taper_tantrum_2013",
+        "kind": "historical",
+        "portfolio": "max_sharpe",
+        "return_pct": -1.6591831771837429,
+        "max_drawdown_pct": -1.6591831771837429
+      },
+      {
+        "scenario": "taper_tantrum_2013",
+        "kind": "historical",
+        "portfolio": "maximum_diversification",
+        "return_pct": -6.615609988295212,
+        "max_drawdown_pct": -6.615609988295212
+      },
+      {
+        "scenario": "taper_tantrum_2013",
+        "kind": "historical",
+        "portfolio": "pc_researcher",
+        "return_pct": -2.025847637893785,
+        "max_drawdown_pct": -2.025847637893785
+      },
+      {
+        "scenario": "taper_tantrum_2013",
+        "kind": "historical",
+        "portfolio": "resampled_efficient_frontier",
+        "return_pct": -4.777320306522103,
+        "max_drawdown_pct": -4.777320306522103
+      },
+      {
+        "scenario": "taper_tantrum_2013",
+        "kind": "historical",
+        "portfolio": "risk_parity",
+        "return_pct": -5.5616842011869005,
+        "max_drawdown_pct": -5.5616842011869005
+      },
+      {
+        "scenario": "taper_tantrum_2013",
+        "kind": "historical",
+        "portfolio": "tail_risk_parity",
+        "return_pct": -5.722170858411091,
+        "max_drawdown_pct": -5.722170858411091
+      },
+      {
+        "scenario": "taper_tantrum_2013",
+        "kind": "historical",
+        "portfolio": "volatility_targeting",
+        "return_pct": -5.104232799447949,
+        "max_drawdown_pct": -5.104232799447949
+      },
+      {
+        "scenario": "china_oil_2015",
+        "kind": "historical",
+        "portfolio": "recommendation",
+        "return_pct": -4.013657651055258,
+        "max_drawdown_pct": -5.350374650350409
+      },
+      {
+        "scenario": "china_oil_2015",
+        "kind": "historical",
+        "portfolio": "benchmark",
+        "return_pct": -2.6190872720488367,
+        "max_drawdown_pct": -4.663537921281236
+      },
+      {
+        "scenario": "china_oil_2015",
+        "kind": "historical",
+        "portfolio": "equal_weight_18",
+        "return_pct": -5.862176193840107,
+        "max_drawdown_pct": -6.878080490325688
+      },
+      {
+        "scenario": "china_oil_2015",
+        "kind": "historical",
+        "portfolio": "adversarial_diversifier",
+        "return_pct": 0.5075726803034808,
+        "max_drawdown_pct": -0.52233994299139
+      },
+      {
+        "scenario": "china_oil_2015",
+        "kind": "historical",
+        "portfolio": "black_litterman",
+        "return_pct": -2.0971617174610158,
+        "max_drawdown_pct": -4.186822355156039
+      },
+      {
+        "scenario": "china_oil_2015",
+        "kind": "historical",
+        "portfolio": "cvar_minimization",
+        "return_pct": -1.8926711715726907,
+        "max_drawdown_pct": -4.574305353457076
+      },
+      {
+        "scenario": "china_oil_2015",
+        "kind": "historical",
+        "portfolio": "equal_weight",
+        "return_pct": -5.862176193840107,
+        "max_drawdown_pct": -6.878080490325688
+      },
+      {
+        "scenario": "china_oil_2015",
+        "kind": "historical",
+        "portfolio": "hierarchical_risk_parity",
+        "return_pct": -1.9407198655689517,
+        "max_drawdown_pct": -3.6796358258423645
+      },
+      {
+        "scenario": "china_oil_2015",
+        "kind": "historical",
+        "portfolio": "inverse_variance",
+        "return_pct": -2.5504088427557137,
+        "max_drawdown_pct": -3.8844063820837493
+      },
+      {
+        "scenario": "china_oil_2015",
+        "kind": "historical",
+        "portfolio": "inverse_volatility",
+        "return_pct": -4.468684129601497,
+        "max_drawdown_pct": -5.709428765273172
+      },
+      {
+        "scenario": "china_oil_2015",
+        "kind": "historical",
+        "portfolio": "market_cap_weight",
+        "return_pct": -5.620827339924572,
+        "max_drawdown_pct": -7.280951036119476
+      },
+      {
+        "scenario": "china_oil_2015",
+        "kind": "historical",
+        "portfolio": "max_sharpe",
+        "return_pct": -3.156740635860511,
+        "max_drawdown_pct": -5.043767672726096
+      },
+      {
+        "scenario": "china_oil_2015",
+        "kind": "historical",
+        "portfolio": "maximum_diversification",
+        "return_pct": -3.480009215660773,
+        "max_drawdown_pct": -6.617710877145999
+      },
+      {
+        "scenario": "china_oil_2015",
+        "kind": "historical",
+        "portfolio": "pc_researcher",
+        "return_pct": -1.7108378049454531,
+        "max_drawdown_pct": -2.360188416890441
+      },
+      {
+        "scenario": "china_oil_2015",
+        "kind": "historical",
+        "portfolio": "resampled_efficient_frontier",
+        "return_pct": -4.477867668877611,
+        "max_drawdown_pct": -5.556818940875452
+      },
+      {
+        "scenario": "china_oil_2015",
+        "kind": "historical",
+        "portfolio": "risk_parity",
+        "return_pct": -4.398846928912803,
+        "max_drawdown_pct": -5.777920399830694
+      },
+      {
+        "scenario": "china_oil_2015",
+        "kind": "historical",
+        "portfolio": "tail_risk_parity",
+        "return_pct": -4.564888481859109,
+        "max_drawdown_pct": -5.953658953602503
+      },
+      {
+        "scenario": "china_oil_2015",
+        "kind": "historical",
+        "portfolio": "volatility_targeting",
+        "return_pct": -6.201646727750775,
+        "max_drawdown_pct": -7.274694546695571
+      },
+      {
+        "scenario": "q4_2018",
+        "kind": "historical",
+        "portfolio": "recommendation",
+        "return_pct": -4.590324958645842,
+        "max_drawdown_pct": -4.590324958645842
+      },
+      {
+        "scenario": "q4_2018",
+        "kind": "historical",
+        "portfolio": "benchmark",
+        "return_pct": -7.021003765714684,
+        "max_drawdown_pct": -7.021003765714684
+      },
+      {
+        "scenario": "q4_2018",
+        "kind": "historical",
+        "portfolio": "equal_weight_18",
+        "return_pct": -5.326951376233069,
+        "max_drawdown_pct": -5.326951376233069
+      },
+      {
+        "scenario": "q4_2018",
+        "kind": "historical",
+        "portfolio": "adversarial_diversifier",
+        "return_pct": 1.261951178280074,
+        "max_drawdown_pct": 0.0
+      },
+      {
+        "scenario": "q4_2018",
+        "kind": "historical",
+        "portfolio": "black_litterman",
+        "return_pct": -4.170403663826205,
+        "max_drawdown_pct": -4.170403663826205
+      },
+      {
+        "scenario": "q4_2018",
+        "kind": "historical",
+        "portfolio": "cvar_minimization",
+        "return_pct": -4.284147189913579,
+        "max_drawdown_pct": -4.284147189913579
+      },
+      {
+        "scenario": "q4_2018",
+        "kind": "historical",
+        "portfolio": "equal_weight",
+        "return_pct": -5.326951376233069,
+        "max_drawdown_pct": -5.326951376233069
+      },
+      {
+        "scenario": "q4_2018",
+        "kind": "historical",
+        "portfolio": "hierarchical_risk_parity",
+        "return_pct": -1.6629174310812789,
+        "max_drawdown_pct": -2.443471908574313
+      },
+      {
+        "scenario": "q4_2018",
+        "kind": "historical",
+        "portfolio": "inverse_variance",
+        "return_pct": -2.415741217708678,
+        "max_drawdown_pct": -2.74702583699169
+      },
+      {
+        "scenario": "q4_2018",
+        "kind": "historical",
+        "portfolio": "inverse_volatility",
+        "return_pct": -4.231234226595937,
+        "max_drawdown_pct": -4.231234226595937
+      },
+      {
+        "scenario": "q4_2018",
+        "kind": "historical",
+        "portfolio": "market_cap_weight",
+        "return_pct": -9.612589599317777,
+        "max_drawdown_pct": -9.612589599317777
+      },
+      {
+        "scenario": "q4_2018",
+        "kind": "historical",
+        "portfolio": "max_sharpe",
+        "return_pct": -4.5129635040100595,
+        "max_drawdown_pct": -4.5129635040100595
+      },
+      {
+        "scenario": "q4_2018",
+        "kind": "historical",
+        "portfolio": "maximum_diversification",
+        "return_pct": -3.938833868207936,
+        "max_drawdown_pct": -4.028225430617405
+      },
+      {
+        "scenario": "q4_2018",
+        "kind": "historical",
+        "portfolio": "pc_researcher",
+        "return_pct": -1.6480114358286002,
+        "max_drawdown_pct": -1.6480114358286002
+      },
+      {
+        "scenario": "q4_2018",
+        "kind": "historical",
+        "portfolio": "resampled_efficient_frontier",
+        "return_pct": -4.817844747860434,
+        "max_drawdown_pct": -4.817844747860434
+      },
+      {
+        "scenario": "q4_2018",
+        "kind": "historical",
+        "portfolio": "risk_parity",
+        "return_pct": -4.045004547699671,
+        "max_drawdown_pct": -4.045004547699671
+      },
+      {
+        "scenario": "q4_2018",
+        "kind": "historical",
+        "portfolio": "tail_risk_parity",
+        "return_pct": -4.211815481084891,
+        "max_drawdown_pct": -4.211815481084891
+      },
+      {
+        "scenario": "q4_2018",
+        "kind": "historical",
+        "portfolio": "volatility_targeting",
+        "return_pct": -5.672082551155777,
+        "max_drawdown_pct": -5.672082551155777
+      },
+      {
+        "scenario": "covid_crash",
+        "kind": "historical",
+        "portfolio": "recommendation",
+        "return_pct": -9.231458410032767,
+        "max_drawdown_pct": -9.231458410032767
+      },
+      {
+        "scenario": "covid_crash",
+        "kind": "historical",
+        "portfolio": "benchmark",
+        "return_pct": -10.139651508434133,
+        "max_drawdown_pct": -10.139651508434133
+      },
+      {
+        "scenario": "covid_crash",
+        "kind": "historical",
+        "portfolio": "equal_weight_18",
+        "return_pct": -11.195911322269703,
+        "max_drawdown_pct": -11.195911322269703
+      },
+      {
+        "scenario": "covid_crash",
+        "kind": "historical",
+        "portfolio": "adversarial_diversifier",
+        "return_pct": 2.0441597290540514,
+        "max_drawdown_pct": 0.0
+      },
+      {
+        "scenario": "covid_crash",
+        "kind": "historical",
+        "portfolio": "black_litterman",
+        "return_pct": -7.443465498492663,
+        "max_drawdown_pct": -7.443465498492663
+      },
+      {
+        "scenario": "covid_crash",
+        "kind": "historical",
+        "portfolio": "cvar_minimization",
+        "return_pct": -7.708357189150483,
+        "max_drawdown_pct": -7.708357189150483
+      },
+      {
+        "scenario": "covid_crash",
+        "kind": "historical",
+        "portfolio": "equal_weight",
+        "return_pct": -11.195911322269703,
+        "max_drawdown_pct": -11.195911322269703
+      },
+      {
+        "scenario": "covid_crash",
+        "kind": "historical",
+        "portfolio": "hierarchical_risk_parity",
+        "return_pct": -5.779484154242221,
+        "max_drawdown_pct": -5.779484154242221
+      },
+      {
+        "scenario": "covid_crash",
+        "kind": "historical",
+        "portfolio": "inverse_variance",
+        "return_pct": -6.878373826199891,
+        "max_drawdown_pct": -6.878373826199891
+      },
+      {
+        "scenario": "covid_crash",
+        "kind": "historical",
+        "portfolio": "inverse_volatility",
+        "return_pct": -9.795948132950883,
+        "max_drawdown_pct": -9.795948132950883
+      },
+      {
+        "scenario": "covid_crash",
+        "kind": "historical",
+        "portfolio": "market_cap_weight",
+        "return_pct": -15.594922166100389,
+        "max_drawdown_pct": -15.594922166100389
+      },
+      {
+        "scenario": "covid_crash",
+        "kind": "historical",
+        "portfolio": "max_sharpe",
+        "return_pct": -9.820519174491938,
+        "max_drawdown_pct": -9.820519174491938
+      },
+      {
+        "scenario": "covid_crash",
+        "kind": "historical",
+        "portfolio": "maximum_diversification",
+        "return_pct": -4.2969438681459415,
+        "max_drawdown_pct": -4.2969438681459415
+      },
+      {
+        "scenario": "covid_crash",
+        "kind": "historical",
+        "portfolio": "pc_researcher",
+        "return_pct": -3.8709482292085817,
+        "max_drawdown_pct": -3.8709482292085817
+      },
+      {
+        "scenario": "covid_crash",
+        "kind": "historical",
+        "portfolio": "resampled_efficient_frontier",
+        "return_pct": -9.794070246646724,
+        "max_drawdown_pct": -9.794070246646724
+      },
+      {
+        "scenario": "covid_crash",
+        "kind": "historical",
+        "portfolio": "risk_parity",
+        "return_pct": -8.944115048686951,
+        "max_drawdown_pct": -8.944115048686951
+      },
+      {
+        "scenario": "covid_crash",
+        "kind": "historical",
+        "portfolio": "tail_risk_parity",
+        "return_pct": -9.621891952965422,
+        "max_drawdown_pct": -9.621891952965422
+      },
+      {
+        "scenario": "covid_crash",
+        "kind": "historical",
+        "portfolio": "volatility_targeting",
+        "return_pct": -11.87348788912307,
+        "max_drawdown_pct": -11.87348788912307
+      },
+      {
+        "scenario": "inflation_shock_2022",
+        "kind": "historical",
+        "portfolio": "recommendation",
+        "return_pct": -18.21785266083268,
+        "max_drawdown_pct": -20.085629611705613
+      },
+      {
+        "scenario": "inflation_shock_2022",
+        "kind": "historical",
+        "portfolio": "benchmark",
+        "return_pct": -17.666710115844943,
+        "max_drawdown_pct": -21.110856249734276
+      },
+      {
+        "scenario": "inflation_shock_2022",
+        "kind": "historical",
+        "portfolio": "equal_weight_18",
+        "return_pct": -17.415897735235784,
+        "max_drawdown_pct": -19.390287529326066
+      },
+      {
+        "scenario": "inflation_shock_2022",
+        "kind": "historical",
+        "portfolio": "adversarial_diversifier",
+        "return_pct": -4.398891815222905,
+        "max_drawdown_pct": -4.398891815222905
+      },
+      {
+        "scenario": "inflation_shock_2022",
+        "kind": "historical",
+        "portfolio": "black_litterman",
+        "return_pct": -17.896898789870942,
+        "max_drawdown_pct": -20.157763579384934
+      },
+      {
+        "scenario": "inflation_shock_2022",
+        "kind": "historical",
+        "portfolio": "cvar_minimization",
+        "return_pct": -16.579101702306232,
+        "max_drawdown_pct": -18.926904234981667
+      },
+      {
+        "scenario": "inflation_shock_2022",
+        "kind": "historical",
+        "portfolio": "equal_weight",
+        "return_pct": -17.415897735235784,
+        "max_drawdown_pct": -19.390287529326066
+      },
+      {
+        "scenario": "inflation_shock_2022",
+        "kind": "historical",
+        "portfolio": "hierarchical_risk_parity",
+        "return_pct": -20.24728881912694,
+        "max_drawdown_pct": -20.88775802354923
+      },
+      {
+        "scenario": "inflation_shock_2022",
+        "kind": "historical",
+        "portfolio": "inverse_variance",
+        "return_pct": -20.229928396636687,
+        "max_drawdown_pct": -21.275743988493257
+      },
+      {
+        "scenario": "inflation_shock_2022",
+        "kind": "historical",
+        "portfolio": "inverse_volatility",
+        "return_pct": -19.893190889545398,
+        "max_drawdown_pct": -21.513465211893124
+      },
+      {
+        "scenario": "inflation_shock_2022",
+        "kind": "historical",
+        "portfolio": "market_cap_weight",
+        "return_pct": -17.953451478971694,
+        "max_drawdown_pct": -22.26101800764335
+      },
+      {
+        "scenario": "inflation_shock_2022",
+        "kind": "historical",
+        "portfolio": "max_sharpe",
+        "return_pct": -13.554901302419909,
+        "max_drawdown_pct": -16.789260896040258
+      },
+      {
+        "scenario": "inflation_shock_2022",
+        "kind": "historical",
+        "portfolio": "maximum_diversification",
+        "return_pct": -16.472069326106453,
+        "max_drawdown_pct": -16.912988713227918
+      },
+      {
+        "scenario": "inflation_shock_2022",
+        "kind": "historical",
+        "portfolio": "pc_researcher",
+        "return_pct": -9.821085968514376,
+        "max_drawdown_pct": -11.042290619561435
+      },
+      {
+        "scenario": "inflation_shock_2022",
+        "kind": "historical",
+        "portfolio": "resampled_efficient_frontier",
+        "return_pct": -17.372344115427484,
+        "max_drawdown_pct": -19.018460960147586
+      },
+      {
+        "scenario": "inflation_shock_2022",
+        "kind": "historical",
+        "portfolio": "risk_parity",
+        "return_pct": -18.634885585097816,
+        "max_drawdown_pct": -20.07201869133076
+      },
+      {
+        "scenario": "inflation_shock_2022",
+        "kind": "historical",
+        "portfolio": "tail_risk_parity",
+        "return_pct": -19.54747482528664,
+        "max_drawdown_pct": -21.071019896880006
+      },
+      {
+        "scenario": "inflation_shock_2022",
+        "kind": "historical",
+        "portfolio": "volatility_targeting",
+        "return_pct": -18.424863093171684,
+        "max_drawdown_pct": -20.47972037322543
+      },
+      {
+        "scenario": "equity_crash",
+        "kind": "hypothetical",
+        "portfolio": "recommendation",
+        "return_pct": -12.270895980644685,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "equity_crash",
+        "kind": "hypothetical",
+        "portfolio": "benchmark",
+        "return_pct": -17.1,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "equity_crash",
+        "kind": "hypothetical",
+        "portfolio": "equal_weight_18",
+        "return_pct": -13.750000000000002,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "equity_crash",
+        "kind": "hypothetical",
+        "portfolio": "adversarial_diversifier",
+        "return_pct": 0.4758209958318899,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "equity_crash",
+        "kind": "hypothetical",
+        "portfolio": "black_litterman",
+        "return_pct": -13.143861525564681,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "equity_crash",
+        "kind": "hypothetical",
+        "portfolio": "cvar_minimization",
+        "return_pct": -12.426016770271266,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "equity_crash",
+        "kind": "hypothetical",
+        "portfolio": "equal_weight",
+        "return_pct": -13.750000000000002,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "equity_crash",
+        "kind": "hypothetical",
+        "portfolio": "hierarchical_risk_parity",
+        "return_pct": -5.586124572351723,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "equity_crash",
+        "kind": "hypothetical",
+        "portfolio": "inverse_variance",
+        "return_pct": -7.295461335698011,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "equity_crash",
+        "kind": "hypothetical",
+        "portfolio": "inverse_volatility",
+        "return_pct": -11.282687738583247,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "equity_crash",
+        "kind": "hypothetical",
+        "portfolio": "market_cap_weight",
+        "return_pct": -23.259983437861752,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "equity_crash",
+        "kind": "hypothetical",
+        "portfolio": "max_sharpe",
+        "return_pct": -13.666249096412507,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "equity_crash",
+        "kind": "hypothetical",
+        "portfolio": "maximum_diversification",
+        "return_pct": -6.755579336305889,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "equity_crash",
+        "kind": "hypothetical",
+        "portfolio": "pc_researcher",
+        "return_pct": -5.909514439052104,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "equity_crash",
+        "kind": "hypothetical",
+        "portfolio": "resampled_efficient_frontier",
+        "return_pct": -13.02824071473493,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "equity_crash",
+        "kind": "hypothetical",
+        "portfolio": "risk_parity",
+        "return_pct": -10.69910521023364,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "equity_crash",
+        "kind": "hypothetical",
+        "portfolio": "tail_risk_parity",
+        "return_pct": -11.222016372283006,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "equity_crash",
+        "kind": "hypothetical",
+        "portfolio": "volatility_targeting",
+        "return_pct": -14.558823529411764,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stagflation",
+        "kind": "hypothetical",
+        "portfolio": "recommendation",
+        "return_pct": -10.432850458988861,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stagflation",
+        "kind": "hypothetical",
+        "portfolio": "benchmark",
+        "return_pct": -15.0,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stagflation",
+        "kind": "hypothetical",
+        "portfolio": "equal_weight_18",
+        "return_pct": -9.972222222222221,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stagflation",
+        "kind": "hypothetical",
+        "portfolio": "adversarial_diversifier",
+        "return_pct": -0.9274629874956697,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stagflation",
+        "kind": "hypothetical",
+        "portfolio": "black_litterman",
+        "return_pct": -12.936593445730718,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stagflation",
+        "kind": "hypothetical",
+        "portfolio": "cvar_minimization",
+        "return_pct": -10.366818988163233,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stagflation",
+        "kind": "hypothetical",
+        "portfolio": "equal_weight",
+        "return_pct": -9.972222222222221,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stagflation",
+        "kind": "hypothetical",
+        "portfolio": "hierarchical_risk_parity",
+        "return_pct": -8.947419419956855,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stagflation",
+        "kind": "hypothetical",
+        "portfolio": "inverse_variance",
+        "return_pct": -10.20508966318652,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stagflation",
+        "kind": "hypothetical",
+        "portfolio": "inverse_volatility",
+        "return_pct": -10.794460668948368,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stagflation",
+        "kind": "hypothetical",
+        "portfolio": "market_cap_weight",
+        "return_pct": -15.41912126918956,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stagflation",
+        "kind": "hypothetical",
+        "portfolio": "max_sharpe",
+        "return_pct": -10.494619547084277,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stagflation",
+        "kind": "hypothetical",
+        "portfolio": "maximum_diversification",
+        "return_pct": -5.342091080535833,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stagflation",
+        "kind": "hypothetical",
+        "portfolio": "pc_researcher",
+        "return_pct": -5.527507027333086,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stagflation",
+        "kind": "hypothetical",
+        "portfolio": "resampled_efficient_frontier",
+        "return_pct": -9.815992781798617,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stagflation",
+        "kind": "hypothetical",
+        "portfolio": "risk_parity",
+        "return_pct": -9.56287212490209,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stagflation",
+        "kind": "hypothetical",
+        "portfolio": "tail_risk_parity",
+        "return_pct": -10.193361034499382,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stagflation",
+        "kind": "hypothetical",
+        "portfolio": "volatility_targeting",
+        "return_pct": -10.588235294117649,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "rates_up_200bp",
+        "kind": "hypothetical",
+        "portfolio": "recommendation",
+        "return_pct": -12.016232486535657,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "rates_up_200bp",
+        "kind": "hypothetical",
+        "portfolio": "benchmark",
+        "return_pct": -10.9,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "rates_up_200bp",
+        "kind": "hypothetical",
+        "portfolio": "equal_weight_18",
+        "return_pct": -10.655555555555555,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "rates_up_200bp",
+        "kind": "hypothetical",
+        "portfolio": "adversarial_diversifier",
+        "return_pct": -3.616239568322363,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "rates_up_200bp",
+        "kind": "hypothetical",
+        "portfolio": "black_litterman",
+        "return_pct": -12.639396568930653,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "rates_up_200bp",
+        "kind": "hypothetical",
+        "portfolio": "cvar_minimization",
+        "return_pct": -10.520293172368921,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "rates_up_200bp",
+        "kind": "hypothetical",
+        "portfolio": "equal_weight",
+        "return_pct": -10.655555555555555,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "rates_up_200bp",
+        "kind": "hypothetical",
+        "portfolio": "hierarchical_risk_parity",
+        "return_pct": -14.143488044055742,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "rates_up_200bp",
+        "kind": "hypothetical",
+        "portfolio": "inverse_variance",
+        "return_pct": -13.612702996430638,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "rates_up_200bp",
+        "kind": "hypothetical",
+        "portfolio": "inverse_volatility",
+        "return_pct": -12.780711265934087,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "rates_up_200bp",
+        "kind": "hypothetical",
+        "portfolio": "market_cap_weight",
+        "return_pct": -9.15078575513822,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "rates_up_200bp",
+        "kind": "hypothetical",
+        "portfolio": "max_sharpe",
+        "return_pct": -10.878612884267735,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "rates_up_200bp",
+        "kind": "hypothetical",
+        "portfolio": "maximum_diversification",
+        "return_pct": -15.54247213095254,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "rates_up_200bp",
+        "kind": "hypothetical",
+        "portfolio": "pc_researcher",
+        "return_pct": -7.294232428089524,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "rates_up_200bp",
+        "kind": "hypothetical",
+        "portfolio": "resampled_efficient_frontier",
+        "return_pct": -11.836570120340909,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "rates_up_200bp",
+        "kind": "hypothetical",
+        "portfolio": "risk_parity",
+        "return_pct": -12.48816335563188,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "rates_up_200bp",
+        "kind": "hypothetical",
+        "portfolio": "tail_risk_parity",
+        "return_pct": -12.771378880714288,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "rates_up_200bp",
+        "kind": "hypothetical",
+        "portfolio": "volatility_targeting",
+        "return_pct": -11.28235294117647,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stock_bond_correlation_flip",
+        "kind": "hypothetical",
+        "portfolio": "recommendation",
+        "return_pct": -14.836290561429346,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stock_bond_correlation_flip",
+        "kind": "hypothetical",
+        "portfolio": "benchmark",
+        "return_pct": -17.1,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stock_bond_correlation_flip",
+        "kind": "hypothetical",
+        "portfolio": "equal_weight_18",
+        "return_pct": -14.000000000000002,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stock_bond_correlation_flip",
+        "kind": "hypothetical",
+        "portfolio": "adversarial_diversifier",
+        "return_pct": -2.8549259749913394,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stock_bond_correlation_flip",
+        "kind": "hypothetical",
+        "portfolio": "black_litterman",
+        "return_pct": -16.24842466535584,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stock_bond_correlation_flip",
+        "kind": "hypothetical",
+        "portfolio": "cvar_minimization",
+        "return_pct": -14.254116610134009,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stock_bond_correlation_flip",
+        "kind": "hypothetical",
+        "portfolio": "equal_weight",
+        "return_pct": -14.000000000000002,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stock_bond_correlation_flip",
+        "kind": "hypothetical",
+        "portfolio": "hierarchical_risk_parity",
+        "return_pct": -14.29025944148457,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stock_bond_correlation_flip",
+        "kind": "hypothetical",
+        "portfolio": "inverse_variance",
+        "return_pct": -14.791429203786192,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stock_bond_correlation_flip",
+        "kind": "hypothetical",
+        "portfolio": "inverse_volatility",
+        "return_pct": -15.266433176759026,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stock_bond_correlation_flip",
+        "kind": "hypothetical",
+        "portfolio": "market_cap_weight",
+        "return_pct": -17.757879025310686,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stock_bond_correlation_flip",
+        "kind": "hypothetical",
+        "portfolio": "max_sharpe",
+        "return_pct": -13.499605292760897,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stock_bond_correlation_flip",
+        "kind": "hypothetical",
+        "portfolio": "maximum_diversification",
+        "return_pct": -13.299921532863634,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stock_bond_correlation_flip",
+        "kind": "hypothetical",
+        "portfolio": "pc_researcher",
+        "return_pct": -8.291307870783392,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stock_bond_correlation_flip",
+        "kind": "hypothetical",
+        "portfolio": "resampled_efficient_frontier",
+        "return_pct": -14.594483268567137,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stock_bond_correlation_flip",
+        "kind": "hypothetical",
+        "portfolio": "risk_parity",
+        "return_pct": -14.367511405624446,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stock_bond_correlation_flip",
+        "kind": "hypothetical",
+        "portfolio": "tail_risk_parity",
+        "return_pct": -14.978147568536867,
+        "max_drawdown_pct": null
+      },
+      {
+        "scenario": "stock_bond_correlation_flip",
+        "kind": "hypothetical",
+        "portfolio": "volatility_targeting",
+        "return_pct": -14.823529411764707,
+        "max_drawdown_pct": null
+      }
+    ]
+  }
+}

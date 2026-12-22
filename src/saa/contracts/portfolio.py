@@ -50,7 +50,8 @@ class EstimatorValidation(Contract):
 
     At each year-end the estimator is fitted on data to that date only; its volatility forecast
     for the IPS benchmark and for equal weight is compared with the volatility realised over the
-    next 12 months, and its stock-bond correlation with the one realised over the next 36.
+    next 12 months, and its correlations with those realised over the next 36 -- across the
+    whole matrix, and for the stock-bond pair on its own.
     """
 
     method: CovarianceMethod
@@ -61,6 +62,14 @@ class EstimatorValidation(Contract):
     abs_log_error: float = Field(ge=0.0)
     # Mean absolute error of the US large cap / intermediate Treasuries correlation.
     stock_bond_correlation_error: float | None = Field(default=None, ge=0.0)
+    # The same error over every off-diagonal pair (153 of them for 18 assets). A covariance
+    # matrix is volatilities on the diagonal and correlations off it, and the record grades
+    # both sides.
+    correlation_error: float | None = Field(default=None, ge=0.0)
+    # The worst single pair, and which one: a mean over 153 hides a near-collinear pair, and
+    # that is the pair that makes a matrix hard to invert.
+    worst_pair_error: float | None = Field(default=None, ge=0.0)
+    worst_pair: str | None = None
 
 
 class CovarianceBody(Contract):

@@ -1,0 +1,92 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "cma",
+    "agent": "cma-judge",
+    "pipeline_run_id": "december-2026-final-run",
+    "as_of": "2026-12-21",
+    "generated_at": "2026-12-21T22:51:03.530356Z",
+    "produced_by": "hybrid",
+    "provenance": {},
+    "inputs": [
+      {
+        "contract": "cma_methods",
+        "path": "cma/reits/cma_methods.json",
+        "sha256": null
+      },
+      {
+        "contract": "signals",
+        "path": "cma/reits/signals.json",
+        "sha256": null
+      },
+      {
+        "contract": "historical_stats",
+        "path": "cma/reits/historical_stats.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-opus-5-5",
+        "tier": "flagship",
+        "effort": "high",
+        "input_tokens": 3948,
+        "output_tokens": 2620,
+        "cache_read_tokens": 7056,
+        "cost_usd": 0.07101439999999999,
+        "attempts": 1
+      }
+    ],
+    "report_path": "cma/reits/cma.md",
+    "seed": null
+  },
+  "body": {
+    "asset_id": "reits",
+    "horizon_years": 3,
+    "expected_return_pct": 9.3,
+    "volatility_pct": 18.9567,
+    "method_range": [
+      7.7438,
+      12.3051
+    ],
+    "judgment": {
+      "selection": "custom_blend",
+      "method_weights": [
+        {
+          "method": "historical_erp",
+          "weight": 0.15
+        },
+        {
+          "method": "regime_adjusted",
+          "weight": 0.2
+        },
+        {
+          "method": "bl_equilibrium",
+          "weight": 0.3
+        },
+        {
+          "method": "inverse_gordon",
+          "weight": 0.35
+        },
+        {
+          "method": "implied_erp_cape",
+          "weight": 0.0
+        }
+      ],
+      "expected_return_pct": 9.3,
+      "confidence": "medium",
+      "dispersion": "moderate",
+      "regime_logic": "Stage 1 calls a borderline late cycle at low confidence (0.32): growth is flat, not rolling over, and monetary policy (-0.32) is the most restrictive dimension. For REITs the rates exposure is the strongest one (Rates --), and leverage amplifies it, so a regime defined by restrictive real policy and sticky inflation matters more here than flat growth does. Exhibit 4 tilts late-cycle judgments toward valuation and regime-adjusted methods. However, the regime_adjusted candidate (11.65%) is conditioned on the 'expansion' label, which is the rule-based prior and not the late-cycle call the judge made. It also sits only about 0.7pp below the unconditional historical figure because the credibility weight of 0.72 keeps it close to that mean. I therefore keep it at a moderate 20% and do not raise it. Given the low regime confidence and a recession probability of 20-35%, I also avoid a hard late-cycle markdown below the cash-flow anchor. The weight moves toward the cash-flow and equilibrium methods, not to an extreme.",
+      "valuation_context": "Following consideration 2, GAAP earnings are not a valid lens for REITs, because depreciation on long-lived property depresses reported earnings. The implied_erp_cape candidate (7.74%) is built on VNQ's trailing GAAP earnings yield, and its own rationale says it understates. I set its weight to zero. It still counts toward the range bound, but it does not inform the point estimate. The right build is dividend yield plus NOI growth, which is closest to inverse_gordon: a 3.53% dividend yield, GDP-linked nominal growth of about 4.6%, and the variance add-back. That candidate subtracts 2.14% of net issuance. REITs must distribute most of their income and so fund growth by issuing equity, which makes the dilution a real per-share drag. Because growth is aggregate rather than per share, the netting is broadly coherent, though it may be slightly conservative. On that basis it earns the largest single weight (35%). Black-Litterman (8.0%) is an independent, valuation-agnostic cross-check and lands at almost the same level, so I give it 30%. On cap rates against DFII10 (consideration 3): real 10-year yields remain restrictive, so the cap-rate spread over real yields is thin by post-2010 standards. That argues against rewarding the long-run historical premium. The 5-year return of 1.6% and the 32.8% drawdown show that some of this repricing has already happened. I have no NAV discount data to judge whether listed REITs now trade below private values (consideration 5), so I make no claim in either direction.",
+      "signal_alignment": "The composite is +0.06, effectively neutral. Each macro alignment signal is near zero, because REITs' measured correlations with the dimension scores are weak (0.05-0.31) and today's dimension levels are small. They neither confirm nor contradict the rate-sensitivity concern raised in the valuation section. Relative momentum (+0.33) is the only meaningful positive: REITs are ranking well against the other 17 classes after a solid 1- and 3-year recovery (8.1% and 9.4%). Trend (-0.05) and mean reversion (-0.06) are mildly negative, consistent with a recovery that is not stretched. The signals do not justify moving toward the historical end of the range. Equally, they give no reason to cut to the cash-flow floor, so I hedge with a blend near the middle of the range rather than taking a directional view.",
+      "rationale": "I chose a custom blend: inverse_gordon 35%, bl_equilibrium 30%, regime_adjusted 20%, historical_erp 15%, implied_erp_cape 0%. The final estimate is 9.30%, about 0.5pp below the 9.79% auto-blend and inside the 7.74-12.31% range. I zeroed implied_erp_cape because a GAAP earnings yield is structurally inapplicable to REITs (consideration 2). The auto-blend still gave it 11%; its low value was offset elsewhere, but its premise is wrong for this asset. I down-weighted historical_erp (12.31%) for three reasons. First, its 1990-2026 sample spans a secular fall in real yields that inflated a rate-sensitive, levered asset (consideration 1). Second, the index's property mix has shifted from office and retail toward industrial, data centres and towers, so the long history describes a different asset (consideration 4). Third, real yields today are restrictive, not falling. I anchored the estimate on the dividend-plus-growth build (inverse_gordon) and the equilibrium cross-check, which agree at about 8%. I kept partial weight on the historical and regime methods because the modern index has higher-growth property types than the dividend-plus-GDP build assumes, and because the regime call is low-confidence. The result implies a Sharpe ratio of about 0.26 at 18.96% volatility, in line with REITs' 10-year realised 0.27 and below the since-1990 0.43. That is appropriate for a levered real-asset equity with a 0.65 correlation to US large cap. Confidence is medium: dispersion is moderate and two independent anchors converge, but the regime call is weak and REIT cash-flow inputs are coarse. No fund-flow or NAV-discount view is claimed, because none can be sourced. The governing IPS (config/ips.yaml) is ratified."
+    }
+  }
+}

@@ -216,7 +216,9 @@ details.more p{font-size:14px;color:var(--soft);white-space:pre-wrap;margin-top:
 .how b{display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:4px}
 .how b svg{width:14px;height:14px}
 .how p{font-size:13.5px;color:var(--soft);line-height:1.4}
-.formula{display:inline-block;font:500 14px ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:var(--card2);border-radius:10px;padding:8px 12px;margin:10px 0;overflow-wrap:anywhere}
+/* `pre-wrap`, because a rule with two parts is two lines: the covariance agent grades the
+   diagonal and the off-diagonal separately, and on one line they read as a single formula. */
+.formula{display:inline-block;font:500 14px ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:var(--card2);border-radius:10px;padding:8px 12px;margin:10px 0;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.7}
 .guard{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--green) 10%,transparent);border-radius:14px;padding:12px;font-size:14px;margin-top:12px}
 .guard svg{flex:none;width:18px;height:18px;color:var(--green)}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
@@ -356,6 +358,9 @@ details.terms{margin-top:8px}
 .tbl tbody tr.pick th[scope=row]{color:var(--accent)}
 .tbl .tag{display:inline-block;margin-left:8px;font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent);border-radius:99px;padding:2px 7px;vertical-align:1px}
 .tbl .rk{display:inline-block;margin-left:7px;font-style:normal;font-size:11px;color:var(--faint)}
+/* The hardest pair sits under its column's figure rather than beside it: inline it pushes the
+   table past the sheet and leaves the row scrolling sideways. */
+.tbl .rk.sub{display:block;margin-left:0;margin-top:1px;white-space:nowrap}
 .tbl .cbar{height:3px;border-radius:2px;background:var(--line);margin-top:4px;overflow:hidden}
 .tbl .cbar i{display:block;height:100%;border-radius:2px}
 .callout{background:var(--card2);border-radius:16px;padding:14px 16px;margin-top:12px;border-left:3px solid var(--accent)}
@@ -411,6 +416,21 @@ details.terms{margin-top:8px}
 .ringwrap{max-width:640px;margin:16px auto 18px}
 .ringwrap.tile{max-width:none;margin:2px 0 0;flex:1;display:grid;place-items:center}
 .ringwrap svg{width:100%;height:auto;display:block;overflow:visible}
+/* A review points from the reviewer to the agent it reviewed. Resting state is every link at
+   once, which is only legible in aggregate; hovering an agent is what separates the two it wrote
+   from the two it received, so the states below are the figure's real reading mode. Transitions
+   are short because the pointer moves between adjacent dots quickly. */
+.rvring .rvlink{opacity:.55;transition:opacity .12s ease}
+.rvring .rvlabel{fill:var(--soft);transition:opacity .12s ease,fill .12s ease}
+.rvring .rvnode{cursor:pointer}
+.rvring .rvlink.dim{opacity:.06}
+.rvring .rvlink.out,.rvring .rvlink.in{opacity:1}
+/* Dashed is the received side. Direction is already in the arrowhead; the dash is what survives
+   when two links overlap near a dot and the heads sit on top of each other. */
+.rvring .rvlink.in .rvarc{stroke-dasharray:4 3}
+.rvring [data-agent].dim{opacity:.28}
+.rvring .rvlabel.on{fill:var(--ink);font-weight:600}
+.rvring .rvnode.on .rvdot{r:8}
 .strip-key{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px}
 .strip-key span{display:inline-flex;align-items:center;gap:5px}
 .strip-key i{font-style:normal;font-size:13px;line-height:1}

@@ -79,8 +79,8 @@ ensemble. The meta-optimisation and a single compliant method need neither.
 Written for non-technical trustees (§3.6): the recommendation; expected performance against the
 60/30/10 benchmark; the macro rationale; the largest positions; changes since the last review;
 key risks to monitor; the quarterly rebalancing plan; and an IPS compliance statement. The
-statement must give the IPS's standing until faculty ratify it: a **draft**, or
-**owner-approved with faculty sign-off outstanding**.
+statement must give the IPS's standing until it is ratified: a **draft**, or
+**owner-approved with sign-off outstanding**.
 
 ## Hard constraints
 
@@ -89,8 +89,8 @@ statement must give the IPS's standing until faculty ratify it: a **draft**, or
 - At least one invalidation condition.
 - Do not restate the weights table as prose in the rationale; the memo's largest-positions
   section is where holdings are described.
-- Governing policy is `config/ips.yaml`. Until faculty ratify it, say what its standing is
-  (`header.ips_status`: `draft`, or `owner_approved` with faculty sign-off outstanding).
+- Governing policy is `config/ips.yaml`. Until the policy is ratified, say what its standing is
+  (`header.ips_status`: `draft`, or `owner_approved` with sign-off outstanding).
 
 ## Output
 

@@ -89,8 +89,8 @@ function fitLines(s, maxW, font, maxLines = 2) {
 }
 
 // ============================================================ long narratives: show a little, offer the rest
-// Every LLM narrative on this page used to be cut at a fixed length with no way to read on.
-// `more()` keeps the same opening and adds a control; the full text is held in the element so
+// An LLM narrative cut at a fixed length with no way to read on is worse than no excerpt at
+// all. `more()` keeps the opening and adds a control; the full text is held in the element so
 // nothing has to be fetched or re-rendered to expand it.
 let moreN = 0;
 function more(text, n = 420, cls = 'excerpt') {
@@ -164,9 +164,9 @@ const AG = {
       terms: [['final', 'the judged expected return written to cma.json for that asset class'], ['min_m r_m, max_m r_m', 'the lowest and highest of the seven candidate forecasts for that asset'], ['∈', 'is contained in — a contract rejects the judgment outright if it falls outside, and the agent is asked again']]}},
   covariance: {name: 'Covariance agent', kind: 'llm', arch: 'covariance',
     how: ['Five estimators are fitted and scored on 26 years of out-of-sample volatility forecasts.', 'The LLM picks one for the current regime and says what would change its mind.', 'It can only choose among the five validated matrices.'],
-    formula: {expr: 'error = mean | log(realised vol / forecast vol) |',
-      says: 'Each estimator is refitted at every year-end on data up to that date only, then graded on the volatility it forecast for the next twelve months. Taking logs makes forecasting double the risk and half the risk equally wrong.',
-      terms: [['forecast vol', 'the volatility the estimator predicted for the benchmark and for equal weight, fitted without seeing the outcome'], ['realised vol', 'the volatility those portfolios actually delivered over the following 12 months'], ['log(ratio)', 'the log turns a ratio into a symmetric error: 2× and 0.5× both score 0.69'], ['mean | · |', 'averaged over 26 year-ends — lower is better, but see the choice table: the five estimators finish within a few hundredths, so stability breaks the tie']]}},
+    formula: {expr: 'vol error = mean | log(realised σ / forecast σ) |\ncorr error = mean | realised ρ_ij − forecast ρ_ij |',
+      says: 'A covariance matrix is volatilities on the diagonal and correlations off it, and each is graded on its own. Every estimator is refitted at each year-end on data up to that date only; its volatility forecast is checked against the next 12 months, and all 153 of its correlations against the next 36.',
+      terms: [['forecast σ', 'the volatility the estimator predicted for the benchmark and for equal weight, fitted without seeing the outcome'], ['realised σ', 'the volatility those portfolios actually delivered over the following 12 months'], ['log(ratio)', 'the log turns a ratio into a symmetric error: 2× and 0.5× both score 0.69'], ['ρ_ij', 'the correlation between assets i and j — one of the 153 off-diagonal pairs in an 18×18 matrix. Correlations need a longer window to measure than volatilities, which is why they are graded over 36 months rather than 12'], ['mean | · |', 'averaged over 26 year-ends — lower is better, but the five estimators finish within a few hundredths on volatility, so stability breaks the tie']]}},
   pc: {name: 'Portfolio agents', kind: 'llm', arch: 'pc',
     how: ['A script builds each agent’s portfolio with its method, tuning one parameter toward the 8–12% volatility band where it has one.', 'Each LLM agent argues for its portfolio: what it assumes and where it is vulnerable.', 'The agent cannot change its weights; only a revision after peer review can.'],
     formula: {expr: 'w_k = method_k(CMAs, Σ)',
@@ -429,15 +429,57 @@ function reviewRing(ev, size = 300) {
     side.forEach((id, i) => { slot[id] = cy - span / 2 + (side.length === 1 ? 0 : span * i / (side.length - 1)); });
   }
   const rv = on('peer_review') ? (S.b.committee?.reviews || []).filter(r => P[r.reviewer] && P[r.reviewed]) : [];
+  // A review has a direction, and the undirected version could not show it: with thirty arcs on
+  // one ring there was no way to tell a review an agent wrote from one it received. Each link is
+  // therefore trimmed clear of both dots and carries a head on the reviewed end, and hovering an
+  // agent splits its four links into the two it wrote and the two it received (`focusReviews`).
+  const DOT = 6, GAP = 3, HEAD = 5.5, HALF = 3.2;
+  const unit = (dx, dy) => { const m = Math.hypot(dx, dy) || 1; return [dx / m, dy / m]; };
   const arcs = rv.map(r => { const a = P[r.reviewer], z = P[r.reviewed];
-    return `<path d="M${a.x},${a.y} Q${cx + ((a.x + z.x) / 2 - cx) * 0.2},${cy + ((a.y + z.y) / 2 - cy) * 0.2} ${z.x},${z.y}" stroke="${scoreCol(r.score)}" stroke-width="${1 + 2.2 * r.score}" fill="none" opacity=".55"><title>${esc(mname(r.reviewer))} reviews ${esc(mname(r.reviewed))}: ${f(r.score, 2)}</title></path>`; }).join('');
+    const qx = cx + ((a.x + z.x) / 2 - cx) * 0.2, qy = cy + ((a.y + z.y) / 2 - cy) * 0.2;
+    const [lx0, ly0] = unit(qx - a.x, qy - a.y);  // tangent leaving the reviewer
+    const [lx1, ly1] = unit(z.x - qx, z.y - qy);  // tangent arriving at the reviewed
+    const sx = a.x + lx0 * (DOT + 1), sy = a.y + ly0 * (DOT + 1);
+    const tx = z.x - lx1 * (DOT + GAP), ty = z.y - ly1 * (DOT + GAP);  // the head's tip
+    const ex = tx - lx1 * HEAD, ey = ty - ly1 * HEAD;                 // its base, where the arc ends
+    const col = scoreCol(r.score);
+    return `<g class="rvlink" data-out="${esc(r.reviewer)}" data-in="${esc(r.reviewed)}">` +
+      `<title>${esc(mname(r.reviewer))} reviews ${esc(mname(r.reviewed))}: ${f(r.score, 2)}</title>` +
+      `<path class="rvarc" d="M${sx},${sy} Q${qx},${qy} ${ex},${ey}" stroke="${col}" stroke-width="${1 + 2.2 * r.score}" fill="none"/>` +
+      `<polygon class="rvhead" points="${tx},${ty} ${ex - ly1 * HALF},${ey + lx1 * HALF} ${ex + ly1 * HALF},${ey - lx1 * HALF}" fill="${col}"/></g>`; }).join('');
   const marks = ids.map(id => { const q = P[id], ly = slot[id], lx = q.right ? cx + R + LEAD : cx - R - LEAD;
     const lead = `<path d="M${q.x + (q.right ? 7 : -7)},${q.y} C${lx + (q.right ? -8 : 8)},${q.y} ${lx + (q.right ? -8 : 8)},${ly} ${lx},${ly}" stroke="var(--line)" stroke-width="1" fill="none"/>`;
-    return `${lead}<circle cx="${q.x}" cy="${q.y}" r="6" fill="${FAM[famOf(id)] || 'var(--grey)'}" stroke="var(--card)" stroke-width="2"><title>${esc(names[id])}</title></circle>` +
-      `<text x="${lx + (q.right ? 4 : -4)}" y="${ly + fs / 3}" text-anchor="${q.right ? 'start' : 'end'}" font-size="${fs}" fill="var(--soft)">${esc(names[id])}</text>`; }).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Peer reviews">${arcs}${marks}` +
+    // The transparent disc is the hit target: a 6px dot is too small to hover reliably. No
+    // `<title>` on the node: the tooltip it raises sits over the middle of the ring and hides
+    // the very links the hover just isolated, and the name is already bolded in the margin.
+    // `aria-label` keeps it for a screen reader, which `tipFor` would otherwise have set.
+    return `${lead}<g class="rvnode" data-agent="${esc(id)}" aria-label="${esc(names[id])}">` +
+      `<circle cx="${q.x}" cy="${q.y}" r="11" fill="transparent"/>` +
+      `<circle class="rvdot" cx="${q.x}" cy="${q.y}" r="6" fill="${FAM[famOf(id)] || 'var(--grey)'}" stroke="var(--card)" stroke-width="2"/></g>` +
+      `<text class="rvlabel" data-agent="${esc(id)}" x="${lx + (q.right ? 4 : -4)}" y="${ly + fs / 3}" text-anchor="${q.right ? 'start' : 'end'}" font-size="${fs}">${esc(names[id])}</text>`; }).join('');
+  return `<svg class="rvring" viewBox="0 0 ${W} ${H}" role="img" aria-label="Peer reviews, drawn from each reviewer to the agent it reviewed">${arcs}${marks}` +
     `${rv.length ? '' : `<text x="${cx}" y="${cy}" text-anchor="middle" font-size="13" fill="var(--soft)">Peer review is off</text>`}</svg>`;
 }
+// Hovering one agent is the only way to read four links out of thirty. Its outgoing reviews stay
+// solid, its incoming ones go dashed, and the rest fade; leaving the ring restores all of them.
+// Delegated once, because the ring is drawn in three places and redrawn on every what-if.
+function focusReviews(svg, id) {
+  svg.querySelectorAll('.rvlink').forEach(g => {
+    const out = g.dataset.out === id, got = g.dataset.in === id;
+    g.classList.toggle('out', out);
+    g.classList.toggle('in', got);
+    g.classList.toggle('dim', id != null && !out && !got);
+  });
+  svg.querySelectorAll('[data-agent]').forEach(n => {
+    n.classList.toggle('on', n.dataset.agent === id);
+    n.classList.toggle('dim', id != null && n.dataset.agent !== id);
+  });
+}
+document.addEventListener('pointerover', e => {
+  const svg = e.target.closest?.('.rvring') || null;
+  const node = svg ? e.target.closest('[data-agent]') : null;
+  document.querySelectorAll('.rvring').forEach(s => focusReviews(s, s === svg && node ? node.dataset.agent : null));
+}, true);
 // One strip per asset class. `judged` is off for stage 2's first half: the forecast methods run
 // before any judge exists, so showing the judged mark there would put the next stage's decision
 // inside this one. The legend's marks carry the same colours the strip draws.
@@ -598,13 +640,14 @@ function covEvidence(compact = false) {
       <th scope="row">${esc(covName(v.method))}${pick ? '<span class="tag">chosen</span>' : ''}</th>
       <td title="rank ${rank[v.method]} of ${val.length} on forecast error">${f(v.abs_log_error, 3)}<i class="rk">#${rank[v.method]}</i></td>
       <td title="1.00 would be unbiased; below 1 the estimator forecast more risk than arrived">${f(v.realised_to_forecast, 2)}</td>
+      <td title="${v.worst_pair ? `mean over all 153 pairs; the hardest was ${esc(short(v.worst_pair.split(' / ')[0]))} and ${esc(short(v.worst_pair.split(' / ')[1]))}, off by ${f(v.worst_pair_error, 2)}` : ''}">${f(v.correlation_error, 2)}${v.worst_pair ? `<i class="rk sub">worst ${esc(short(v.worst_pair.split(' / ')[0]))}·${esc(short(v.worst_pair.split(' / ')[1]))} ${f(v.worst_pair_error, 2)}</i>` : ''}</td>
       <td>${f(v.stock_bond_correlation_error, 2)}</td>
       <td>${num(e.months) ? e.months : '–'}</td>
       <td title="${num(e.condition_number) ? `${Math.round(e.condition_number).toLocaleString()} — the ratio of the largest to the smallest eigenvalue` : ''}">${num(e.condition_number) ? `${Math.round(e.condition_number).toLocaleString()}<div class="cbar"><i style="width:${100 * Math.sqrt(e.condition_number / condMax)}%;background:${e.condition_number > 4 * Math.min(...conds) ? 'var(--orange)' : 'var(--teal)'}"></i></div>` : '–'}</td>
     </tr>`; };
   const best = ranked[0];
   return `<div class="tblwrap"><table class="tbl cov">
-      <thead><tr><th>Estimator</th><th title="mean |log(realised / forecast)| over 26 year-ends — lower is better">Error ↓</th><th title="median realised / forecast volatility over the next 12 months">Real / fcast</th><th title="mean absolute error of the US large-cap vs intermediate-Treasury correlation">Stock-bond ↓</th><th title="months of history the matrix is fitted on — more is steadier">Months ↑</th><th title="largest eigenvalue over smallest — lower is a steadier matrix to invert">Conditioning ↓</th></tr></thead>
+      <thead><tr><th>Estimator</th><th title="mean |log(realised / forecast)| over 26 year-ends — lower is better">Error ↓</th><th title="median realised / forecast volatility over the next 12 months">Real / fcast</th><th title="mean absolute error over all 153 off-diagonal correlations, against the next 36 months, with the hardest single pair beside it">Corr ↓</th><th title="the same error for the US large-cap vs intermediate-Treasury pair, which is the pair a 60/30/10 mandate turns on">Stock-bond ↓</th><th title="months of history the matrix is fitted on — more is steadier">Months ↑</th><th title="largest eigenvalue over smallest — lower is a steadier matrix to invert">Conditioning ↓</th></tr></thead>
       <tbody>${val.map(row).join('')}</tbody></table></div>
     <div class="callout"><b>Why the chosen estimator is not the lowest error.</b>
       <p>The five finish within ${f(spread, 3)} of each other${num(spread) ? ` (${f(lo, 3)} to ${f(hi, 3)})` : ''} — a few hundredths over 26 year-ends, which is not a real difference, and every one of them forecast more risk than arrived. Error alone therefore does not pick a winner, and the agent's instruction is to fall back on <b>stability</b> when it does not.</p>
@@ -619,6 +662,7 @@ function corrMatrix() {
   const cv = S.b.covariance;
   if (!cv?.corr?.length) return '<p class="note">No risk model in this run.</p>';
   const a = cv.assets, C = cv.corr, n = a.length;
+  const vrec = (cv.validation || []).find(v => v.method === cv.method);
   const col = x => x >= 0 ? `color-mix(in srgb, var(--teal) ${Math.round(96 * x)}%, var(--card))` : `color-mix(in srgb, var(--orange) ${Math.round(96 * -x)}%, var(--card))`;
   const head = a.map((id, j) => `<span class="vh" style="--g:${GC[S.groupOf[id]]}" title="${esc(short(id))}">${esc(short(id))}</span>`).join('');
   const body = a.map((id, i) => `<span class="lab" style="--g:${GC[S.groupOf[id]]}" title="${esc(short(id))}">${esc(short(id))}</span>` +
@@ -631,6 +675,7 @@ function corrMatrix() {
   const list = (items, note) => `<div class="file"><span class="fn">${esc(note)}</span>${rows(items.map(([u, v, x]) => [`${short(u)} · ${short(v)}`, x, x >= 0 ? 'var(--teal)' : 'var(--orange)']), {max: 1, d: 2, unit: ''})}</div>`;
   return `<div class="tblwrap"><div class="mx corr" style="grid-template-columns:120px repeat(${n},minmax(26px,1fr));min-width:${120 + 30 * n}px"><span></span>${head}${body}</div></div>
     <p class="fx" style="margin:8px 0 14px"><span style="color:var(--teal)">■</span> move together · <span style="color:var(--orange)">■</span> move opposite · stronger colour is a stronger relationship. Hover any cell for the pair and its figure. Under the ${esc(covName(cv.method))} estimator${num(cv.shrinkage) ? `, shrinkage ${f(cv.shrinkage, 3)}` : ''}.</p>
+    ${num(vrec?.correlation_error) ? `<p class="note" style="margin:-6px 0 14px">Each of these ${n * (n - 1) / 2} pairs is graded out of sample: this estimator's correlations were off by ${f(vrec.correlation_error, 2)} on average against the following 36 months${vrec.worst_pair ? `, worst on ${esc(short(vrec.worst_pair.split(' / ')[0]))} and ${esc(short(vrec.worst_pair.split(' / ')[1]))} at ${f(vrec.worst_pair_error, 2)}` : ''}. See the agent's own tab for the record.</p>` : ''}
     <div class="files two">${list(pairs.slice(0, 6), 'Most alike — these diversify each other least')}${list(pairs.slice(-6).reverse(), 'Least alike — these do the diversifying')}</div>`;
 }
 
@@ -665,14 +710,14 @@ function reviewMatrix(ev) {
   const ids = ev.ids, rv = S.b.committee.reviews.filter(r => S.pc.has(r.reviewer) && S.pc.has(r.reviewed));
   return `<div style="overflow-x:auto"><div class="mx" style="grid-template-columns:128px repeat(${ids.length},minmax(30px,1fr));min-width:${128 + 32 * ids.length}px"><span></span>${ids.map(c => `<span class="vh" title="${esc(mname(c))}">${esc(mname(c))}</span>`).join('')}
     ${ids.map(r => `<span class="lab">${esc(mname(r))}</span>${ids.map(c => { const x = rv.find(q => q.reviewer === r && q.reviewed === c); return x ? `<span data-rv="${esc(r)}|${esc(c)}" style="background:color-mix(in srgb, ${scoreCol(x.score)} 40%, var(--card));cursor:pointer" title="${esc(mname(r))} reviews ${esc(mname(c))}: ${f(x.score, 2)}">${f(x.score, 1).replace(/^0/, '')}</span>` : '<span></span>'; }).join('')}`).join('')}</div></div>
-    <p class="fx" style="margin-top:8px">Rows review columns. Tap a score to read the review.</p><div id="rvtext"></div>`;
+    <p class="fx" style="margin-top:8px">One row is an agent's two <b>outgoing</b> reviews; one column is the two it <b>received</b>. Read across for what it wrote, down for what was written about it. Tap a score to read the review.</p><div id="rvtext"></div>`;
 }
 function techGrid(ev) {
   const list = S.b.ensembles;
   const items = list ? list.map(e => [e.method, e.score, e.offered, e.compliant, e.repair_moved_pct]) : S.meta.methods.ensembles.map(e => [e.id, null]);
   const max = Math.max(...items.map(x => x[1] || 0), 1e-9);
   return `<div class="tech-grid">${items.map(([m, sc, off, comp, moved]) => `<div class="tg ${m === S.tech ? 'on' : ''}" data-tech="${esc(m)}" style="cursor:pointer" title="${esc(formulaTip(ENS_FORMULA[m]))}"><b>${esc(cap(m))}${m === S.b.cio?.method ? ' ★' : ''}${m === S.b.cio?.rule_choice ? ' · rule' : ''}</b>${sc !== null ? `<div class="sc"><i style="width:${100 * sc / max}%"></i></div><span class="fx">${f(sc, 3)} · ${off ? 'offered' : comp ? 'withheld' : 'breaches'}${moved > 0.05 ? ` · ${pct(moved, 1)} moved` : ''}</span>` : ''}${ev.unavailable[m] ? `<span class="fx" style="color:var(--red)">unavailable in your workflow</span>` : ''}</div>`).join('')}</div>
-    <p class="fx" style="margin-top:8px">★ the CIO's choice in this run · "rule" the deterministic rule's · tap one to use it.${S.b.ensembles_source === 'reconstructed' ? ' This run was made before the blends were saved with it, so they were rebuilt afterwards from its files; a score can differ slightly from the memo.' : ''}</p>`;
+    <p class="fx" style="margin-top:8px">★ the CIO's choice in this run · "rule" the deterministic rule's · tap one to use it.</p>`;
 }
 function dumbbells(ev) {
   const moved = i => { const a = ev.byId[i].proposal.weights, z = ev.byId[i].revised.weights; return 50 * Object.keys({...a, ...z}).reduce((s, k) => s + Math.abs((a[k] || 0) - (z[k] || 0)), 0); };
@@ -681,7 +726,7 @@ function dumbbells(ev) {
   return (kept.length ? `<p class="note" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${kept.map(i => av(i)).join('')} kept their portfolios (under 0.5% moved).</p>` : '') + sl.map(i => { const c = ev.byId[i], a = c.proposal.weights, z = c.revised.weights, keys = Object.keys({...a, ...z}).sort((x, y) => Math.abs((z[y] || 0) - (a[y] || 0)) - Math.abs((z[x] || 0) - (a[x] || 0))).slice(0, 4);
     const mx = Math.max(...keys.map(k => Math.max(a[k] || 0, z[k] || 0)), 0.01);
     return `<p style="font-size:13px;font-weight:600;margin:10px 0 4px;display:flex;gap:8px;align-items:center">${av(i)} ${esc(mname(i))} <span class="fx">${pct(moved(i), 1)} moved</span></p><div class="dumb">${keys.map(k => { const x0 = 100 * (a[k] || 0) / mx, x1 = 100 * (z[k] || 0) / mx;
-      return `<div class="db"><span>${esc(short(k))}</span><div class="t"><s style="left:${Math.min(x0, x1)}%;width:${Math.abs(x1 - x0)}%;background:${x1 > x0 ? 'var(--green)' : 'var(--red)'}"></s><i style="left:${x0}%;background:var(--grey)"></i><i style="left:${x1}%;background:var(--orange)"></i></div><span class="v" style="text-align:right;font-size:12px;color:var(--soft)">${sgn(100 * ((z[k] || 0) - (a[k] || 0)), 1)}</span></div>`; }).join('')}</div>`; }).join('') + '<p class="fx" style="margin-top:6px">● grey before review · ● orange after</p>';
+      return `<div class="db"><span>${esc(short(k))}</span><div class="t"><s style="left:${Math.min(x0, x1)}%;width:${Math.abs(x1 - x0)}%;background:${x1 > x0 ? 'var(--green)' : 'var(--red)'}"></s><i style="left:${x0}%;background:var(--grey)"></i><i style="left:${x1}%;background:var(--orange)"></i></div><span class="v" style="text-align:right;font-size:12px;color:var(--soft)">${sgn(100 * ((z[k] || 0) - (a[k] || 0)), 1)}</span></div>`; }).join('')}</div>`; }).join('') + '<p class="fx" style="margin-top:6px"><span style="color:var(--grey)">●</span> before review · <span style="color:var(--orange)">●</span> after</p>';
 }
 function highlight(text, spans) {
   if (!spans?.length) return esc(text);
@@ -826,7 +871,9 @@ function renderTransport(ev) {
     <p class="tcap"><b>${cur ? `${S.step + 1}. ` : ''}${esc(t)}</b> <span>${cur ? esc(AG[cur].name) : esc(s)}</span></p>
     <div class="tsegs">${ids.map((id, i) => `<button class="${i === S.step ? 'on' : i < S.step ? 'done' : ''}" data-s="${i}" title="${esc(AG[id].name)}" aria-label="Step ${i + 1}: ${esc(AG[id].name)}"></button>`).join('')}</div>`;
   $('#tp').onclick = () => go(S.step - 1); $('#tn').onclick = () => go(S.step + 1);
-  $('#tplay').onclick = () => (S.playing ? stopPlay() : startPlay());
+  // Both branches redraw: `stopPlay` only clears the timer, so without this the button would
+  // keep the pause icon after a pause and the step would look stuck. `startPlay` redraws itself.
+  $('#tplay').onclick = () => { if (S.playing) { stopPlay(); renderTransport(evaluate()); } else startPlay(); };
   document.querySelectorAll('.tsegs button').forEach(x => x.onclick = () => go(+x.dataset.s));
 }
 function renderNow(ev) {
@@ -873,9 +920,9 @@ function setTech(id) { S.tech = id; toast(`The CIO now combines with ${nice(id)}
 function toggleAgent(id, want) { if (!AG[id]?.toggle) return; if (want) S.off.delete(id); else S.off.add(id); S.step = -1; toast(`${AG[id].name} ${want ? 'joined the pipeline' : 'switched off: its inputs flow straight on'}`); render(); }
 
 // ============================================================ the policy
-// Every rule in config/ips.yaml, drawn as the margin it actually is. Before this the page could
-// say a portfolio was "compliant" without ever showing what it was compliant with, which is the
-// first thing a board asks. Each track shades the permitted region, marks the recommendation,
+// Every rule in config/ips.yaml, drawn as the margin it actually is. A page can otherwise call
+// a portfolio "compliant" without ever showing what it was compliant with, which is the first
+// thing a board asks. Each track shades the permitted region, marks the recommendation,
 // and scatters the fifteen candidates behind it so the spread is visible too.
 const SEV = s => s === 'hard' ? '<span class="sev hard" title="A hard rule: a portfolio that breaks it cannot be recommended">hard</span>' : `<span class="sev" title="A soft rule: recorded and reported, but never disqualifying">${esc(s || 'soft')}</span>`;
 
@@ -935,12 +982,11 @@ function ipsProvenance(pol) {
     return `<p class="fx ipsprov">These are the limits this run was judged by${which}
       frozen into the run folder when it was built.${esc(since)}</p>`;
   }
+  // The version in config/ips.yaml is the one this run recorded, so the limits below are the
+  // run's own and need no qualification. The branch after this is the case that does.
   if (pv.matches_config) {
-    const still = mine
-      ? `which still holds ${esc(mine)}, the version the run recorded`
-      : 'which still matches the version the run recorded';
-    return `<p class="fx ipsprov">This run was made before policy snapshots. The limits below come
-      from config/ips.yaml, ${still}.</p>`;
+    const which = mine ? `, ${esc(mine)}` : '';
+    return `<p class="fx ipsprov">These are the limits this run was judged by${which}.</p>`;
   }
   return `<p class="fx ipsprov drift"><b>These limits are not this run's own.</b> It recorded
     ${mine ? esc(mine) : 'no policy version'} and left no snapshot, so what you see is
@@ -953,14 +999,20 @@ function renderPolicy(ev) {
   if (!el) return;
   if (!pol) { el.innerHTML = '<p class="note">The policy is not in this bundle.</p>'; return; }
   const b = S.b, r = ev.result, d = b.deflator;
-  const fired = c => c === 'hard_violation_unresolved' ? !b.cio
-    : c === 'regime_confidence_below' ? num(b.macro?.confidence_score) && b.macro.confidence_score < 0.40
-    : c === 'cio_selects_below_composite' ? num(b.cio?.composite) && b.cio.composite < 0.30 : false;
+  // Thresholds come from the policy, never from a literal here: `cio/agent.py` reads them from
+  // config/ips.yaml, so a hard-coded 0.40 would fire on a stale number the moment anyone edits
+  // the escalation rule, and the page would disagree with the run it is describing. The
+  // comparison is `<`, matching `_escalations` in that file, so a value equal to the threshold
+  // does not fire. `e` is the rule itself, which carries its own threshold.
+  const fired = e => e.condition === 'hard_violation_unresolved' ? !b.cio
+    : !num(e.threshold) ? false
+    : e.condition === 'regime_confidence_below' ? num(b.macro?.confidence_score) && b.macro.confidence_score < e.threshold
+    : e.condition === 'cio_selects_below_composite' ? num(b.cio?.composite) && b.cio.composite < e.threshold : false;
   const bw = Object.entries(pol.benchmark.weights).sort((a, z) => z[1] - a[1]);
   el.innerHTML = `
     <div class="card polcard">
       <div class="pol-top">
-        <div><p class="k">Investment Policy Statement</p><h3>Version ${esc(pol.version)}, ${esc(pol.status)}.</h3>
+        <div><p class="k">Investment Policy Statement</p><h3>Version ${esc(pol.version)}${pol.status === 'ratified' ? '' : `, ${esc(pol.status)}`}.</h3>
           ${ipsProvenance(pol)}
           <p class="note">${pol.ratified_on ? `Dated ${esc(pol.ratified_on)}. ` : ''}Four measured limits, five structural rules and three escalation triggers. Every agent reads it; the risk officer checks every candidate against it by one shared function, and the CIO may only recommend a portfolio that passes.</p></div>
         <div class="pol-score"><div class="big ${r?.compliant === false ? 'no' : 'ok'}">${r ? (r.compliant ? 'Passes' : 'Breaches') : '–'}</div><p class="k">${ev.ids.filter(i => ev.version(i).compliant).length} of ${ev.ids.length} candidates pass on their own</p></div>
@@ -977,7 +1029,7 @@ function renderPolicy(ev) {
         <p class="note" style="margin-top:10px">Rebalanced ${esc(pol.benchmark.rebalance)}. The paper gives the 60/40 split; the bond side — 75% intermediate Treasuries, 25% investment-grade corporates — and all three legs come from the same 18-asset universe, so tracking error uses the same covariance matrix the agents do.</p>
         <p class="k" style="margin-top:14px">Rebalancing the portfolio</p><p class="note">${esc(cap(pol.rebalancing.cadence))}${pol.rebalancing.drift_trigger_pct === null ? ', with no off-cycle drift trigger: drift is corrected at the next scheduled rebalancing.' : `, or on a drift of ${pct(pol.rebalancing.drift_trigger_pct, 1)}.`}</p></div>
       <div class="card polbox"><p class="k">Escalation triggers</p><p class="note">What makes the system stop and ask a human.</p>
-        <div class="escs">${pol.escalation.map(e => { const f2 = fired(e.condition);
+        <div class="escs">${pol.escalation.map(e => { const f2 = fired(e);
           return `<div class="esc ${f2 ? 'fired' : ''}"><div><b>${esc(cap(e.condition))}</b>${num(e.threshold) ? `<span class="thr">${f(e.threshold, 2)}</span>` : ''}</div><p>${esc(e.note)}</p><p class="fx">${esc(nice(e.action))} · ${f2 ? 'fired in this run' : 'did not fire'}</p></div>`; }).join('')}</div>
         ${(b.cio?.escalations || []).length ? `<p class="note" style="margin-top:10px;color:var(--orange)">${(b.cio.escalations || []).map(esc).join('<br>')}</p>` : '<p class="fx" style="margin-top:10px">No escalation was recorded in this run.</p>'}</div>
     </div>`;
@@ -991,7 +1043,7 @@ function renderBento(ev) {
   const risk = ev.ids.map(i => [mname(i), ev.byId[i].risk.score || 0, ev.version(i).compliant ? 'var(--green)' : 'var(--red)']).sort((x, z) => z[1] - x[1]);
   $('#bento').innerHTML = `
     <div class="bx w3" data-open="vote"><p class="k">Borda vote</p><h3>${on('vote') ? `${esc(mname(ev.tally.ranked[0]))} leads with ${ev.tally.points[ev.tally.ranked[0]]} points.` : 'The vote is off.'}</h3><div id="race">${race(ev, S.race)}</div><button class="play-btn" id="recount">Count the ballots one by one</button></div>
-    <div class="bx w3" data-open="peer_review"><p class="k">Peer review</p><div class="big">${rv.length ? f(rv.reduce((s, x) => s + x.score, 0) / rv.length, 2) : '–'}</div><p class="k">mean score across ${rv.length} reviews</p><div class="ringwrap tile">${reviewRing(ev, 190)}</div><p class="fx"><span style="color:var(--blue)">—</span> ≥ 0.7 · <span style="color:var(--grey)">—</span> 0.4–0.7 · <span style="color:var(--orange)">—</span> below 0.4</p></div>
+    <div class="bx w3" data-open="peer_review"><p class="k">Peer review</p><div class="big">${rv.length ? f(rv.reduce((s, x) => s + x.score, 0) / rv.length, 2) : '–'}</div><p class="k">mean score across ${rv.length} reviews</p><div class="ringwrap tile">${reviewRing(ev, 190)}</div><p class="fx">Each arrow points at the agent reviewed. Hover one to see the two reviews it wrote and the two it received. <span style="color:var(--blue)">—</span> ≥ 0.7 · <span style="color:var(--grey)">—</span> 0.4–0.7 · <span style="color:var(--orange)">—</span> below 0.4</p></div>
     <div class="bx w6" data-open="vote" data-tab="judging"><p class="k">Every ballot</p><h3>Who voted for whom.</h3>${ballotMatrix(ev)}</div>
     <div class="bx w3" data-open="vote" data-tab="judging"><p class="k">From points to the shortlist</p><h3>Vote plus metric.</h3>${composite(ev)}</div>
     <div class="bx w3" data-open="cma_judge"><p class="k">18 forecast judges</p><div class="big">${sgn(shift, 2)}<span style="font-size:20px"> pp</span></div><p class="k">from the rule-based blend, on average</p>${judgeStrips(10)}</div>
@@ -1128,7 +1180,8 @@ function judgingBody(id, ev) {
       return `${judgeStrips(18)}${pick ? `<p class="k" style="margin-top:14px;font-size:14px;color:var(--soft)">The biggest call: ${esc(pick.name)}, ${pct(pick.blend_pct, 2)} → ${pct(pick.final_pct, 2)}</p>${more(pick.rationale, 520)}` : ''}`; }
     case 'covariance': return covEvidence() + (b.covariance?.what_would_change_it ? `<p class="fx-h" style="margin-top:16px">What would change this choice</p>${more(b.covariance.what_would_change_it, 420)}` : '');
     case 'cro': return `${rows(ev.ids.map(i => [mname(i), ev.byId[i].risk.score || 0, ev.version(i).compliant ? 'var(--green)' : 'var(--red)']).sort((x, z) => z[1] - x[1]), {max: 1, d: 2, unit: ''})}${ev.ids.slice(0, 15).map(i => `<details class="more"><summary>${esc(mname(i))}: what binds</summary>${more(ev.byId[i].risk.commentary, 420, 'note')}</details>`).join('')}`;
-    case 'peer_review': return `<div class="ringwrap">${reviewRing(ev, 215)}</div>${reviewMatrix(ev)}`;
+    case 'peer_review': return `<div class="ringwrap">${reviewRing(ev, 215)}</div>
+      <p class="fx" style="margin-top:-8px;text-align:center">Every arrow runs from the reviewer to the agent it reviewed. Hover an agent to keep only its own four links: the two it wrote stay solid, the two it received turn dashed.</p>${reviewMatrix(ev)}`;
     case 'vote': return `<p class="k" style="font-size:15px;font-weight:600;margin-bottom:8px">Every ballot</p>${ballotMatrix(ev)}<p class="k" style="font-size:15px;font-weight:600;margin:18px 0 8px">From points to the shortlist</p>${composite(ev)}`;
     case 'revision': return dumbbells(ev);
     case 'cio': return `${techGrid(ev)}${b.cio ? `<div style="margin-top:14px">${more(b.cio.rationale, 620)}</div>` : ''}`;
@@ -1148,9 +1201,14 @@ function candBody(id, ev) {
   if (S.tab === 'io') return pair(fileCard('cma.json × 18', rows(b.cma.map(a => [short(a.asset), a.final_pct, GC[S.groupOf[a.asset]]]), {d: 1})) + fileCard('covariance.json', `<b>${esc(cap(b.covariance?.method))}</b>`),
     fileCard(`pc_proposal.json${p === c.revised ? ' (revised)' : ''}`, `<div style="width:170px;margin:auto">${donut(p.weights, {size: 170, thick: 24})}</div><div class="kv"><div><b>${pct(p.return_pct, 2)}</b><span>return</span></div><div><b>${pct(p.vol_pct, 2)}</b><span>volatility</span></div><div><b>${f(p.effective_n, 1)}</b><span>effective assets</span></div></div>${p.compliant ? '<div class="guard">' + IC.shield + '<span>Meets every policy limit on its own.</span></div>' : `<p class="note" style="color:var(--red);margin-top:8px">${(p.violations || []).map(esc).join('<br>')}</p>`}${weightRows(p.weights)}`));
   const got = b.committee.reviews.filter(r => r.reviewed === id && S.pc.has(r.reviewer));
+  // Both sides, named for the direction. What an agent received is half of what the protocol
+  // gives it; what it wrote is the other half, and neither can be inferred from the other.
+  const sent = b.committee.reviews.filter(r => r.reviewer === id && S.pc.has(r.reviewed));
+  const review = (r, who) => `<p style="font-size:13.5px;margin-top:6px"><b>${esc(mname(who))}</b> <span class="chg ${r.score >= 0.5 ? 'up' : 'down'}">${f(r.score, 2)}</span><br><span class="note">${esc((r.weaknesses || [])[0] || r.rationale || '')}</span></p>`;
   const votes = b.committee.ballots.filter(v => S.pc.has(v.voter)).map(v => [mname(v.voter), ballotPoints(v)[id] || 0]).filter(x => x[1]);
   return pair(fileCard('Risk officer', `<div class="kv"><div><b>${f(c.risk.score, 2)}</b><span>risk score</span></div><div><b>${pct(c.risk.drawdown_pct, 1)}</b><span>backtest drawdown</span></div></div><ul style="margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--soft)">${(c.risk.key_risks || []).map(k => `<li>${esc(k)}</li>`).join('')}</ul>`)
-    + fileCard(`Reviews received · ${got.length}`, got.map(r => `<p style="font-size:13.5px;margin-top:6px"><b>${esc(mname(r.reviewer))}</b> <span class="chg ${r.score >= 0.5 ? 'up' : 'down'}">${f(r.score, 2)}</span><br><span class="note">${esc((r.weaknesses || [])[0] || r.rationale || '')}</span></p>`).join('') || '<p class="note">none</p>'),
+    + fileCard(`Reviews received · ${got.length}`, got.map(r => review(r, r.reviewer)).join('') || '<p class="note">none</p>', 'what the other agents wrote about this portfolio')
+    + fileCard(`Reviews written · ${sent.length}`, sent.map(r => review(r, r.reviewed)).join('') || '<p class="note">none</p>', 'what this agent wrote about two others'),
     fileCard(`Ballots · ${ev.tally.points[id] ?? 0} points · rank ${ev.tally.ranked.indexOf(id) + 1}`, votes.length ? rows(votes, {max: 5, d: 0, unit: '', c: 'var(--orange)'}) : '<p class="note">No voter ranked it.</p>') + (c.revised ? fileCard('Revision', dumbbells({...ev, tally: {...ev.tally, shortlist: [id]}})) : ''));
 }
 function renderSheet() {

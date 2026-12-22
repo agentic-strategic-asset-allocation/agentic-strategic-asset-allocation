@@ -152,16 +152,16 @@ def _score(config, **overrides):
     return risk_score(config.ips, **kwargs)
 
 
-def test_the_score_rises_with_volatility(config):
-    low, _ = _score(config, ex_ante_volatility_pct=8.0)
-    high, _ = _score(config, ex_ante_volatility_pct=12.0)
+def test_the_score_rises_with_volatility(config, band):
+    low, _ = _score(config, ex_ante_volatility_pct=band[0])
+    high, _ = _score(config, ex_ante_volatility_pct=band[1])
     assert high > low
 
 
-def test_a_portfolio_below_the_volatility_floor_is_not_scored_as_risky(config):
+def test_a_portfolio_below_the_volatility_floor_is_not_scored_as_risky(config, band):
     """It is non-compliant, not dangerous. Conflating the two inverts the whole ranking."""
-    floor, components = _score(config, ex_ante_volatility_pct=8.0)
-    far_below, below_components = _score(config, ex_ante_volatility_pct=2.0)
+    floor, components = _score(config, ex_ante_volatility_pct=band[0])
+    far_below, below_components = _score(config, ex_ante_volatility_pct=band[0] / 4)
     assert below_components["volatility"] == 0.0
     assert far_below == pytest.approx(floor)
 

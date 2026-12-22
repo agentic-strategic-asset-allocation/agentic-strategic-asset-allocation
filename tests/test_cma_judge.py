@@ -295,10 +295,18 @@ def test_a_method_with_no_parameter_is_proposed_outside_the_band(tmp_config):
 
 def test_maximum_sharpe_is_tuned_along_its_own_frontier(tmp_config):
     """Its risk aversion is turned until the portfolio reaches the floor, and the portfolio is
-    exactly the mean-variance solution at that risk aversion."""
+    exactly the mean-variance solution at that risk aversion.
+
+    The band is named here rather than read from the policy: the test only says anything while
+    the untuned tangency portfolio sits below the floor, so it has to pick a floor that puts it
+    there. Reading `config/ips.yaml` made this a test of the policy as much as of the tuner,
+    and it went out when the band moved a point.
+    """
     from saa.skills.portfolio_construction import mean_variance
     from saa.skills.portfolio_construction.analysis import portfolio_inputs
+    from tests.conftest import with_band
 
+    tmp_config = with_band(tmp_config, 8.0, 12.0)
     stage = stage_inputs(tmp_config)
     band = tmp_config.ips.objectives.volatility
     candidate = build_candidates(stage, tmp_config, method_ids=["max_sharpe"])[0]["max_sharpe"]
@@ -408,6 +416,11 @@ def test_a_thin_rationale_is_rejected(tmp_config):
 
 
 def test_the_pc_prompt_frames_the_method_honestly(tmp_config):
+    # An explicit band, because one assertion below is about the wording used when a method's
+    # parameter was tuned, and nothing is tuned unless the band excludes the untuned portfolio.
+    from tests.conftest import with_band
+
+    tmp_config = with_band(tmp_config, 8.0, 12.0)
     stage = stage_inputs(tmp_config)
     candidates, _ = build_candidates(stage, tmp_config)
     heuristic = pc_agent.build_prompt(candidates["equal_weight"], stage, ips_status="draft")

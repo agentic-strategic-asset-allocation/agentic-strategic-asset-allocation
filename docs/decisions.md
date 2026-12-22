@@ -1759,3 +1759,146 @@ model calls and $2.53, because it had already passed the point where the data qu
   passes `--no-wrds` to every child, so a twenty-date backtest pays one connection check, not
   twenty, and cannot change its answer halfway through. The flag sits on each subcommand
   (`saa-backtest run --no-wrds`), not before it, because that is where a person would type it.
+
+## 88. A peer review is drawn as an arrow, and one agent's four links can be read on their own
+
+Reviewed 2026-12-21: on the peer-review figure it was difficult to distinguish incoming from
+outgoing reviews. It was: the ring drew thirty undirected arcs between fifteen dots,
+and a review has a direction the drawing threw away. Nothing on the page said whether an arc
+was a review an agent wrote or one it received, and the two carry opposite meanings — one is
+its judgment of a peer, the other is the criticism it has to answer in the revision stage.
+
+**The figure now draws direction three ways, in order of how hard the reader has to work.**
+
+1. **An arrowhead on the reviewed end.** Each link is trimmed clear of both dots along the
+   curve's own tangent, so the head sits in open space rather than under the dot it points at.
+   Readable without interacting at all, which is what the website's visitors get.
+2. **Hovering an agent keeps only its own four links**, the two it wrote solid and the two it
+   received dashed, with the rest at 6% opacity and its label bolded. Four links out of thirty
+   is the only way the question "what happened to *this* agent" is answerable on one ring.
+3. **The dash, not just the head.** Reviews are frequently reciprocal — `equal_weight` and
+   `inverse_variance` review each other in `december-2026` — and two reciprocal arcs share
+   almost the same curve, so their heads overlap at the dots. The dash is what survives that.
+
+`focusReviews` is bound once, by delegation, because the ring is drawn in three places and
+redrawn on every what-if; the figure itself stays a pure string-returning function.
+
+**The other two surfaces say it in words rather than redraw.** The matrix caption now reads
+"one row is an agent's two outgoing reviews; one column is the two it received" instead of
+"rows review columns", which was correct and still left the reader to work out which end was
+which. The agent sheet showed only `Reviews received` — half of what the protocol gives an
+agent, and the half a reader cannot infer — so `Reviews written` sits beside it.
+
+**Rejected:** an SVG `marker-end` with `context-stroke` fill. One marker definition would have
+been less markup than thirty polygons, but the arc colour varies with the review's score and
+`context-stroke` is the only way a shared marker can follow it. Drawing the triangle per link
+costs about fifteen characters each and has no browser question attached.
+
+## 89. A policy edit reddens two tests, not ten, and both of them mean something
+
+Reviewed 2026-12-21: updating the IPS should not break the test suite. Moving
+the volatility band from 8-12% to 7-11% failed ten tests across seven files. Only two of them
+were about the policy. The other eight were testing something else entirely and happened to
+need a portfolio outside the band to do it — a tuned parameter, a repaired blend, a lever that
+creates a breach, a researcher dropping a library method that duplicates a registry one. They
+were not guarding the policy; they were hostages of it, and they buried the two that were.
+
+**Two kinds of test, told apart by what they are asking.**
+
+- *What does the live policy say?* Reads `config/ips.yaml`, through the `band` fixture or
+  directly. `tests/test_explorer.py::test_static_bundle_reads_limits_from_the_ips` compares the
+  bundle against the loaded IPS rather than against 8.0 — which is what its name always claimed.
+- *What does this machinery do when a portfolio is outside the band?* Names the band it needs,
+  with `tests.conftest.with_band(config, 8.0, 12.0)`. Nothing is tuned unless the band excludes
+  the untuned portfolio, so a tuning test that reads the policy is asserting nothing the day the
+  policy moves past it. Saying `with_band` out loud also documents the precondition, which
+  reading the live file hid.
+
+`tests/test_ips.py` stays pinned and is the only file meant to fail. Its two assertions carry
+messages naming what to update and reminding the reader to raise `version:` in the same edit
+(decision 81). Its module docstring says the rest: if a policy edit reddens a test anywhere
+else, that test is pinning a number it should be reading.
+
+**Measured:** 7-11% now fails 2 tests, down from 10 across 7 files. At the ratified 8-12% the
+suite is 660 passing.
+
+## 90. The confidence knobs are all real, and the dashboard reads the policy's own thresholds
+
+Two places where a configured number was ignored in favour of a literal. Both were found by
+tracing where the macro agent's confidence thresholds can be overridden, which is the sort of
+question that finds them.
+
+**`dispersion_penalty` did nothing.** `config/macro_scoring.yaml` set it to 0.35 and documented
+it as "weight on disagreement between the four dimension scores". `ConfidenceSettings` declared
+it. No code read it: `_confidence` wrote `base = 0.5 * margin + 0.5 * agreement`. Anyone tuning
+the file would have changed the number, re-run, seen no difference and drawn the wrong
+conclusion about the scorer. Wiring it to the configured 0.35 moves the deterministic
+confidence by 0.072 on average and 0.144 at most over 383 months, and changes **no** regime
+label — verified by scoring the same lake at both weightings. That is the right shape: the
+rules classify, confidence only describes how clear-cut the call was.
+
+The regime-change haircut was a literal 0.85 in the same function and is now
+`regime_change_penalty: 0.15`, at the value it already had, so no number moved.
+
+**The dashboard hard-coded the escalation thresholds.** `showcase.js` tested
+`confidence_score < 0.40` and `composite < 0.30` while rendering the real threshold beside
+them from `policy.json`, which carries it. Edit `config/ips.yaml` and the pipeline honours the
+new number while the page keeps judging against the old one — the page disagreeing with the run
+it describes. It now reads `e.threshold` from the rule it is drawing. Verified against a run
+whose snapshot carries 0.90: the trigger renders as fired at a confidence of 0.40, where before
+the change it would have read "did not fire".
+
+## 91. The covariance record grades the whole matrix, not one pair of it
+
+A covariance matrix is volatilities on the diagonal and correlations off it. The out-of-sample
+record (decision 63) graded the diagonal thoroughly — two portfolios, 26 year-ends — and the
+off-diagonal with a single number: the US large cap / intermediate Treasuries correlation.
+For 18 assets that is **1 of 153 pairs**. The dashboard made the gap worse by stating the rule
+as `error = mean | log(realised vol / forecast vol) |` while drawing the full 18x18 matrix
+beside it, so a reader could reasonably take the matrix to have been validated.
+
+**Now graded on both sides.** At each year-end every off-diagonal correlation is compared with
+the one realised over the next 36 months. Three figures come out: `correlation_error` over all
+153 pairs, `stock_bond_correlation_error` for that one pair as before, and `worst_pair` with
+its error, named — a mean over 153 pairs hides a near-collinear one, and that is the pair an
+optimiser chokes on. The horizons differ on purpose: correlations need a longer window to
+measure than volatilities, so 36 months against 12.
+
+**The single pair was not representative.** Measured at 2026-12-17 over year-ends 1999-2024:
+
+| Estimator | Corr error (153 pairs) | Stock-bond | Worst pair |
+|---|---|---|---|
+| ledoit_wolf | 0.22 | 0.36 | long_treasuries / reits (0.64) |
+| exponential | **0.20** | **0.30** | long_treasuries / intl_corporates (0.74) |
+| regime_conditional | 0.24 | 0.39 | short_treasuries / commodities (0.74) |
+| recent_volatility | 0.22 | 0.36 | long_treasuries / reits (0.64) |
+| regime_blend | 0.24 | 0.40 | intl_developed / long_treasuries (0.85) |
+
+Every estimator forecasts the matrix as a whole (0.20-0.24) far better than it forecasts the
+stock-bond pair (0.30-0.40), so the old column overstated the correlation error by about half.
+The ranking survives — exponential is still best — but its edge over Ledoit-Wolf is 0.02 across
+the matrix against the 0.06 the single pair suggested, which is inside the noise. The
+stock-bond pair keeps its own column because it is the one the mandate turns on, not because
+it stands for the rest. The choice of estimator does not change.
+
+**The agent is also told which pairs are tightest.** The condition number says a matrix is
+near-singular without saying where; the prompt now names the most correlated pairs under
+Ledoit-Wolf, which in December 2026 are us_large_cap / us_growth at 0.92 and
+intl_sovereigns / intl_corporates at 0.90 — the second being the proxy-sharing pair that made
+the sample and exponential estimators singular before 2008 (decision 17).
+
+**On the page:** the rule box states both rules, the record gains a `Corr` column with the
+hardest pair beneath it, and the labelled matrix says it is graded pair by pair.
+
+**Earlier runs are filled in on the fly.** They carry no such figures, and an empty column
+reads as broken rather than as absent. The record is a property of the estimators given the
+data rather than of any one run -- a deterministic function of the lake, the run's as-of and
+the benchmark -- so filling it in at bundle time gives that run's own figures and not an
+estimate, and the point-in-time windows hold: `claude-2008-06` scores 0.20 from its own shorter
+history, not December's 0.22. Runs made after this already carry the figures and nothing is
+filled.
+
+It is never written back into a run folder. The stored record is what the agent was shown, and
+that has to stay fixed; the filling lives in the bundle and lasts only as long as it. Note that
+an older run's rationale argues from the volatility error alone, because the correlation record
+is what the agent had at the time.

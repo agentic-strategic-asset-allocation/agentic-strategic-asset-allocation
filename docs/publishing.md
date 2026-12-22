@@ -79,6 +79,22 @@ It never overwrites anything you changed yourself; if it cannot update, the wind
 
 Switching runs on or off only changes this computer until you press Publish.
 
+## If publishing stops with a message
+
+The panel names the step it stopped on. Nothing reaches GitHub before the *Sending it to
+GitHub* step, so anything that fails earlier has changed nothing and you can fix it and press
+the button again. The two common ones:
+
+- **"git is not installed on this computer"**, or the same about `gh`. Go back to the one-time
+  setup above and install it, then close the Showcase window and open it again so it sees the
+  new program.
+- **"this computer is not signed in to GitHub."** Open Terminal once and run `gh auth login`,
+  then publish again. The panel cannot do this for you: signing in needs a browser and a code
+  you paste into it.
+
+The README's step 5 lists every message the panel can show and what each one means, including
+what to do when the pull request opens but its check fails.
+
 ## What the website will not show
 
 Publishing refuses, before anything is sent:

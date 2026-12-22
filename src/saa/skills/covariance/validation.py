@@ -6,9 +6,12 @@ date only, and two of its forecasts are compared with what followed:
 
 - the volatility of the IPS benchmark and of equal weight, against the volatility realised over
   the next 12 months (monthly returns, annualised the same way the forecast is);
-- the US large cap / intermediate Treasuries correlation, against the one realised over the
-  next 36 months -- the single number that most moves the benchmark and risk parity, and the
-  one a long window is slowest to update (it missed the post-2020 sign change).
+- its correlations, against those realised over the next 36 months. Two figures: the mean
+  absolute error over **every** off-diagonal pair (153 of them for 18 assets), and the same for
+  the US large cap / intermediate Treasuries pair on its own -- the single number that most
+  moves the benchmark and risk parity, and the one a long window is slowest to update (it
+  missed the post-2020 sign change). The worst pair of each year is kept too: a mean over 153
+  pairs hides a near-collinear one, and that is the pair that makes a matrix hard to invert.
 
 The record is what the covariance agent weighs when it chooses an estimator for the current
 regime. Deterministic; no LLM.
@@ -116,9 +119,10 @@ def validate_estimators(
         )
     pair = (ids.index(STOCK), ids.index(BOND)) if {STOCK, BOND} <= set(ids) else None
 
-    records: dict[CovarianceMethod, dict[str, list[float]]] = {
-        m: {"ratio": [], "log": [], "corr": []} for m in VALIDATED
+    records: dict[CovarianceMethod, dict[str, list]] = {
+        m: {"ratio": [], "log": [], "corr": [], "all": [], "worst": []} for m in VALIDATED
     }
+    upper = np.triu_indices(len(ids), 1)  # every pair once, diagonal excluded
     year = settings.first_year
     while True:
         end = pd.Timestamp(f"{year}-12-31")
@@ -145,11 +149,21 @@ def validate_estimators(
                 rec["log"].append(abs(np.log(realised / forecast)))
                 if name == "benchmark":
                     rec["ratio"].append(realised / forecast)
-            if pair is not None and len(corr_test) == CORRELATION_HORIZON_MONTHS:
-                i, j = pair
-                forecast_corr = annual[i, j] / np.sqrt(annual[i, i] * annual[j, j])
-                realised_corr = float(corr_test.iloc[:, [i, j]].corr().iloc[0, 1])
-                rec["corr"].append(abs(forecast_corr - realised_corr))
+            if len(corr_test) == CORRELATION_HORIZON_MONTHS:
+                forecast_c = est.correlation_from(annual)
+                realised_c = corr_test.corr().to_numpy(dtype=float)
+                error = np.abs(forecast_c - realised_c)[upper]
+                # A pair with no variance over the window gives NaN, not a zero error.
+                finite = error[np.isfinite(error)]
+                if finite.size:
+                    rec["all"].append(float(finite.mean()))
+                    k = int(np.nanargmax(np.where(np.isfinite(error), error, -np.inf)))
+                    rec["worst"].append(
+                        (float(error[k]), f"{ids[upper[0][k]]} / {ids[upper[1][k]]}")
+                    )
+                if pair is not None:
+                    i, j = pair
+                    rec["corr"].append(float(abs(forecast_c[i, j] - realised_c[i, j])))
 
     out = []
     for method, rec in records.items():
@@ -162,9 +176,23 @@ def validate_estimators(
                 realised_to_forecast=float(np.median(rec["ratio"])),
                 abs_log_error=float(np.mean(rec["log"])),
                 stock_bond_correlation_error=float(np.mean(rec["corr"])) if rec["corr"] else None,
+                correlation_error=float(np.mean(rec["all"])) if rec["all"] else None,
+                **_worst(rec["worst"]),
             )
         )
     return out
+
+
+def _worst(pairs: list[tuple[float, str]]) -> dict:
+    """The pair that was hardest to forecast, named: the one appearing worst most often, scored
+    by its mean error in the years it was worst. A single bad year should not name the pair."""
+    if not pairs:
+        return {"worst_pair_error": None, "worst_pair": None}
+    by_pair: dict[str, list[float]] = {}
+    for error, name in pairs:
+        by_pair.setdefault(name, []).append(error)
+    name = max(by_pair, key=lambda k: (len(by_pair[k]), float(np.mean(by_pair[k]))))
+    return {"worst_pair_error": float(np.mean(by_pair[name])), "worst_pair": name}
 
 
 def render_validation(records: list[EstimatorValidation]) -> str:
@@ -174,20 +202,21 @@ def render_validation(records: list[EstimatorValidation]) -> str:
         "Fitted at each year-end on data to that date only. *Realised / forecast* is the median "
         "ratio for the IPS benchmark's volatility over the next 12 months (1.0 is unbiased; "
         "below 1 the estimator forecast too much risk). *Error* is the mean |log(realised / "
-        "forecast)| over the benchmark and equal weight. *Stock-bond error* is the mean absolute "
-        "error of the US large cap / intermediate Treasuries correlation over the next 36 months.",
+        "forecast)| over the benchmark and equal weight. *Corr error* is the mean absolute error "
+        "of every off-diagonal correlation over the next 36 months, and *stock-bond* the same "
+        "for the US large cap / intermediate Treasuries pair alone. *Worst pair* is the pair "
+        "that came out hardest to forecast most often, with its mean error in those years.",
         "",
-        "| Estimator | Years | Realised / forecast | Error | Stock-bond error |",
-        "|---|---|---|---|---|",
+        "| Estimator | Years | Realised / forecast | Error | Corr error | Stock-bond | "
+        "Worst pair |",
+        "|---|---|---|---|---|---|---|",
     ]
+    num = lambda x: "-" if x is None else f"{x:.2f}"  # noqa: E731
     for r in records:
-        corr = (
-            "-"
-            if r.stock_bond_correlation_error is None
-            else f"{r.stock_bond_correlation_error:.2f}"
-        )
+        worst = "-" if r.worst_pair is None else f"{r.worst_pair} ({r.worst_pair_error:.2f})"
         lines.append(
             f"| {r.method.value} | {r.years} | {r.realised_to_forecast:.2f} | "
-            f"{r.abs_log_error:.3f} | {corr} |"
+            f"{r.abs_log_error:.3f} | {num(r.correlation_error)} | "
+            f"{num(r.stock_bond_correlation_error)} | {worst} |"
         )
     return "\n".join(lines) + "\n"

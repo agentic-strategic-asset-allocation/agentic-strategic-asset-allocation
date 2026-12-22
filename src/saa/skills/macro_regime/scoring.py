@@ -212,13 +212,19 @@ def _confidence(
     dispersion = scores.std(axis=1).fillna(0.0)
     agreement = 1.0 - (dispersion / dispersion.max() if dispersion.max() else 0.0)
 
-    base = 0.5 * margin.fillna(0.0) + 0.5 * agreement.clip(0.0, 1.0)
+    # `dispersion_penalty` is how much of the base confidence the four dimensions agreeing is
+    # worth; the margin to the nearest classification threshold carries the rest. Both weights
+    # come from config/macro_scoring.yaml, so tuning the file moves the numbers a run reports.
+    w = settings.dispersion_penalty
+    base = (1.0 - w) * margin.fillna(0.0) + w * agreement.clip(0.0, 1.0)
     penalty = settings.coverage_penalty * (1.0 - coverage)
     confidence = (base * (1.0 - penalty)).clip(0.0, 1.0)
 
     # A regime that just changed is less certain than one that has held for months.
     just_changed = regimes != regimes.shift(1)
-    confidence = confidence.where(~just_changed, confidence * 0.85)
+    confidence = confidence.where(
+        ~just_changed, confidence * (1.0 - settings.regime_change_penalty)
+    )
     _ = momentum  # retained for signature symmetry; momentum enters through the rules
     return confidence.clip(0.0, 1.0)
 

@@ -1,0 +1,179 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "pc_proposal",
+    "agent": "pc-cvar-minimization",
+    "pipeline_run_id": "december-2026-final-run",
+    "as_of": "2026-12-21",
+    "generated_at": "2026-12-21T22:52:59.121002Z",
+    "produced_by": "hybrid",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261217T221238Z",
+        "sha256": "5307332ec5a3a71853a6ca706e9da3eb7e6e0418d2361bc1cab46885138f3ef7"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261217T221238Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261217T221238Z",
+        "sha256": "8aa9fd01818520453c33dfe8b03c3aa1f460b1724f89db1138b834a374308d3a"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261217T221238Z",
+        "sha256": "030ed81d742ffaa5782302b0ab31fd521fcd11aecacca08886e7b7b641706503"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 1052,
+        "output_tokens": 1373,
+        "cache_read_tokens": 7801,
+        "cost_usd": 0.017394200000000002,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": null
+  },
+  "body": {
+    "agent_id": "cvar_minimization",
+    "method": "CVaR minimisation",
+    "category": "non_traditional",
+    "weights": {
+      "us_large_cap": 0.4736936154437372,
+      "intermediate_treasuries": 0.40541248649754996,
+      "gold": 0.12089389805871283
+    },
+    "expected_return_pct": 6.2860404163449095,
+    "expected_volatility_pct": 8.000189628226675,
+    "sharpe_ratio": 0.3069977751126527,
+    "effective_n": 2.652221932705583,
+    "ex_ante_tracking_error_pct": 2.9741172391878035,
+    "ips_compliance": {
+      "compliant": true,
+      "violations": [],
+      "not_evaluated": [
+        "objectives.max_drawdown"
+      ]
+    },
+    "rationale": "This is CVaR minimisation at a tuned setting, not the unconstrained method. The pure minimum-CVaR portfolio has 0.62% volatility and a Sharpe ratio of 0.04, so it is effectively a cash fund and well below the IPS 8-12% volatility band. Per decision 49, I turned the one genuine parameter, the minimum expected return in Rockafellar and Uryasev's mean-CVaR problem, toward the band. Setting minimum_return_pct to 8.122 (annualised from the historical scenarios) lands volatility at 8.00%, the band edge. The setting moved the portfolio along the mean-CVaR frontier from a cash fund to an equity/duration/gold mix. It is still the same method: minimise 95% expected shortfall over the scenarios, subject to a return floor. The IPS is ratified, and the portfolio passes the ex-ante limits on return, volatility and tracking error (2.97%). The drawdown limit is a backtest measure that the CRO checks afterwards, so I do not claim full compliance.\n\nWhat the method contributes is a different lens from the covariance-based and return-forecast methods. It reads no CMAs and never forms a covariance matrix. It looks at the joint monthly outcomes since 1993, so it sees fat tails, skew and the way equities and bonds behave in sell-offs. It selects the combination that has historically cushioned the worst months: Treasuries against equity drawdowns, and gold as the third leg. In a late-cycle regime, where the paper's agents leaned toward structure-based methods over forecast-based ones, a method that ignores forecasts and targets the left tail is a natural fit. Because it uses no CMAs, it inherits none of their error.\n\nThe Sharpe ratio of 0.31 is modest. That is expected: the method minimises tail loss, not volatility per unit return, and it is not trying to maximise Sharpe. The return and Sharpe figures are scored with the judged CMAs even though the optimiser never saw them, so they are an outside check and not something the method optimised. The concentration (2.7 effective assets out of 18, three holdings) is the method working as designed with a return floor. It is also a cost. For an ensemble, I would offer this as the tail-risk sleeve: a compliant, drawdown-aware component that diversifies the return-optimised proposals.",
+    "revision_of": null,
+    "notes": "Key assumption: The monthly scenarios since 1993 are a fair sample of the tail outcomes the portfolio will face, so the stock-bond-gold hedging relationships in the worst 5% of historical months will recur in the future. Main weakness: It is concentrated in three assets (2.7 effective assets) and rests on one historical sample. The tails it sees are the ones 1993 onward happened to contain, a long disinflationary bond bull market among them. If Treasuries stop hedging equity sell-offs, as in an inflation-driven drawdown, the 40% Treasury sleeve that does the protecting could fail alongside the 47% equity position. The return floor also does the work here: pushing it to 8.122% moved the method away from its pure minimum-tail form, so most of the risk comes from a single large equity position. Preferred when: When return forecasts are unreliable and the committee cares most about left-tail and drawdown protection. It should also be preferred when the covariance matrix is a poor summary of risk because returns are skewed or fat-tailed, and when the CIO wants a tail-aware component in an ensemble that is otherwise dominated by variance-based methods. It matters most in late-cycle regimes where a drawdown is the main concern. Invalidated if: It is the wrong choice if the 1993-onward history is unrepresentative of the coming regime, particularly if bond-equity correlation turns persistently positive so that intermediate Treasuries no longer hedge equity losses. It is also wrong if the committee believes the CMAs are reliable enough that a Sharpe of 0.31 is leaving substantial return on the table relative to return-optimised methods, or if the CRO's backtest shows the drawdown limit breached by this concentrated portfolio.",
+    "tuning": {
+      "parameter": "minimum_return_pct",
+      "value": 8.121759397124503,
+      "untuned_volatility_pct": 0.6220465871909847,
+      "reached_band": true,
+      "untuned_sharpe": 0.04039949331691479
+    }
+  }
+}

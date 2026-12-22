@@ -79,9 +79,10 @@ def test_the_signature_changes_when_a_run_is_written(runs):
     assert signature(runs) != before
 
 
-def test_static_bundle_reads_limits_from_the_ips():
+def test_static_bundle_reads_limits_from_the_ips(config):
     s = static_bundle()
-    assert s["ips"]["vol_min_pct"] == 8.0 and s["ips"]["te_max_pct"] == 6.0
+    assert s["ips"]["vol_min_pct"] == config.ips.objectives.volatility.min_pct
+    assert s["ips"]["te_max_pct"] == config.ips.active_risk.tracking_error.max_ex_ante_pct
     assert len(s["architecture"]["stages"]) == 6
     roles = [a["role"] for st in s["architecture"]["stages"] for a in st["agents"] if a["doc"]]
     assert all(roles), "every LLM agent's role is read from its AGENT.md"
@@ -248,3 +249,21 @@ def test_the_published_history_never_reads_or_carries_licensed_data(monkeypatch)
     monkeypatch.setattr("saa.explorer.bundle._PUBLIC_HISTORY", {})
     with pytest.raises(RuntimeError, match="licensed"):
         public_asset_returns(load_config(), store)
+
+
+def test_a_record_without_matrix_figures_is_completed_and_one_with_them_is_not(tmp_path):
+    """A validation record carrying no matrix-wide figures is completed at bundle time, so the
+    page never shows an empty column.
+
+    The guard that matters is the other direction: a record that already has its own figures
+    must be left exactly as it is, never overwritten by a fresh computation.
+    """
+    from saa.explorer.bundle import _correlation_backfill
+
+    records = [{"method": "ledoit_wolf", "correlation_error": None}]
+    assert _correlation_backfill(tmp_path, records, None, None) is None, "no lake, no backfill"
+    assert records[0]["correlation_error"] is None
+
+    done = [{"method": "ledoit_wolf", "correlation_error": 0.22}]
+    assert _correlation_backfill(tmp_path, done, None, object()) is None
+    assert done[0]["correlation_error"] == 0.22, "a run's own figures are left alone"

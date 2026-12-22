@@ -25,6 +25,36 @@ def tmp_config(config, tmp_path):
 
 
 @pytest.fixture(scope="session")
+def band(config):
+    """The volatility band as `(floor, cap)` in percent, read from `config/ips.yaml`.
+
+    A test that needs a portfolio inside the band, or one point below the floor, asks here
+    rather than writing 8.0 and 12.0: editing the policy is a governance act, not a code
+    change, and a suite that pins the numbers turns every such edit into a day of red.
+    `test_ips.py` is the one place that asserts the figures themselves, because something has
+    to notice when the ratified policy moves (docs/ips.md).
+    """
+    vol = config.ips.objectives.volatility
+    return vol.min_pct, vol.max_pct
+
+
+def with_band(config, min_pct: float, max_pct: float):
+    """``config`` with the volatility band replaced, for a test that needs a *particular* band.
+
+    A test of the tuning machinery has to know the untuned portfolio falls outside the band, or
+    it is asserting nothing. Reading the live band makes such a test a hostage of the policy;
+    naming the band it needs keeps it independent and says what it is testing. Use `band`
+    instead when the question really is "what does the live policy do".
+    """
+    vol = config.ips.objectives.volatility.model_copy(
+        update={"min_pct": min_pct, "max_pct": max_pct}
+    )
+    objectives = config.ips.objectives.model_copy(update={"volatility": vol})
+    ips = config.ips.model_copy(update={"objectives": objectives})
+    return dataclasses.replace(config, ips=ips)
+
+
+@pytest.fixture(scope="session")
 def scoring():
     path = PROJECT_ROOT / "config" / "macro_scoring.yaml"
     return MacroScoringConfig.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))

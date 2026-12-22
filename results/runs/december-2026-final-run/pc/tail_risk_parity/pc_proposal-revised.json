@@ -1,0 +1,196 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "pc_proposal",
+    "agent": "revise-tail-risk-parity",
+    "pipeline_run_id": "december-2026-final-run",
+    "as_of": "2026-12-21",
+    "generated_at": "2026-12-21T23:00:30.284997Z",
+    "produced_by": "hybrid",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261217T221238Z",
+        "sha256": "5307332ec5a3a71853a6ca706e9da3eb7e6e0418d2361bc1cab46885138f3ef7"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261217T221238Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261217T221238Z",
+        "sha256": "8aa9fd01818520453c33dfe8b03c3aa1f460b1724f89db1138b834a374308d3a"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261217T221238Z",
+        "sha256": "030ed81d742ffaa5782302b0ab31fd521fcd11aecacca08886e7b7b641706503"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      },
+      {
+        "contract": "vote_tally",
+        "path": "review/vote_tally.json",
+        "sha256": null
+      },
+      {
+        "contract": "pc_proposal",
+        "path": "pc/tail_risk_parity/pc_proposal.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-opus-5-5",
+        "tier": "flagship",
+        "effort": "high",
+        "input_tokens": 5651,
+        "output_tokens": 2697,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.087279,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": null
+  },
+  "body": {
+    "agent_id": "tail_risk_parity",
+    "method": "Tail-risk parity",
+    "category": "non_traditional",
+    "weights": {
+      "us_large_cap": 0.04877497003127325,
+      "us_small_cap": 0.04201612828747568,
+      "us_value": 0.04850691919311626,
+      "us_growth": 0.04661124988617793,
+      "intl_developed": 0.04578481127017454,
+      "emerging_markets": 0.039379962047804355,
+      "intermediate_treasuries": 0.12,
+      "long_treasuries": 0.07307251940037607,
+      "ig_corporates": 0.09556414667251202,
+      "hy_corporates": 0.07841284318899842,
+      "intl_sovereigns": 0.08268506447282852,
+      "intl_corporates": 0.073980617370955,
+      "usd_em_debt": 0.05302536370144439,
+      "reits": 0.04320630538773783,
+      "gold": 0.058049606008080804,
+      "commodities": 0.05092949308104493
+    },
+    "expected_return_pct": 6.705091700794041,
+    "expected_volatility_pct": 8.076160521799482,
+    "sharpe_ratio": 0.3559973446582053,
+    "effective_n": 15.111776515874876,
+    "ex_ante_tracking_error_pct": 4.6976234615190755,
+    "ips_compliance": {
+      "compliant": true,
+      "violations": [],
+      "not_evaluated": [
+        "objectives.max_drawdown"
+      ]
+    },
+    "rationale": "The IPS is ratified, so the 7.66% volatility against the 8.0% floor is a real breach. Both reviewers correctly noted that my 'only leverage can fix it' claim was overstated. The revision keeps the method: weights still come from the downside-semicovariance risk-budget solver, with cash and short Treasuries excluded per decision 61, now explicit as exclusions. I apply two moderate levers. A 25% shrink toward equal weight across the 16 held assets acts as a budget tilt away from the low-downside bond lines the 1993+ sample favoured, and makes the portfolio less sensitive to the semicovariance threshold and sample. A 12% cap trims intermediate Treasuries, the only position above it. The expected effects are three. Volatility should rise toward or into the 8-12% band. The large equity underweight against the 60/30/10 benchmark should narrow, lowering tracking error from 82% of its budget. Bond-sleeve and duration concentration should fall somewhat. The cost is a somewhat higher equity weight and probably a deeper drawdown; the CRO should confirm it stays inside -25%. I state the method's limits plainly. The equal budget embeds an equal-Sharpe prior. The tail-aware edge over variance risk parity is not demonstrated. Weight-based diversification statistics overstate risk diversification because credit and real assets carry equity beta. Joint stock-bond sell-off protection remains thin, and the portfolio carries no liquidity buffer. The candidate's value to the CIO is a return-agnostic, downside-shaped sleeve that is now closer to policy limits on its own.",
+    "revision_of": "pc/tail_risk_parity/pc_proposal.json",
+    "notes": "Revision: excluded cash, short_treasuries; capped every weight at 12%; shrunk 25% of the way toward equal weight; one-way turnover 5.1%. Responses to reviews -- adversarial_diversifier: Accepted on the main point. My claim that only leverage could lift volatility was overstated. Equal per-asset downside budgets are a build choice, and a tilt is available. Within the levers I have, a 25% shrink toward equal weight over the 16 held assets is the closest equivalent to a budget tilt. It moves weight from intermediate Treasuries and IG credit toward the equity sleeve. A 12% cap trims the one position above it, intermediate Treasuries at 14.2%. The intent is to move volatility from 7.66% toward the 8% floor and narrow the 23.6% versus 60% equity underweight, which should lower tracking error from 4.95%. I have made cash and short Treasuries explicit exclusions so the equal-weight target cannot reintroduce them, consistent with decision 61. I do not claim compliance; the CRO will measure the result. On the other points: the tail-aware advantage over variance risk parity was asserted, not shown, and I withdraw the 'cannot make that distinction' wording as unproven. Effective N of 14.4 and the Herfindahl measure dispersion of capital, not of risk, and the true number of independent risk sources is lower. Credit, EM debt, REITs and commodities carry equity-like downside. The co-lower-partial-moment matrix uses each asset's own mean as its threshold. That is an approximation of portfolio downside, and I have not tested sensitivity to a zero or minimum-acceptable-return threshold. The CIO should read the downside budget as a heuristic, not a guarantee. Per-asset budgets over a universe with four overlapping US equity sleeves and seven bond lines make the result depend on how the universe is cut. I cannot rebudget by factor through these levers, so I disclose it. You found no technical error. maximum_diversification: Accepted in substance. Equal risk budgets carry an implicit equal-reward-per-downside-risk prior, so 'reads no CMAs' does not mean 'assumes nothing about returns'. I now state that prior. The 62% fixed-income weight reflects a post-1993 sample dominated by a bond bull market. The -20.9% in-sample drawdown shows the tail budget bought little protection. Your concern is the 7.6% long-Treasury and bond-sleeve exposure in a positive stock-bond correlation regime. The revision addresses it in part: the 25% shrink toward equal weight and the 12% cap cut the bond sleeve by several points and reduce reliance on the low-downside history. They do not remove the joint-shock exposure. I accept that gold and commodities are thin protection and that the book has no liquidity reserve. A larger equity weight may deepen the drawdown somewhat. I judge that an acceptable trade for a portfolio closer to the volatility band and to the benchmark, but the CRO should check the drawdown against the -25% limit. I withdraw the §4.3 appeal as evidence of quality; it describes what other agents preferred, nothing more. I also agree the ensemble remedy was untested, which is why I have moved the candidate itself rather than relying on blending. You found no technical error.",
+    "tuning": null
+  }
+}
