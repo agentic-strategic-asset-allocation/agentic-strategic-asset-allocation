@@ -1,0 +1,184 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "peer_review",
+    "agent": "review-market-cap-weight",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:24:07.648577Z",
+    "produced_by": "llm",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261219T171314Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261203T213443Z",
+        "sha256": "84dfadb501ea9d84239aaba73b2d181748da7e3177f4b279583e4af32a664c06"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      },
+      {
+        "contract": "pc_proposal",
+        "path": "pc/pc_researcher/pc_proposal.json",
+        "sha256": null
+      },
+      {
+        "contract": "cro_report",
+        "path": "review/pc_researcher/cro_report.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 3630,
+        "output_tokens": 2589,
+        "cache_read_tokens": 3401,
+        "cost_usd": 0.0338302,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": 461512445
+  },
+  "body": {
+    "reviewer_agent_id": "market_cap_weight",
+    "reviewer_category": "heuristic",
+    "reviewed_agent_id": "pc_researcher",
+    "reviewed_category": "pc_researcher",
+    "kind": "inter_category",
+    "strengths": [
+      "GMV needs no expected-return forecasts. In a late-cycle regime, where the proposal itself says return forecasts are least reliable, that is a defensible premise. The covariance matrix is the only input it relies on.",
+      "The ex-ante and backtest volatilities agree (5.70% vs 5.54%), and the CRO sees no sign of a poorly conditioned matrix. The optimizer appears to be solving its stated problem on a stable estimate.",
+      "The drawdown is shallow (-11.6%, under half the limit), VaR is modest (2.42%) and the composite risk score is 0.40. If the Treasury hedge holds, this is a real low-risk anchor.",
+      "The weights are internally consistent. An effective N of 2.3 matches three holdings at 67.9/17.5/14.6, and the output is the clean, interpretable long-only minimum-variance solution.",
+      "It would give the ensemble a low-volatility, low-beta reference point (benchmark beta 0.28). A CIO could add equity risk to it to fix the tracking-error breach."
+    ],
+    "weaknesses": [
+      "The premise is that the covariance structure is stable, and specifically that Treasuries stay negatively or weakly correlated with risk assets. 68% of the portfolio is one duration factor whose low volatility depends on that hedge. A 2022-style joint rate and inflation shock hurts the 68% Treasury core and the 14.6% commodity sleeve together, and the 17.5% HY sleeve at the same time. The CRO notes that both volatility figures inherit the 1993-onward rate regime, so 5.5-5.7% is closer to a floor than a central estimate.",
+      "The method ignores expected returns by design, and here that costs it the mandate. Expected real return is 2.24% against a CPI+3% target, volatility is below the 8-12% band, and tracking error is 7.76% against a 6% budget. All three breaches follow directly from the objective. A minimum-variance objective cannot address the return target, so the portfolio is safe but under-earning.",
+      "It holds 3 of 18 assets and no equity, against a 60% equity benchmark. The tracking-error component is at its maximum, and the portfolio will lag sharply in any equity rally. That is a persistent shortfall risk, not a loss-of-capital risk.",
+      "The 14.6% commodity weight comes from a low estimated correlation to Treasuries in a shrunk covariance matrix. Small changes in that estimate would move the weight materially. This is classic minimum-variance error-maximization: the optimizer concentrates in whatever the estimator makes look diversifying, and the HY and commodity sleeves are both late-cycle-exposed.",
+      "Ex-ante Sharpe is 0.18, while the backtest Sharpe is 0.49. The gap suggests the backtest rewarded the long Treasury bull market, so the backtest Sharpe should not be read as evidence of forward quality.",
+      "The written case argues for a different method and does not defend this one. It is a maximum-entropy case built on a gap between broad and concentrated portfolios. The submitted portfolio is the most concentrated one in that comparison (eff. N 2.3), so it does not occupy the gap the case describes."
+    ],
+    "technical_errors": [
+      "The rationale is inconsistent with the portfolio it accompanies. It describes a maximum-entropy portfolio with a Sharpe floor, 'near-uniform weights' and a 'controllable dial', but the submitted portfolio is global minimum variance with an effective N of 2.3 and no Sharpe-floor parameter. The claim that it is the least likely to breach concentration limits, and the comparison against resampled_efficient_frontier 'at the same Sharpe', do not apply: the Sharpe is 0.18, far below the 0.30-0.41 range discussed. The proposal's narrative cannot be used to evaluate the portfolio."
+    ],
+    "score": 0.38,
+    "rationale": "As a portfolio, this is a coherent, well-behaved minimum-variance solution. The covariance estimate is consistent with realised volatility, and the drawdown and VaR are low. Its premise is that the covariance structure, especially the Treasury hedge against credit and commodities, persists. That premise is more fragile in a late-cycle regime than the low volatility suggests, because the backtest sits on the 1993-onward rate regime and 68% of capital rests on a single duration factor. The objective is also indifferent to the mandate. All three IPS breaches (return, volatility, tracking error) follow directly from ignoring returns and holding no equity, so the portfolio would need substantial repair before it could serve as a final portfolio. Those breaches are evidence about what it contributes: a low-beta ballast sleeve, not a candidate for the whole portfolio. The submission is also badly documented. The written case defends a method the proposal says was substituted out, and nothing in it defends the portfolio actually submitted. Credit for the clean optimisation and the ballast role is offset by the unresolved regime dependence, the weak return, the tracking-error breach and the mismatched rationale."
+  }
+}

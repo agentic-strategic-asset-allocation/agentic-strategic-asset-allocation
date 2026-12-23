@@ -1,0 +1,159 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "vote",
+    "agent": "vote-max-sharpe",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:25:05.807568Z",
+    "produced_by": "llm",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261219T171314Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261203T213443Z",
+        "sha256": "84dfadb501ea9d84239aaba73b2d181748da7e3177f4b279583e4af32a664c06"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 332,
+        "output_tokens": 1732,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0473515,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": null
+  },
+  "body": {
+    "voter_agent_id": "max_sharpe",
+    "top_five": [
+      "resampled_efficient_frontier",
+      "cvar_minimization",
+      "risk_parity",
+      "tail_risk_parity",
+      "inverse_variance"
+    ],
+    "bottom_flag": "adversarial_diversifier",
+    "rationale": "IPS status: ratified (per the instructions), so I treat the hard breaches as binding. I am max_sharpe and excluded myself. I favour portfolios that pass every IPS check, including the backtest drawdown, and that lean on covariance more than on fragile late-cycle return forecasts (the §4.3 pattern). 1) resampled_efficient_frontier: it has the best ex-ante Sharpe among the clean portfolios (0.35) with no IPS breaches, and it sits at 8% volatility. Resampling addresses the corner-solution and CMA-noise weakness that the reviews of my own portfolio raised, with 13.0 effective assets and a 23.6% drawdown. Its intra-category review by black_litterman found the method working as designed; the one weakness is that volatility sits right on the floor. 2) cvar_minimization: it has no breaches, the lowest drawdown among the compliant portfolios (-18.7%), the best backtest Sharpe (0.73) and a CRO risk score of 0.40. Reviewers noted it is a tuned mean-CVaR point and that the 1993-2025 sample flatters the bonds, but the tail-aware, covariance-driven design suits late cycle. 3) risk_parity: it is compliant, diversified (14.7 effective assets), has a modest drawdown (-21.8%) and CRO risk of 0.48, and its weights are forecast-free. The reviews' main attack, that equal risk implies equal Sharpe, is a mild premise risk. 4) tail_risk_parity: it is compliant and diversified, with a -20.9% drawdown and CRO risk of 0.47, and it provides downside-aware diversification that is distinct from variance-based methods. Reviewers noted that the sample's bond bull market flatters it and that it is not estimate-free. 5) inverse_variance: it is compliant with CRO risk of 0.44 and a -21.1% drawdown, and it is a transparent, forecast-free baseline. It ranks fifth because its 0.25 Sharpe is below resampled_efficient_frontier's 0.35 and it ignores correlations; its HY-above-IG weighting was also flagged as odd. My first choice beats my fifth because it keeps a disciplined return view with noise control, gets higher ex-ante Sharpe at the same IPS compliance, and has an equally diversified book, whereas inverse_variance gives up return per unit of risk for simplicity. Bottom flag: adversarial_diversifier has three hard breaches (volatility 19.4%, a -53.1% drawdown, and tracking error), a CRO risk score of 0.94, and only 1.8 effective assets in two correlated US equity sleeves. cvar_minimization's reviewer noted its weights depend on the other proposals' centroid, so it is unstable. Its orthogonality is valuable in principle, but this execution is not something the CIO should lean on."
+  }
+}

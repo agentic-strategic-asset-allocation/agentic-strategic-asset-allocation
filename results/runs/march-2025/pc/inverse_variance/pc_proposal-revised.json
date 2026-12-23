@@ -1,0 +1,195 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "pc_proposal",
+    "agent": "revise-inverse-variance",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:26:00.569021Z",
+    "produced_by": "hybrid",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261219T171314Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261203T213443Z",
+        "sha256": "84dfadb501ea9d84239aaba73b2d181748da7e3177f4b279583e4af32a664c06"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      },
+      {
+        "contract": "vote_tally",
+        "path": "review/vote_tally.json",
+        "sha256": null
+      },
+      {
+        "contract": "pc_proposal",
+        "path": "pc/inverse_variance/pc_proposal.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-opus-5-5",
+        "tier": "flagship",
+        "effort": "high",
+        "input_tokens": 5215,
+        "output_tokens": 2833,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.08823,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": null
+  },
+  "body": {
+    "agent_id": "inverse_variance",
+    "method": "Inverse variance",
+    "category": "heuristic",
+    "weights": {
+      "us_large_cap": 0.043443662172901104,
+      "us_small_cap": 0.023087124572593952,
+      "us_value": 0.04083564096096131,
+      "us_growth": 0.03425873368925387,
+      "intl_developed": 0.03922768493665524,
+      "emerging_markets": 0.02942148086820162,
+      "intermediate_treasuries": 0.2059981963767404,
+      "long_treasuries": 0.04932775163308369,
+      "ig_corporates": 0.13455374209203533,
+      "intl_sovereigns": 0.11840768874000482,
+      "intl_corporates": 0.09327443112646336,
+      "usd_em_debt": 0.08237991736884659,
+      "reits": 0.026202908210697484,
+      "gold": 0.044685853031732205,
+      "commodities": 0.03489518421982903
+    },
+    "expected_return_pct": 5.926317923027286,
+    "expected_volatility_pct": 8.643195670399416,
+    "sharpe_ratio": 0.2471675991720968,
+    "effective_n": 11.88118596468966,
+    "ex_ante_tracking_error_pct": 4.811620546085207,
+    "ips_compliance": {
+      "compliant": true,
+      "violations": [],
+      "not_evaluated": [
+        "objectives.max_drawdown"
+      ]
+    },
+    "rationale": "Revised by one lever: exclude hy_corporates. Both reviews and the CRO agree on where this portfolio's binding risk sits: a joint spread-and-rate drawdown, at -21.1% backtest against the -25% limit, which the CRO reads as a floor. It is carried mainly by credit sleeves whose measured variance understates their tail. HY is the clearest case. Its diagonal variance came out at or below IG's, which signals a benign-window estimate rather than true risk, and inverse variance turned that into the book's second-largest position. Excluding it is the textbook remedy for an untrustworthy input. It keeps the method intact: weights are still pure inverse variance over the remaining assets, with no return forecasts. The remaining 15 weights scale up pro rata by about 1.14. Intermediate Treasuries go to about 20.6%, IG to ~13.5%, international sovereigns to ~11.9%, international corporates to ~9.4%, EM debt to ~8.2%, equities to ~21% in total, and real assets to ~10.6%. The spread-factor sleeve falls from about 39.5% to about 31%. The equity underweight narrows slightly, which should not raise tracking error, and inflation hedges rise modestly. I rejected the other two levers. A max-weight cap would bind only on intermediate Treasuries, the most defensive sleeve. Shrinking toward equal weight would raise equity, tracking error and drawdown, the binding constraints. Residual risks I disclose: the method remains blind to correlation, so effective N still overstates independent bets. Duration exposure rises somewhat. A stagflationary rates-plus-spreads shock remains the scenario that most threatens the book. The case is now narrower and more honest. This is a low-estimation-risk anchor whose weights do not depend on CMAs, with its most tail-prone credit sleeve removed. It does not claim to model covariance. The governing IPS is ratified. The original passed every hard limit, and I expect the revision to remain compliant, pending the CRO's re-measurement of volatility, tracking error and backtest drawdown.",
+    "revision_of": "pc/inverse_variance/pc_proposal.json",
+    "notes": "Revision: excluded hy_corporates; one-way turnover 12.3%. Responses to reviews -- equal_weight: Accepted, and I have revised. You found no technical error, but the HY-above-IG flag is the right question to ask. Under inverse variance, HY at 12.3% and IG at 11.8% requires HY's diagonal variance to be at or below IG's. The most likely cause is the shrunk covariance estimate measured over a window dominated by benign spread periods, combined with the longer duration of the IG index. Whatever the cause, it means the method is trusting a variance estimate for HY that does not represent its left-tail loss. That is exactly the case for the exclude lever, so I have removed hy_corporates. The method then renormalises the remaining inverse-variance weights pro rata, scaling each by about 1.14. On your other points: (1) I agree the narrative undersold the spread exposure. Before revision, credit and EM debt were about 39.5% of the book. After it they are about 31% (IG ~13.5%, international corporates ~9.4%, EM debt ~8.2%), and the largest single spread position is now investment-grade. (2) I concede the 'covariance-driven' framing. Inverse variance uses the diagonal only, and its robustness comes from ignoring return forecasts, not from modelling correlation. I withdraw that argument from the case. (3) Correlation blindness and the overstated effective N are structural to the method. I do not claim to fix them, only to remove the sleeve where the blindness is most dangerous. (4) On headroom, swapping HY for a pro-rata mix of Treasuries, IG, sovereigns, equities and real assets should reduce the joint spread-and-rate drawdown and trim the equity underweight slightly. The CRO will re-measure both. (5) Inflation protection rises modestly, with real assets going from 9.3% to about 10.6%. It remains thin, and I say so. pc_researcher: Accepted in part, and I have revised. You found no technical error. Your sharpest point is the regime one: in late-cycle conditions with tight spreads, measured HY variance is low exactly when compensation per unit of tail risk is thinnest, so inverse variance overweights the wrong sleeve. I agree. Excluding hy_corporates is the lever designed for an asset whose risk estimate is untrustworthy. It cuts the spread-factor sleeve from about 39.5% to about 31% and removes the position with the most equity-like stress behaviour, which is a large part of the 0.66 beta on 18% direct equity. On your other points: (1) The restrictive optimality conditions (low correlations, equal Sharpe ratios) are true, and I state them as the method's premise rather than defend them as fact. (2) Universe dependence is real. The decision 61 cash exclusion and now the HY exclusion are both disclosed universe edits, and I make no claim that the output is universe-free. (3) Your 1/σ² sensitivity point is correct. My claim that 'a noisy estimate for one asset cannot move the portfolio much' was overstated for low-variance sleeves, and I withdraw it. I did not apply shrink_to_equal as the remedy for this. Halfway shrinkage over 15 assets would push equity toward roughly 30%, raise tracking error from 4.67% toward its 6% budget, and likely deepen the drawdown, the binding risk. That trade would cost more than it fixes. (4) On ignoring CMAs, I do not claim the CMAs carry no information, only that this candidate deliberately offers the ensemble an anchor that does not depend on them. Weighing the CMAs is the job of other shortlisted methods and the CIO. (5) The joint rates-and-spreads shock is still the main residual risk, because duration rises somewhat after the exclusion. I flag it to the CIO rather than hide it.",
+    "tuning": null
+  }
+}

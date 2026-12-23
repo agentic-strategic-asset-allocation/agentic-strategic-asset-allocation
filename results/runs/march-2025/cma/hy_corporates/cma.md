@@ -1,0 +1,31 @@
+# CMA — hy_corporates
+
+**Expected return:** 5.60% (3y, nominal, arithmetic)  
+**Volatility:** 8.61%  
+**Confidence:** medium  
+**Selection:** custom_blend — bl_equilibrium 15%, regime_adjusted 10%, yield_building_block 75%  
+**Candidate range:** 5.34% to 8.11% (tight); -0.59pp vs. the auto-blend  
+**Regime:** late_cycle
+
+## Candidates
+
+| method | estimate % | confidence | components | rationale |
+|---|---|---|---|---|
+| `historical_erp` | 8.11 | 0.30 | risk_free_pct +4.20, excess_return_pct +3.91, months +422.00 | +3.91% mean excess return over T-bills across 422 months since 1990-01, plus the 4.20% T-bill yield. |
+| `regime_adjusted` | 6.91 | 0.25 | risk_free_pct +4.20, regime_excess_return_pct +2.34, unconditional_excess_return_pct +3.38, regime_months +111.00, credibility_weight +0.65 | After the 111 past months labelled late_cycle, excess returns over the next 3 years averaged +2.34% a year (all months +3.38%); credibility weight 0.65, plus 4.20% T-bill. |
+| `bl_equilibrium` | 6.00 | 0.40 | risk_free_pct +4.20, implied_excess_return_pct +1.80, market_weight_pct +1.22, risk_aversion +2.50 | Equilibrium excess return +1.80% at a 1.2% market weight and risk aversion 2.50, plus 4.20% T-bill. Weights are ETF sizes (CRSP market value, 2025-02-28), a proxy for asset-class size. |
+| `inverse_gordon` | – | – | – | unavailable: not applicable to fixed_income |
+| `implied_erp_cape` | – | – | – | unavailable: not applicable to fixed_income |
+| `survey_consensus` | – | – | – | unavailable: no public consensus forecast for this asset; the judge may use the macro agent's view instead (the paper's alternative) |
+| `yield_building_block` | 5.34 | 0.80 | yield_pct +7.47, credit_loss_pct -2.50, variance_addback_pct +0.37 | 7.47% starting yield - 2.50% expected credit loss + 0.37% variance add-back (mean of BAMLH0A0HYM2EY). |
+| `auto_blend` | 6.19 | 0.54 | weight:historical_erp +0.17, weight:regime_adjusted +0.14, weight:bl_equilibrium +0.23, weight:yield_building_block +0.46 | Confidence-weighted average of 4 methods: historical_erp 17%, regime_adjusted 14%, bl_equilibrium 23%, yield_building_block 46%. |
+
+## Judgment
+
+**Regime logic.** The stage-1 call is late-cycle with stagflationary risk, at low confidence (0.35) and a 20-35% recession probability. For high yield this is the regime where the credit cycle matters most. Key consideration 3 applies: HY behaves like equity in a growth shock, so a late-cycle environment argues for valuation and regime-aware methods over long-run averages. The regime_adjusted candidate gets a small weight (10%). Its forward-looking late_cycle excess return (+2.34% versus +3.38% unconditional) confirms that late-cycle entry points have historically produced below-average HY returns. It is still shrunk toward the unconditional premium, and its confidence (0.25) is low, so it is supporting evidence rather than an anchor. The low regime confidence is also why I keep the full long-run 2.5pp credit-loss haircut in the yield building block rather than trimming it on the assumption of a benign default cycle.
+
+**Valuation context.** The primary lens is the yield level (BAMLH0A0HYM2EY, 7.47%) and the spread. Against a T-bill of about 4.2% and comparable-maturity Treasuries near 4%, the implied spread is roughly 3.5pp, at the tight end of its post-1990 range. The starting yield therefore looks moderate, while the compensation for default risk looks thin. Key consideration 1 is the decisive one: the yield is not the expected return. The yield_building_block candidate already nets out a 2.50% expected credit loss, consistent with roughly 4% defaults and 40% recovery. I do not subtract it again. Key consideration 2 points further down: yield-to-worst does not fully capture call asymmetry, because issuers refinance when spreads are tight and investors keep the downside. Key consideration 5 adds that liquid-index default history flatters the asset class. Both argue against any upward departure from the yield-based figure. With a duration of about 3-4 years against a 3-year horizon (key consideration 4), the starting yield is a strong predictor, and the view is a credit-cycle view, not a Fed view.
+
+**Signal alignment.** The composite is mildly positive (+0.09). It comes almost entirely from the technicals: momentum +0.21, relative momentum +0.22, trend +0.17. These reflect a strong trailing year (10.0% return, 4.2% volatility) driven by spread compression and carry. That compression is exactly why spreads now start tight, so the momentum largely describes valuation already used up rather than future return. The macro alignment signals are near zero, and regime_fit is slightly negative (-0.07), consistent with weaker HY returns in late-cycle months. The signals do not justify moving toward the 8.11% historical figure. They justify only a modest lift above the bare yield-building-block estimate, which the BL and regime weights provide.
+
+**Rationale.** Dispersion is tight (2.77pp), so the choice is about calibration within the range rather than reconciling conflicting views. The weights are 75% yield_building_block, 15% bl_equilibrium and 10% regime_adjusted, which gives 5.60%. The yield building block (5.34%, confidence 0.80) is the strongest single candidate for a short-duration bond at a 3-year horizon, and it correctly subtracts the 2.5pp expected credit loss, which is this asset's most common error (key consideration 1). BL equilibrium (6.00%) adds a modest cross-asset anchor reflecting HY's equity-like covariance (key consideration 3). I give zero weight to historical_erp (8.11%). It reflects a 1990-2025 sample dominated by secularly falling yields and frequently wider starting spreads, so it does not apply when spreads start near historical tights. Its confidence (0.30) already acknowledges this. The auto-blend (6.19%) gives that backward-looking estimate 17% weight on its stated confidence alone, which overstates the forward return in this environment. I stay close to the yield-based estimate because call asymmetry and index survivorship (key considerations 2 and 5) mean even the netted yield may be generous. The resulting 5.60% is about 1.4pp over T-bills at 8.6% volatility, a Sharpe near 0.16. That is low but consistent with tight spreads in a late-cycle regime. The governing IPS (config/ips.yaml) is ratified.

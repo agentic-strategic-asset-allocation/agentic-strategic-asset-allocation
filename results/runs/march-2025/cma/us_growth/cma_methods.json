@@ -1,0 +1,158 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "cma_methods",
+    "agent": "us-growth",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:14:19.003352Z",
+    "produced_by": "script",
+    "provenance": {
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      },
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "wrds/corporate_bond_yields": {
+        "run_id": "20261219T171314Z",
+        "sha256": "b1658531ee65a106b8ad39ab60603a19ab3c59154b41ac52065bb60f1388853e"
+      },
+      "market/prices_daily": {
+        "run_id": "20261203T213443Z",
+        "sha256": "9876003163b45ecbb4b268ef89d72e0c77c28230450e1687d22bde482ddc8a2f"
+      },
+      "valuation/shiller_us_equity": {
+        "run_id": "20261203T213443Z",
+        "sha256": "cd7bd92e01df213fd104d43c233311469dc988ee65ff898fa7543d4b84c87027"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261203T213443Z",
+        "sha256": "84dfadb501ea9d84239aaba73b2d181748da7e3177f4b279583e4af32a664c06"
+      },
+      "surveys/spf_median": {
+        "run_id": "20261203T213443Z",
+        "sha256": "8b0abc620d9cedf3b6a7b35b0ed9708fa40472e783dbccae15d87c9dfc7a799d"
+      },
+      "wrds/equity_valuation": {
+        "run_id": "20261219T171314Z",
+        "sha256": "e5ef70fe1296302c1481cbe1348bc3d6560fbd324d31e5aed19ec7e046549ba1"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261219T171314Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      }
+    },
+    "inputs": [],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [],
+    "report_path": "reports/cma_methods.md",
+    "seed": null
+  },
+  "body": {
+    "asset_id": "us_growth",
+    "horizon_years": 3,
+    "volatility_pct": 16.8626,
+    "methods": [
+      {
+        "method": "historical_erp",
+        "expected_return_pct": 13.4515,
+        "confidence": 0.5,
+        "components": {
+          "risk_free_pct": 4.2,
+          "excess_return_pct": 9.2515,
+          "months": 422.0
+        },
+        "rationale": "+9.25% mean excess return over T-bills across 422 months since 1990-01, plus the 4.20% T-bill yield.",
+        "unavailable_reason": null
+      },
+      {
+        "method": "regime_adjusted",
+        "expected_return_pct": 11.9415,
+        "confidence": 0.4,
+        "components": {
+          "risk_free_pct": 4.2,
+          "regime_excess_return_pct": 7.2804,
+          "unconditional_excess_return_pct": 8.5946,
+          "regime_months": 111.0,
+          "credibility_weight": 0.6491
+        },
+        "rationale": "After the 111 past months labelled late_cycle, excess returns over the next 3 years averaged +7.28% a year (all months +8.59%); credibility weight 0.65, plus 4.20% T-bill.",
+        "unavailable_reason": null
+      },
+      {
+        "method": "bl_equilibrium",
+        "expected_return_pct": 8.7635,
+        "confidence": 0.4,
+        "components": {
+          "risk_free_pct": 4.2,
+          "implied_excess_return_pct": 4.5635,
+          "market_weight_pct": 8.1303,
+          "risk_aversion": 2.5
+        },
+        "rationale": "Equilibrium excess return +4.56% at a 8.1% market weight and risk aversion 2.50, plus 4.20% T-bill. Weights are ETF sizes (CRSP market value, 2025-02-28), a proxy for asset-class size.",
+        "unavailable_reason": null
+      },
+      {
+        "method": "inverse_gordon",
+        "expected_return_pct": 7.6209,
+        "confidence": 0.42,
+        "components": {
+          "dividend_yield_pct": 0.758,
+          "net_buyback_yield_pct": 1.0411,
+          "real_growth_pct": 2.1,
+          "inflation_pct": 2.3,
+          "valuation_change_pct": 0.0,
+          "variance_addback_pct": 1.4217
+        },
+        "rationale": "0.76% dividends +1.04% net buybacks + 2.1% real growth + 2.3% inflation +0.00% valuation change + 1.42% variance add-back (net payout from WRDS 2025-02; no long valuation history, drift 0).",
+        "unavailable_reason": null
+      },
+      {
+        "method": "implied_erp_cape",
+        "expected_return_pct": 6.0636,
+        "confidence": 0.35,
+        "components": {
+          "earnings_yield_pct": 2.3419,
+          "inflation_pct": 2.3,
+          "variance_addback_pct": 1.4217
+        },
+        "rationale": "2.34% real earnings yield (aggregate earnings yield from WRDS 2025-02) + 2.3% expected inflation + 1.42% variance add-back.",
+        "unavailable_reason": null
+      },
+      {
+        "method": "survey_consensus",
+        "expected_return_pct": null,
+        "confidence": 0.0,
+        "components": {},
+        "rationale": "Unavailable: no public consensus forecast for this asset; the judge may use the macro agent's view instead (the paper's alternative)",
+        "unavailable_reason": "no public consensus forecast for this asset; the judge may use the macro agent's view instead (the paper's alternative)"
+      },
+      {
+        "method": "yield_building_block",
+        "expected_return_pct": null,
+        "confidence": 0.0,
+        "components": {},
+        "rationale": "Unavailable: not applicable to equity",
+        "unavailable_reason": "not applicable to equity"
+      },
+      {
+        "method": "auto_blend",
+        "expected_return_pct": 9.8216,
+        "confidence": 0.4198,
+        "components": {
+          "weight:historical_erp": 0.2415,
+          "weight:regime_adjusted": 0.1932,
+          "weight:bl_equilibrium": 0.1932,
+          "weight:inverse_gordon": 0.2029,
+          "weight:implied_erp_cape": 0.1691
+        },
+        "rationale": "Confidence-weighted average of 5 methods: historical_erp 24%, regime_adjusted 19%, bl_equilibrium 19%, inverse_gordon 20%, implied_erp_cape 17%.",
+        "unavailable_reason": null
+      }
+    ]
+  }
+}

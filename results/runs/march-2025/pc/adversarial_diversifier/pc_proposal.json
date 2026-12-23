@@ -1,0 +1,189 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "pc_proposal",
+    "agent": "pc-adversarial-diversifier",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:18:30.894367Z",
+    "produced_by": "hybrid",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261219T171314Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261203T213443Z",
+        "sha256": "84dfadb501ea9d84239aaba73b2d181748da7e3177f4b279583e4af32a664c06"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 1057,
+        "output_tokens": 1561,
+        "cache_read_tokens": 7801,
+        "cost_usd": 0.0192842,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": null
+  },
+  "body": {
+    "agent_id": "adversarial_diversifier",
+    "method": "Adversarial diversifier",
+    "category": "non_traditional",
+    "weights": {
+      "us_small_cap": 0.7509512754747196,
+      "us_value": 0.24904872452528035
+    },
+    "expected_return_pct": 9.744790719395562,
+    "expected_volatility_pct": 19.39015903656175,
+    "sharpe_ratio": 0.30710375856986577,
+    "effective_n": 1.752928199598144,
+    "ex_ante_tracking_error_pct": 12.003548838611191,
+    "ips_compliance": {
+      "compliant": false,
+      "violations": [
+        {
+          "rule": "objectives.volatility",
+          "severity": "hard",
+          "message": "expected volatility 19.39% outside the 8.0-12.0% band",
+          "observed": 19.39015903656175,
+          "limit": 12.0,
+          "entity": null
+        },
+        {
+          "rule": "active_risk.tracking_error",
+          "severity": "hard",
+          "message": "ex-ante tracking error 12.00% exceeds the 6.0% budget vs. 60/40 equity-bond benchmark",
+          "observed": 12.003548838611191,
+          "limit": 6.0,
+          "entity": null
+        }
+      ],
+      "not_evaluated": [
+        "objectives.max_drawdown"
+      ]
+    },
+    "rationale": "This portfolio is not a recommendation to hold; it is a probe. The adversarial diversifier maximises tracking variance to the centroid of every other proposal, subject to a Sharpe floor of 75% of the unconstrained maximum. In a late-cycle regime, where covariance-driven methods (risk parity, HRP, inverse variance and similar) are likely to dominate the vote, most proposals will cluster in the same defensive, bond-heavy, low-volatility region. This portfolio sits at the opposite end of that cluster: a concentrated pure-equity position in the US size and value factor sleeves. What it surfaces is the direction the ensemble is leaning away from. If the CIO's blend of the other methods is heavily underweight domestic cyclical equity risk, this portfolio shows where the return-forecast-driven upside the consensus gives up actually sits, and what it costs in volatility and tracking error to chase it.\n\nThe statistics should be read as a map of the Sharpe floor, not as a quality score. Return is 9.74% at 19.39% volatility, for a Sharpe of 0.31. The floor is what forces a return-seeking solution here. Because the objective rewards distance rather than efficiency, it lands at a near-vertex with only 1.8 effective assets. That concentration is the optimiser behaving as designed on a convex objective over the simplex, not evidence that two equity sleeves are the best assets. The two holdings are also highly correlated, so the covariance matrix gives little diversification between them.\n\nThe portfolio breaches the IPS on both hard limits: volatility is 19.39% against the 8-12% band, and tracking error is 12.00% against the 6% budget. The IPS is ratified. The band binds on the CIO's recommendation, not on candidates, so I do not argue that this passes. The case is for what a small, bounded sleeve of it could add to a compliant ensemble: a source of equity-factor and return-forecast exposure that the covariance-based majority omits, which lets the CIO test how much return the ensemble forgoes for its volatility reduction. Because the CIO's blend is itself held to the IPS, the breach shrinks with the weight given to this portfolio. A modest allocation would still move the blend's expected return and tracking error measurably, and the CIO can see this price before choosing.\n\nThe method inherits the judged CMAs and every error in them. A 75%-of-max-Sharpe floor is anchored to a maximum-Sharpe portfolio built on those same forecasts, so an overstated small-cap or value CMA lifts both the floor and this portfolio's reported 9.74%. That return should be treated as conditional on the CMAs, not as an observation.",
+    "revision_of": null,
+    "notes": "Tracking error to the centroid of the other 14 proposals: 13.68%. Key assumption: The judged CMAs are reliable enough that the Sharpe floor (75% of the maximum-Sharpe portfolio) is a meaningful efficiency constraint, so a portfolio far from the consensus that still clears it is a plausible alternative rather than a bet on forecast noise. Main weakness: It is a two-asset, 1.8-effective-asset portfolio at 19.4% volatility and 12% tracking error, breaching both hard IPS limits. Its distance from the centroid comes from concentrating in two highly correlated US equity sleeves, so it adds the risk of one large equity-factor bet as much as new diversification information. Its 9.74% return depends entirely on the small-cap and value CMAs, with no estimation-error protection, and its Sharpe of 0.31 is poor in absolute terms, resting only on the floor being set relative to a possibly inflated maximum. Preferred when: Not as a standalone holding. It is most useful when the other proposals are tightly clustered in defensive, low-volatility, covariance-driven allocations, as a late-cycle vote tends to produce. In that situation it works as a stress test and a small, bounded satellite in the CIO's ensemble, valuable if the CMAs on US small-cap and value equity are credible and the investor accepts that the ensemble's return gives up the equity premium for lower risk. It adds the most when the CIO wants to see what the consensus is giving up. Invalidated if: The portfolio is the wrong choice if the small-cap and value CMAs are overstated or the regime turns into a drawdown in cyclical equities, since the portfolio has no defensive assets and equity sleeves would fall together. It is also wrong if the other proposals are not actually clustered, in which case the centroid is unremarkable and the distance shows only the optimiser reaching a vertex. If the CIO's compliant ensemble already holds meaningful US equity-factor exposure, this portfolio adds no new information and only its breaches remain.",
+    "tuning": null
+  }
+}

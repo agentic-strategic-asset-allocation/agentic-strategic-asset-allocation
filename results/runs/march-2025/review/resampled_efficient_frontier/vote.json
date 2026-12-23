@@ -1,0 +1,159 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "vote",
+    "agent": "vote-resampled-efficient-frontier",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:25:05.816015Z",
+    "produced_by": "llm",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261219T171314Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261203T213443Z",
+        "sha256": "84dfadb501ea9d84239aaba73b2d181748da7e3177f4b279583e4af32a664c06"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 330,
+        "output_tokens": 1872,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0487975,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": null
+  },
+  "body": {
+    "voter_agent_id": "resampled_efficient_frontier",
+    "top_five": [
+      "risk_parity",
+      "tail_risk_parity",
+      "cvar_minimization",
+      "inverse_variance",
+      "inverse_volatility"
+    ],
+    "bottom_flag": "adversarial_diversifier",
+    "rationale": "IPS status: ratified. I ranked on covariance-based construction and IPS compliance in a late-cycle regime, as the paper's agents did. Of the 14 other candidates, only risk_parity, tail_risk_parity, cvar_minimization, inverse_variance and inverse_volatility show no hard breaches including the backtest drawdown. 1) risk_parity: ERC uses covariance only, so CMA error does not reach the weights. It is broad (eff. N 14.7), has a -21.8% drawdown and a CRO score of 0.48. The reviewer's critique that ERC implies equal Sharpe ratios and holds heavy duration is fair, but it is a modest flaw. 2) tail_risk_parity: it is compliant, diversified (14.4) and has a -20.9% drawdown. It brings a downside-aware view from a different family. The 1993+ bond-bull sample caveat applies, but it is not fatal. 3) cvar_minimization: it is compliant, with the best backtest Sharpe (0.73) and a -18.7% drawdown. It is concentrated (eff. N 3.8) and its return constraint is a hidden return input, which keeps it third. 4) inverse_variance: it is compliant, with a clean arithmetic audit from the intra-category reviewer. 5) inverse_volatility: it is compliant and diversified, with Sharpe 0.28. Its drawdown of -23.8% is close to the limit, and the reviews found two loose claims in the write-up. Ranks 1 to 5 span the risk_structured, non_traditional and heuristic families. Risk_parity beats inverse_volatility because it accounts for correlations, so it handles the shared equity and credit factor that inverse volatility ignores. It also has a lower drawdown, a lower CRO score and a higher Sharpe. I left max_sharpe and black_litterman out despite their better Sharpe ratios, because both breach the drawdown limit and rely on CMAs that late-cycle conditions make unreliable. Max_sharpe's 41.8% single-sleeve corner solution is also fragile. Bottom flag: adversarial_diversifier. It has three hard breaches (volatility 19.4%, drawdown -53.1%, tracking error 12%), only two correlated US equity sleeves (eff. N 1.8), and a CRO score of 0.94. Its weights depend on the other proposals' centroid, so it is not a stable standalone view. I am not flagging it for being orthogonal. I am flagging it because the CIO could not build from it without overriding the policy limits."
+  }
+}

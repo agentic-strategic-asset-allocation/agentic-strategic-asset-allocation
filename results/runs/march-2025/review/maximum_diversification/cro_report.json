@@ -1,0 +1,204 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "cro_report",
+    "agent": "cro",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:20:18.666091Z",
+    "produced_by": "hybrid",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261219T171314Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261203T213443Z",
+        "sha256": "84dfadb501ea9d84239aaba73b2d181748da7e3177f4b279583e4af32a664c06"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 2532,
+        "output_tokens": 1857,
+        "cache_read_tokens": 4113,
+        "cost_usd": 0.0244566,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": null
+  },
+  "body": {
+    "portfolio_agent_id": "maximum_diversification",
+    "method": "Maximum diversification",
+    "category": "risk_structured",
+    "ex_ante_volatility_pct": 9.024855330803145,
+    "backtest_volatility_pct": 8.971126896303705,
+    "var_95_pct": 3.333536242001409,
+    "cvar_95_pct": 4.922556974897133,
+    "max_drawdown_pct": -20.925256699702544,
+    "backtest_sharpe": 0.4629540922036967,
+    "ex_ante_tracking_error_pct": 7.415557870337897,
+    "backtest_months": 381,
+    "effective_n": 4.142279779876986,
+    "concentration_hhi": 0.28394057906368436,
+    "factor_tilts": {
+      "active_cash": 0.0,
+      "active_equity": -0.46421160731498795,
+      "active_fixed_income": 0.008579202426080679,
+      "active_real_assets": 0.4556324048889072,
+      "benchmark_beta": 0.5094972042617936
+    },
+    "ips_compliance": {
+      "compliant": false,
+      "violations": [
+        {
+          "rule": "active_risk.tracking_error",
+          "severity": "hard",
+          "message": "ex-ante tracking error 7.42% exceeds the 6.0% budget vs. 60/40 equity-bond benchmark",
+          "observed": 7.415557870337897,
+          "limit": 6.0,
+          "entity": null
+        }
+      ],
+      "not_evaluated": []
+    },
+    "risk_score": 0.5601459840777712,
+    "risk_score_components": {
+      "volatility": 0.25621383270078635,
+      "concentration": 0.2418194366556658,
+      "drawdown": 0.8370102679881017,
+      "tail": 0.5850423451477329,
+      "tracking_error": 1.0
+    },
+    "judgment": {
+      "key_risks": [
+        "Long Treasuries at 39.2% is the largest single position. It carries duration risk the method has no return view on, and it is a bet on the stock-bond correlation staying low. A 1970s-style or 2022-style inflation/rate shock would hit it and equities together.",
+        "Commodities at 31.3% add a second large position with a commodity-cycle drawdown. With gold at 14.3%, real assets are about 46% of the portfolio, so the result depends on one inflation/real-rate theme.",
+        "Almost no benchmark-sleeve exposure: equity is -46.4% active and intermediate Treasuries are -28.3%. The portfolio behaves like a different asset mix than the 60/40 and can lag badly when equities rally and long bonds and commodities do not (benchmark beta 0.51).",
+        "The weights rest on a handful of pairwise correlations (long Treasuries, commodities, gold and small-cap) staying low. If those correlations rise together in a rate-driven sell-off, the diversification benefit and the risk estimate shrink at the same time.",
+        "The ex-ante tracking error of 7.42% is the component that maxes out the score. It is the most certain risk here, because it comes from the portfolio's structure and not from the covariance estimate."
+      ],
+      "concentration_assessment": "The concentration is the method working, not failing. Maximum diversification overweights assets that are volatile but weakly correlated with the rest, and it zeros out the highly correlated equity block, so a low effective N (4.1 across six names) is expected. The covariance matrix is not near-singular here. The weights are a coherent low-correlation cluster of long Treasuries, commodities and gold, not an optimiser artifact. The working method does not make the concentration safe. About 70% sits in two assets, and cash and short Treasuries were excluded by design, so the diversification is among a few return drivers and is only as stable as those correlations. The effective N overstates breadth if long Treasuries and commodities fall together in an inflation shock.",
+      "tail_risk_assessment": "The backtest tail is moderate: 3.33% monthly VaR with CVaR about 1.6 points deeper, and a -20.93% maximum drawdown that sits inside the -25% limit but uses most of the room (drawdown component 0.84). The tail is probably understated. The panel starts in 1993, so it holds 2000, 2008 and 2020 but not the 1970s. Long Treasuries lost heavily in real terms in that decade, and commodities and gold had their biggest booms and busts then. Long Treasuries and commodities are about 70% of the portfolio, so the weight on the asset classes with the most understated history is large. The 2022 episode is the closest test of this mix and is in the sample. The history is too short for a lasting stock-bond correlation regime change, which is the scenario that would hurt this portfolio most, and the -20.93% figure should be read as a floor on the plausible drawdown, not an expectation.",
+      "ips_assessment": "The one violation is the hard tracking-error breach: 7.42% ex-ante against a 6.0% budget under the ratified IPS. It follows from the portfolio's structure, since it holds little of the benchmark's equity and core-bond sleeves and large long-Treasury, gold and commodity positions the 60/40 does not. It is not a covariance-estimate problem, and no rebalancing within this method's weights would remove it. For this candidate it means the portfolio cannot be the final recommendation alone without a benchmark-near blend, and it contributes a return stream that differs from the benchmark's. Volatility (9.02%) is inside the 8-12% band and the backtest drawdown (-20.93%) is inside the -25% limit, so the breach is isolated, but the drawdown margin is thin relative to the understated-tail concern. The IPS is ratified, so the 6.0% limit is the governing standard and not a draft.",
+      "commentary": "The risk that binds is the active exposure to the benchmark, and underneath it the combined long-Treasury and commodity position. Volatility is not the problem: 9.02% sits comfortably in the band and the ex-ante and backtest figures (9.02% vs 8.97%) agree closely. The agreement says the shrunk covariance matrix describes the realised 1993-2025 path well, so either number is fine for volatility and I would trust them both. That is a statement about the sample, not about the future. The matrix is fitted to a period in which long Treasuries diversified equities, and the portfolio is built on that relationship.\n\nThe number I trust less is the drawdown. A -20.93% maximum drawdown is respectable for this volatility, but it comes from a window that excludes 1970s inflation, when long Treasuries and the real-asset mix would have behaved differently. For a portfolio with 39% in long Treasuries and 31% in commodities, I would treat the realised drawdown as optimistic. In a late-cycle regime with uncertain rates, the plausible adverse case is a positive stock-bond correlation with rising yields and weaker commodities, which the portfolio has little to offset.\n\nThe composite risk score of 0.56 is driven by tracking error (1.00) and drawdown (0.84), and it is lowest on volatility and concentration. I think the score is fair on the first two and somewhat understates the concentration risk. The concentration component (0.24) is scaled by the Herfindahl index, which does not capture that two assets carry about 70% of the weight and share a rate and inflation sensitivity. That is a reason to read the score as a floor. The proposer's own case is candid about these weaknesses, and I agree with its description of the breach as structural."
+    }
+  }
+}

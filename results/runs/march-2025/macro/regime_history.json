@@ -1,0 +1,3287 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "regime_history",
+    "agent": "macro",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:14:17.313757Z",
+    "produced_by": "script",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      }
+    },
+    "inputs": [],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [],
+    "report_path": null,
+    "seed": null
+  },
+  "body": {
+    "months": [
+      {
+        "date": "1995-01-31",
+        "regime": "expansion",
+        "confidence": 0.27946829199227574,
+        "growth": 0.24509526407000157,
+        "inflation": 0.48746240349916725,
+        "monetary_policy": -0.12567067982725363,
+        "financial_conditions": 0.4709615093368643
+      },
+      {
+        "date": "1995-02-28",
+        "regime": "late_cycle",
+        "confidence": 0.2164292940482018,
+        "growth": -0.015009246624486815,
+        "inflation": 0.48943158137551673,
+        "monetary_policy": -0.13194016127108404,
+        "financial_conditions": 0.44038658991647994
+      },
+      {
+        "date": "1995-03-31",
+        "regime": "late_cycle",
+        "confidence": 0.26522224851649756,
+        "growth": -0.017994140766154455,
+        "inflation": 0.4981527990763626,
+        "monetary_policy": -0.10932472804145353,
+        "financial_conditions": 0.410281431289129
+      },
+      {
+        "date": "1995-04-30",
+        "regime": "late_cycle",
+        "confidence": 0.24101358992391247,
+        "growth": -0.13874721090924938,
+        "inflation": 0.47237674350294745,
+        "monetary_policy": -0.08364473686166371,
+        "financial_conditions": 0.44704229395656947
+      },
+      {
+        "date": "1995-05-31",
+        "regime": "late_cycle",
+        "confidence": 0.2937031617359669,
+        "growth": -0.11647546817067918,
+        "inflation": 0.4823031411983705,
+        "monetary_policy": -0.10454137738584475,
+        "financial_conditions": 0.3764780898246431
+      },
+      {
+        "date": "1995-06-30",
+        "regime": "expansion",
+        "confidence": 0.2880344122582312,
+        "growth": 0.04698617304769086,
+        "inflation": 0.5003517454401439,
+        "monetary_policy": -0.07093109469143513,
+        "financial_conditions": 0.3762897164799106
+      },
+      {
+        "date": "1995-07-31",
+        "regime": "late_cycle",
+        "confidence": 0.2275677366217388,
+        "growth": -0.1715689818690803,
+        "inflation": 0.508321757754986,
+        "monetary_policy": -0.04421024458605017,
+        "financial_conditions": 0.32897345133657585
+      },
+      {
+        "date": "1995-08-31",
+        "regime": "expansion",
+        "confidence": 0.35457326561519276,
+        "growth": 0.084243051619805,
+        "inflation": 0.5037534981729904,
+        "monetary_policy": -0.08596613972006525,
+        "financial_conditions": 0.37857999715339363
+      },
+      {
+        "date": "1995-09-30",
+        "regime": "late_cycle",
+        "confidence": 0.27345371467148444,
+        "growth": -0.044237457606180426,
+        "inflation": 0.5063252607734622,
+        "monetary_policy": -0.10989160386272806,
+        "financial_conditions": 0.3506946938093817
+      },
+      {
+        "date": "1995-10-31",
+        "regime": "late_cycle",
+        "confidence": 0.28758287218751055,
+        "growth": -0.18314887623785758,
+        "inflation": 0.4902454613770909,
+        "monetary_policy": -0.11333098283316266,
+        "financial_conditions": 0.3247488455829913
+      },
+      {
+        "date": "1995-11-30",
+        "regime": "late_cycle",
+        "confidence": 0.21756780374406573,
+        "growth": -0.15579204444275604,
+        "inflation": 0.5050199168072609,
+        "monetary_policy": -0.16950390268430884,
+        "financial_conditions": 0.4208573678347484
+      },
+      {
+        "date": "1995-12-31",
+        "regime": "late_cycle",
+        "confidence": 0.24834092150205642,
+        "growth": -0.14150575617982414,
+        "inflation": 0.49974753515729,
+        "monetary_policy": -0.10564756070133469,
+        "financial_conditions": 0.12955763139529763
+      },
+      {
+        "date": "1996-01-31",
+        "regime": "late_cycle",
+        "confidence": 0.1980471371538095,
+        "growth": -0.3487066510335322,
+        "inflation": 0.4971971174375626,
+        "monetary_policy": -0.06956304686495535,
+        "financial_conditions": 0.36259238444768777
+      },
+      {
+        "date": "1996-02-29",
+        "regime": "expansion",
+        "confidence": 0.2552125760548788,
+        "growth": 0.17882151924375142,
+        "inflation": 0.5009935071641486,
+        "monetary_policy": -0.04194832954381532,
+        "financial_conditions": 0.297076256208625
+      },
+      {
+        "date": "1996-03-31",
+        "regime": "late_cycle",
+        "confidence": 0.275229720475695,
+        "growth": -0.03824064461770013,
+        "inflation": 0.49299493520380766,
+        "monetary_policy": -0.045555365579488034,
+        "financial_conditions": 0.007973398192031073
+      },
+      {
+        "date": "1996-04-30",
+        "regime": "expansion",
+        "confidence": 0.3475817583071193,
+        "growth": 0.07285671896987835,
+        "inflation": 0.4981160189237282,
+        "monetary_policy": -0.02440696453383325,
+        "financial_conditions": 0.18904127594836065
+      },
+      {
+        "date": "1996-05-31",
+        "regime": "expansion",
+        "confidence": 0.35777429778956676,
+        "growth": 0.15280486131533483,
+        "inflation": 0.48816143243914,
+        "monetary_policy": -0.03084490216820313,
+        "financial_conditions": 0.29104693412256094
+      },
+      {
+        "date": "1996-06-30",
+        "regime": "expansion",
+        "confidence": 0.44251828169691776,
+        "growth": 0.08829121093235202,
+        "inflation": 0.48847805147912354,
+        "monetary_policy": -0.03615185469692797,
+        "financial_conditions": 0.17472295893911663
+      },
+      {
+        "date": "1996-07-31",
+        "regime": "expansion",
+        "confidence": 0.35397286750735596,
+        "growth": 0.0519640218884619,
+        "inflation": 0.4818406309221254,
+        "monetary_policy": -0.12307467236805544,
+        "financial_conditions": 0.06527431923619323
+      },
+      {
+        "date": "1996-08-31",
+        "regime": "late_cycle",
+        "confidence": 0.26228794040127923,
+        "growth": 0.027860733144468915,
+        "inflation": 0.49165130041289884,
+        "monetary_policy": -0.021754527326359085,
+        "financial_conditions": 0.3113366797939705
+      },
+      {
+        "date": "1996-09-30",
+        "regime": "expansion",
+        "confidence": 0.36125887833421266,
+        "growth": 0.07803066538767701,
+        "inflation": 0.46600906149551674,
+        "monetary_policy": -0.024117879967576625,
+        "financial_conditions": 0.11936473617915841
+      },
+      {
+        "date": "1996-10-31",
+        "regime": "expansion",
+        "confidence": 0.44384484621710035,
+        "growth": 0.11323405775475862,
+        "inflation": 0.4698085167631681,
+        "monetary_policy": -0.033413096431119844,
+        "financial_conditions": 0.16154977834367656
+      },
+      {
+        "date": "1996-11-30",
+        "regime": "expansion",
+        "confidence": 0.3366653093748018,
+        "growth": 0.16463023375441982,
+        "inflation": 0.4537060959945335,
+        "monetary_policy": -0.05470267863472388,
+        "financial_conditions": 0.22756357872946756
+      },
+      {
+        "date": "1996-12-31",
+        "regime": "expansion",
+        "confidence": 0.3075297554213804,
+        "growth": 0.025293077318389166,
+        "inflation": 0.454437676018731,
+        "monetary_policy": -0.055022845390867416,
+        "financial_conditions": 0.02907022296827126
+      },
+      {
+        "date": "1997-01-31",
+        "regime": "expansion",
+        "confidence": 0.381634780383375,
+        "growth": 0.1460461978271789,
+        "inflation": 0.4651487870877629,
+        "monetary_policy": 0.004492525482429538,
+        "financial_conditions": 0.17527765529991318
+      },
+      {
+        "date": "1997-02-28",
+        "regime": "expansion",
+        "confidence": 0.39451395878420065,
+        "growth": 0.26080211524767216,
+        "inflation": 0.4580090957798822,
+        "monetary_policy": -0.022356760069936015,
+        "financial_conditions": 0.2500853152042293
+      },
+      {
+        "date": "1997-03-31",
+        "regime": "expansion",
+        "confidence": 0.2864689036417943,
+        "growth": 0.18608748888390006,
+        "inflation": 0.47080382980900354,
+        "monetary_policy": -0.07187640739985016,
+        "financial_conditions": 0.24152290978168983
+      },
+      {
+        "date": "1997-04-30",
+        "regime": "expansion",
+        "confidence": 0.4264946515752033,
+        "growth": 0.08089943839072132,
+        "inflation": 0.46629561575490347,
+        "monetary_policy": -0.06755955092067054,
+        "financial_conditions": 0.1435658750969025
+      },
+      {
+        "date": "1997-05-31",
+        "regime": "expansion",
+        "confidence": 0.4406669197959916,
+        "growth": 0.08624696438542596,
+        "inflation": 0.482876812291843,
+        "monetary_policy": -0.021118682064425357,
+        "financial_conditions": 0.154083074105648
+      },
+      {
+        "date": "1997-06-30",
+        "regime": "expansion",
+        "confidence": 0.44375592429264743,
+        "growth": 0.10609746499708529,
+        "inflation": 0.4799948431987088,
+        "monetary_policy": -0.10656081818710615,
+        "financial_conditions": 0.019737763948719057
+      },
+      {
+        "date": "1997-07-31",
+        "regime": "expansion",
+        "confidence": 0.28463863205967677,
+        "growth": 0.21911340235398424,
+        "inflation": 0.4906805704649742,
+        "monetary_policy": -0.13719952958541312,
+        "financial_conditions": 0.1687446669491375
+      },
+      {
+        "date": "1997-08-31",
+        "regime": "late_cycle",
+        "confidence": 0.23172086625078336,
+        "growth": 0.012532307985119968,
+        "inflation": 0.49659262037798235,
+        "monetary_policy": -0.07400733324238588,
+        "financial_conditions": 0.09266164120942774
+      },
+      {
+        "date": "1997-09-30",
+        "regime": "expansion",
+        "confidence": 0.3798268072116591,
+        "growth": 0.29709716633636224,
+        "inflation": 0.5018030279518289,
+        "monetary_policy": -0.062004610674488925,
+        "financial_conditions": 0.005472535648798754
+      },
+      {
+        "date": "1997-10-31",
+        "regime": "expansion",
+        "confidence": 0.2360258775347349,
+        "growth": 0.19197519887875605,
+        "inflation": 0.5075550949807177,
+        "monetary_policy": -0.12132889226520145,
+        "financial_conditions": -0.2080120641488179
+      },
+      {
+        "date": "1997-11-30",
+        "regime": "expansion",
+        "confidence": 0.2829469023188698,
+        "growth": 0.22458314108473218,
+        "inflation": 0.5209169559431207,
+        "monetary_policy": -0.14374454738916878,
+        "financial_conditions": -0.017825980366798985
+      },
+      {
+        "date": "1997-12-31",
+        "regime": "expansion",
+        "confidence": 0.3203711326763763,
+        "growth": 0.15464447054998312,
+        "inflation": 0.5222023239252735,
+        "monetary_policy": -0.18264354786361572,
+        "financial_conditions": -0.06491299765080955
+      },
+      {
+        "date": "1998-01-31",
+        "regime": "expansion",
+        "confidence": 0.35095910013439624,
+        "growth": 0.1447707196937602,
+        "inflation": 0.5258849077214042,
+        "monetary_policy": -0.16074518300212357,
+        "financial_conditions": 0.09519768377522027
+      },
+      {
+        "date": "1998-02-28",
+        "regime": "expansion",
+        "confidence": 0.4001864855199054,
+        "growth": 0.08228137787540142,
+        "inflation": 0.5364986329600853,
+        "monetary_policy": -0.18367781826264257,
+        "financial_conditions": 0.27213649816300883
+      },
+      {
+        "date": "1998-03-31",
+        "regime": "late_cycle",
+        "confidence": 0.2087560745949264,
+        "growth": -0.009606001643629233,
+        "inflation": 0.5400893428109531,
+        "monetary_policy": -0.1847318732911727,
+        "financial_conditions": 0.11000441126882013
+      },
+      {
+        "date": "1998-04-30",
+        "regime": "expansion",
+        "confidence": 0.21413719710971507,
+        "growth": 0.1903490817277195,
+        "inflation": 0.541265181648626,
+        "monetary_policy": -0.16418579287193547,
+        "financial_conditions": 0.09328927180140933
+      },
+      {
+        "date": "1998-05-31",
+        "regime": "expansion",
+        "confidence": 0.3693946923934204,
+        "growth": 0.26638472185382017,
+        "inflation": 0.5226110764037564,
+        "monetary_policy": -0.1770239444532466,
+        "financial_conditions": 0.06776702083341726
+      },
+      {
+        "date": "1998-06-30",
+        "regime": "late_cycle",
+        "confidence": 0.1905493300296873,
+        "growth": -0.00282624577762822,
+        "inflation": 0.5332119849219227,
+        "monetary_policy": -0.2534870255061369,
+        "financial_conditions": 0.09954531199516346
+      },
+      {
+        "date": "1998-07-31",
+        "regime": "late_cycle",
+        "confidence": 0.3589035761234735,
+        "growth": -0.08386469402986303,
+        "inflation": 0.5157836987330746,
+        "monetary_policy": -0.21661812135233524,
+        "financial_conditions": -0.044316413657541395
+      },
+      {
+        "date": "1998-08-31",
+        "regime": "expansion",
+        "confidence": 0.1707834137910925,
+        "growth": 0.203967668036027,
+        "inflation": 0.497032798080234,
+        "monetary_policy": -0.1859506107886603,
+        "financial_conditions": -0.39297498377184126
+      },
+      {
+        "date": "1998-09-30",
+        "regime": "late_cycle",
+        "confidence": 0.19393688386364397,
+        "growth": -0.023851029399338336,
+        "inflation": 0.5220555173911395,
+        "monetary_policy": -0.15697599936185141,
+        "financial_conditions": -0.5328154292482329
+      },
+      {
+        "date": "1998-10-31",
+        "regime": "expansion",
+        "confidence": 0.33003281052911076,
+        "growth": 0.1031986883395138,
+        "inflation": 0.5208155622498074,
+        "monetary_policy": -0.05329012646996299,
+        "financial_conditions": -0.4927225747568433
+      },
+      {
+        "date": "1998-11-30",
+        "regime": "late_cycle",
+        "confidence": 0.31416014358319055,
+        "growth": 0.07529092863711742,
+        "inflation": 0.5138706935933758,
+        "monetary_policy": -0.1291147352068047,
+        "financial_conditions": -0.2868204806001869
+      },
+      {
+        "date": "1998-12-31",
+        "regime": "expansion",
+        "confidence": 0.23960875346503743,
+        "growth": 0.16427847152325312,
+        "inflation": 0.494066586723174,
+        "monetary_policy": -0.11637422562134862,
+        "financial_conditions": -0.33595980814388365
+      },
+      {
+        "date": "1999-01-31",
+        "regime": "expansion",
+        "confidence": 0.36265029642935287,
+        "growth": 0.07458647847004182,
+        "inflation": 0.4897133827844014,
+        "monetary_policy": -0.14087690997104224,
+        "financial_conditions": -0.3583380005512032
+      },
+      {
+        "date": "1999-02-28",
+        "regime": "expansion",
+        "confidence": 0.40273184375581533,
+        "growth": 0.2925302075987279,
+        "inflation": 0.5008114740005639,
+        "monetary_policy": -0.1566516016018437,
+        "financial_conditions": -0.23963160984296278
+      },
+      {
+        "date": "1999-03-31",
+        "regime": "expansion",
+        "confidence": 0.3505024854353277,
+        "growth": 0.062365308625644364,
+        "inflation": 0.49830230606851733,
+        "monetary_policy": -0.1612938809333142,
+        "financial_conditions": -0.21728188841218546
+      },
+      {
+        "date": "1999-04-30",
+        "regime": "expansion",
+        "confidence": 0.29407632304276193,
+        "growth": 0.16916134322811074,
+        "inflation": 0.4633235171225615,
+        "monetary_policy": -0.16982843804085987,
+        "financial_conditions": -0.1434667087999869
+      },
+      {
+        "date": "1999-05-31",
+        "regime": "expansion",
+        "confidence": 0.2321522469958618,
+        "growth": 0.19373925078119852,
+        "inflation": 0.46991154305164784,
+        "monetary_policy": -0.14006365850918154,
+        "financial_conditions": -0.24574685776057137
+      },
+      {
+        "date": "1999-06-30",
+        "regime": "expansion",
+        "confidence": 0.3655783993431394,
+        "growth": 0.13738366469255547,
+        "inflation": 0.46655259719403436,
+        "monetary_policy": -0.14557350657602267,
+        "financial_conditions": -0.12384213326884035
+      },
+      {
+        "date": "1999-07-31",
+        "regime": "expansion",
+        "confidence": 0.37287034851694073,
+        "growth": 0.27413974051497497,
+        "inflation": 0.45513519640115535,
+        "monetary_policy": -0.1267353333031951,
+        "financial_conditions": -0.2501150581180769
+      },
+      {
+        "date": "1999-08-31",
+        "regime": "expansion",
+        "confidence": 0.24941572500251502,
+        "growth": 0.18692702174072026,
+        "inflation": 0.4599860910493259,
+        "monetary_policy": -0.1456254606910004,
+        "financial_conditions": -0.23248663416904977
+      },
+      {
+        "date": "1999-09-30",
+        "regime": "expansion",
+        "confidence": 0.4264656079795904,
+        "growth": 0.10187559356019654,
+        "inflation": 0.41749200776144324,
+        "monetary_policy": -0.14180437247368996,
+        "financial_conditions": -0.3299979391763737
+      },
+      {
+        "date": "1999-10-31",
+        "regime": "expansion",
+        "confidence": 0.5376751419597572,
+        "growth": 0.3535032697218197,
+        "inflation": 0.4136137044211568,
+        "monetary_policy": -0.16300129984257758,
+        "financial_conditions": -0.23106458368443855
+      },
+      {
+        "date": "1999-11-30",
+        "regime": "expansion",
+        "confidence": 0.33717628174788056,
+        "growth": 0.2490645581424717,
+        "inflation": 0.4058752287496931,
+        "monetary_policy": -0.17907689496572993,
+        "financial_conditions": -0.12726198399332364
+      },
+      {
+        "date": "1999-12-31",
+        "regime": "expansion",
+        "confidence": 0.5468804531940824,
+        "growth": 0.34796808129545,
+        "inflation": 0.405627950559352,
+        "monetary_policy": -0.10354454214747197,
+        "financial_conditions": -0.11254109751577414
+      },
+      {
+        "date": "2000-01-31",
+        "regime": "expansion",
+        "confidence": 0.26210678399943366,
+        "growth": 0.21000803426594067,
+        "inflation": 0.38099776755585635,
+        "monetary_policy": -0.22108264778584247,
+        "financial_conditions": -0.04210172989261638
+      },
+      {
+        "date": "2000-02-29",
+        "regime": "expansion",
+        "confidence": 0.3596953918012188,
+        "growth": 0.05679320949429705,
+        "inflation": 0.34257078398845164,
+        "monetary_policy": -0.2733783845026636,
+        "financial_conditions": -0.1459095201690973
+      },
+      {
+        "date": "2000-03-31",
+        "regime": "expansion",
+        "confidence": 0.5274340819825521,
+        "growth": 0.3559113605125186,
+        "inflation": 0.28345497384395557,
+        "monetary_policy": -0.38129978530991554,
+        "financial_conditions": -0.2787461688536948
+      },
+      {
+        "date": "2000-04-30",
+        "regime": "expansion",
+        "confidence": 0.2751744853329417,
+        "growth": 0.23464328237262613,
+        "inflation": 0.34876517568103754,
+        "monetary_policy": -0.34976235951282775,
+        "financial_conditions": -0.34227636752793655
+      },
+      {
+        "date": "2000-05-31",
+        "regime": "late_cycle",
+        "confidence": 0.18312809621382545,
+        "growth": 0.00046112504610977474,
+        "inflation": 0.3383606005146895,
+        "monetary_policy": -0.32843912119474533,
+        "financial_conditions": -0.3982511821095047
+      },
+      {
+        "date": "2000-06-30",
+        "regime": "late_cycle",
+        "confidence": 0.3322128479213393,
+        "growth": -0.046649897891912276,
+        "inflation": 0.2945336285238185,
+        "monetary_policy": -0.3428765733838333,
+        "financial_conditions": -0.2644420667304384
+      },
+      {
+        "date": "2000-07-31",
+        "regime": "late_cycle",
+        "confidence": 0.29126544983584984,
+        "growth": -0.024221895657959958,
+        "inflation": 0.30227237070008006,
+        "monetary_policy": -0.32520110683129777,
+        "financial_conditions": -0.17592797087955583
+      },
+      {
+        "date": "2000-08-31",
+        "regime": "late_cycle",
+        "confidence": 0.3461702265826771,
+        "growth": -0.24511964274773684,
+        "inflation": 0.31244164766930793,
+        "monetary_policy": -0.361758019420267,
+        "financial_conditions": -0.11389768871692986
+      },
+      {
+        "date": "2000-09-30",
+        "regime": "late_cycle",
+        "confidence": 0.2971378198605779,
+        "growth": 0.028550378356672047,
+        "inflation": 0.30681607588268833,
+        "monetary_policy": -0.3104112499903048,
+        "financial_conditions": -0.22090179521333808
+      },
+      {
+        "date": "2000-10-31",
+        "regime": "late_cycle",
+        "confidence": 0.28472958039447743,
+        "growth": -0.17567241058846406,
+        "inflation": 0.3036138426006554,
+        "monetary_policy": -0.30578938646971354,
+        "financial_conditions": -0.32746413521777523
+      },
+      {
+        "date": "2000-11-30",
+        "regime": "late_cycle",
+        "confidence": 0.341262370967113,
+        "growth": -0.20811105860691148,
+        "inflation": 0.29607171452167413,
+        "monetary_policy": -0.2885095919273562,
+        "financial_conditions": -0.46330414348232984
+      },
+      {
+        "date": "2000-12-31",
+        "regime": "late_cycle",
+        "confidence": 0.21619945269264332,
+        "growth": -0.29913667664191346,
+        "inflation": 0.30817569767527675,
+        "monetary_policy": -0.2181857251379049,
+        "financial_conditions": -0.4802026156586222
+      },
+      {
+        "date": "2001-01-31",
+        "regime": "recession",
+        "confidence": 0.24201638105915502,
+        "growth": -0.3747879093377919,
+        "inflation": 0.2766629935279398,
+        "monetary_policy": -0.05214427071411265,
+        "financial_conditions": -0.278031953089973
+      },
+      {
+        "date": "2001-02-28",
+        "regime": "recession",
+        "confidence": 0.28172167820637445,
+        "growth": -0.43374984163035873,
+        "inflation": 0.2784803768485233,
+        "monetary_policy": -0.06486209890026008,
+        "financial_conditions": -0.45696101841988185
+      },
+      {
+        "date": "2001-03-31",
+        "regime": "recession",
+        "confidence": 0.49779585187743475,
+        "growth": -0.5496624788302474,
+        "inflation": 0.3444634692258833,
+        "monetary_policy": 0.04479195774400792,
+        "financial_conditions": -0.45840985850090316
+      },
+      {
+        "date": "2001-04-30",
+        "regime": "recession",
+        "confidence": 0.49740554602385734,
+        "growth": -0.5500864717551582,
+        "inflation": 0.30001083643697957,
+        "monetary_policy": 0.20960372928142795,
+        "financial_conditions": -0.396523428216691
+      },
+      {
+        "date": "2001-05-31",
+        "regime": "recession",
+        "confidence": 0.4050926386909782,
+        "growth": -0.5011564145251634,
+        "inflation": 0.2791891485369806,
+        "monetary_policy": 0.29232929478053815,
+        "financial_conditions": -0.2649374011370615
+      },
+      {
+        "date": "2001-06-30",
+        "regime": "recession",
+        "confidence": 0.6256596648793382,
+        "growth": -0.6106346339107765,
+        "inflation": 0.2887980886425423,
+        "monetary_policy": 0.2563063367224115,
+        "financial_conditions": -0.18145727447166238
+      },
+      {
+        "date": "2001-07-31",
+        "regime": "recession",
+        "confidence": 0.43898210555347633,
+        "growth": -0.5184910906320284,
+        "inflation": 0.340997467663165,
+        "monetary_policy": 0.23795943317136445,
+        "financial_conditions": -0.2417798001844953
+      },
+      {
+        "date": "2001-08-31",
+        "regime": "recession",
+        "confidence": 0.5285355928864196,
+        "growth": -0.567276438992398,
+        "inflation": 0.3532618589706667,
+        "monetary_policy": 0.22094594927320146,
+        "financial_conditions": -0.3360950682868182
+      },
+      {
+        "date": "2001-09-30",
+        "regime": "recession",
+        "confidence": 0.7337906989351791,
+        "growth": -0.7599801352752721,
+        "inflation": 0.4542128539494179,
+        "monetary_policy": 0.4608067790123909,
+        "financial_conditions": -0.5133441847130823
+      },
+      {
+        "date": "2001-10-31",
+        "regime": "recovery",
+        "confidence": 0.30743513189937455,
+        "growth": -0.5124779467384237,
+        "inflation": 0.4730014913249667,
+        "monetary_policy": 0.5120836055908156,
+        "financial_conditions": -0.5094807663162928
+      },
+      {
+        "date": "2001-11-30",
+        "regime": "recession",
+        "confidence": 0.619255280673474,
+        "growth": -0.6975964886083232,
+        "inflation": 0.49087119280338587,
+        "monetary_policy": 0.5986561944679732,
+        "financial_conditions": -0.379191020790683
+      },
+      {
+        "date": "2001-12-31",
+        "regime": "recovery",
+        "confidence": 0.4541311458137878,
+        "growth": -0.6001097359262785,
+        "inflation": 0.5067642469110194,
+        "monetary_policy": 0.6318418988838725,
+        "financial_conditions": -0.33850028366607227
+      },
+      {
+        "date": "2002-01-31",
+        "regime": "recovery",
+        "confidence": 0.3497629007613609,
+        "growth": -0.5022897439240284,
+        "inflation": 0.5758639384405495,
+        "monetary_policy": 0.5733412528666256,
+        "financial_conditions": -0.22771071968411727
+      },
+      {
+        "date": "2002-02-28",
+        "regime": "recovery",
+        "confidence": 0.3432729861157063,
+        "growth": -0.4995688410480745,
+        "inflation": 0.5817998549503683,
+        "monetary_policy": 0.5379612858463795,
+        "financial_conditions": -0.28072873647940116
+      },
+      {
+        "date": "2002-03-31",
+        "regime": "recovery",
+        "confidence": 0.24725895375274964,
+        "growth": -0.44079421639534644,
+        "inflation": 0.5564989704498308,
+        "monetary_policy": 0.46963897422686185,
+        "financial_conditions": -0.1418713214577429
+      },
+      {
+        "date": "2002-04-30",
+        "regime": "recovery",
+        "confidence": 0.17675323593048986,
+        "growth": -0.3957154021821043,
+        "inflation": 0.5128488341402541,
+        "monetary_policy": 0.46299597824665256,
+        "financial_conditions": -0.2159127203938004
+      },
+      {
+        "date": "2002-05-31",
+        "regime": "recovery",
+        "confidence": 0.21727982903491266,
+        "growth": -0.3766661937787136,
+        "inflation": 0.5348917668514491,
+        "monetary_policy": 0.48907688446659736,
+        "financial_conditions": -0.1781789932836835
+      },
+      {
+        "date": "2002-06-30",
+        "regime": "recovery",
+        "confidence": 0.2043321488862596,
+        "growth": -0.2742884019132618,
+        "inflation": 0.5790828895262462,
+        "monetary_policy": 0.5219671803335506,
+        "financial_conditions": -0.3883067458306396
+      },
+      {
+        "date": "2002-07-31",
+        "regime": "recovery",
+        "confidence": 0.147968712824038,
+        "growth": -0.41351767120166527,
+        "inflation": 0.5688092274163341,
+        "monetary_policy": 0.5620652563428609,
+        "financial_conditions": -0.5112700737204386
+      },
+      {
+        "date": "2002-08-31",
+        "regime": "late_cycle",
+        "confidence": 0.14060256180656036,
+        "growth": -0.31053824103096817,
+        "inflation": 0.520696844708796,
+        "monetary_policy": 0.4946629181051201,
+        "financial_conditions": -0.49380014859028076
+      },
+      {
+        "date": "2002-09-30",
+        "regime": "late_cycle",
+        "confidence": 0.17222968140788883,
+        "growth": -0.31637526119013315,
+        "inflation": 0.44467939056468786,
+        "monetary_policy": 0.4980674263719777,
+        "financial_conditions": -0.5890844933075088
+      },
+      {
+        "date": "2002-10-31",
+        "regime": "late_cycle",
+        "confidence": 0.13852188012954017,
+        "growth": -0.34774604543585375,
+        "inflation": 0.4947916071567894,
+        "monetary_policy": 0.5636120257385315,
+        "financial_conditions": -0.5054855576812974
+      },
+      {
+        "date": "2002-11-30",
+        "regime": "late_cycle",
+        "confidence": 0.2711710114172044,
+        "growth": -0.20439075318970093,
+        "inflation": 0.4949225765871291,
+        "monetary_policy": 0.6026764725093291,
+        "financial_conditions": -0.38394715775182264
+      },
+      {
+        "date": "2002-12-31",
+        "regime": "recession",
+        "confidence": 0.1260365021266879,
+        "growth": -0.39664647758689736,
+        "inflation": 0.4555764935439423,
+        "monetary_policy": 0.5745427029219375,
+        "financial_conditions": -0.42263779468075424
+      },
+      {
+        "date": "2003-01-31",
+        "regime": "recovery",
+        "confidence": 0.1525979203918328,
+        "growth": -0.1468982217484281,
+        "inflation": 0.41738172406390545,
+        "monetary_policy": 0.539245310233733,
+        "financial_conditions": -0.40378358180138735
+      },
+      {
+        "date": "2003-02-28",
+        "regime": "recession",
+        "confidence": 0.16004698035144146,
+        "growth": -0.41199849877632827,
+        "inflation": 0.3752894718677115,
+        "monetary_policy": 0.4994881412019754,
+        "financial_conditions": -0.35498002535846485
+      },
+      {
+        "date": "2003-03-31",
+        "regime": "late_cycle",
+        "confidence": 0.17324688321671253,
+        "growth": -0.33740122293345687,
+        "inflation": 0.3677041059375827,
+        "monetary_policy": 0.4937622368357784,
+        "financial_conditions": -0.3097114632258348
+      },
+      {
+        "date": "2003-04-30",
+        "regime": "recession",
+        "confidence": 0.2610056885360187,
+        "growth": -0.4691293223530956,
+        "inflation": 0.5358587712569282,
+        "monetary_policy": 0.5012418192404554,
+        "financial_conditions": -0.04973009547236736
+      },
+      {
+        "date": "2003-05-31",
+        "regime": "late_cycle",
+        "confidence": 0.19888961003440314,
+        "growth": -0.2789446915177984,
+        "inflation": 0.5665731722371384,
+        "monetary_policy": 0.4578346184708132,
+        "financial_conditions": -0.055692957454728534
+      },
+      {
+        "date": "2003-06-30",
+        "regime": "late_cycle",
+        "confidence": 0.18622609090171807,
+        "growth": -0.30106253140613903,
+        "inflation": 0.5735756099537446,
+        "monetary_policy": 0.4770341304281878,
+        "financial_conditions": -0.05770047133814244
+      },
+      {
+        "date": "2003-07-31",
+        "regime": "late_cycle",
+        "confidence": 0.20234897396764281,
+        "growth": -0.29136887675576456,
+        "inflation": 0.5587554813256388,
+        "monetary_policy": 0.5721667104894934,
+        "financial_conditions": 0.0491431188352631
+      },
+      {
+        "date": "2003-08-31",
+        "regime": "late_cycle",
+        "confidence": 0.20234321644372807,
+        "growth": -0.3054034917997501,
+        "inflation": 0.5334172855028709,
+        "monetary_policy": 0.5238865793100626,
+        "financial_conditions": 0.0854470667645679
+      },
+      {
+        "date": "2003-09-30",
+        "regime": "recovery",
+        "confidence": 0.3079288052025492,
+        "growth": -0.08377901526385695,
+        "inflation": 0.5012201280573894,
+        "monetary_policy": 0.5065652132181874,
+        "financial_conditions": 0.007131102638064938
+      },
+      {
+        "date": "2003-10-31",
+        "regime": "recovery",
+        "confidence": 0.32114162263130325,
+        "growth": -0.10600815896367467,
+        "inflation": 0.5332215036317473,
+        "monetary_policy": 0.5136641158483444,
+        "financial_conditions": 0.22572893226833785
+      },
+      {
+        "date": "2003-11-30",
+        "regime": "recovery",
+        "confidence": 0.2501239720031714,
+        "growth": -0.00011957560354862277,
+        "inflation": 0.536320727342189,
+        "monetary_policy": 0.46996532539483665,
+        "financial_conditions": 0.24872624393610313
+      },
+      {
+        "date": "2003-12-31",
+        "regime": "recovery",
+        "confidence": 0.2902729412208319,
+        "growth": -0.021588613627343496,
+        "inflation": 0.5173964227134277,
+        "monetary_policy": 0.4865461141335916,
+        "financial_conditions": 0.19241703432840962
+      },
+      {
+        "date": "2004-01-31",
+        "regime": "recovery",
+        "confidence": 0.3518435176704044,
+        "growth": -0.051142020298549556,
+        "inflation": 0.4818575613936225,
+        "monetary_policy": 0.5080369695009306,
+        "financial_conditions": 0.2986483159639355
+      },
+      {
+        "date": "2004-02-29",
+        "regime": "expansion",
+        "confidence": 0.3735457028803586,
+        "growth": 0.11990999822047468,
+        "inflation": 0.5098494049415278,
+        "monetary_policy": 0.5139146779339406,
+        "financial_conditions": 0.34877424493613557
+      },
+      {
+        "date": "2004-03-31",
+        "regime": "expansion",
+        "confidence": 0.4791403198826387,
+        "growth": 0.28611169145687315,
+        "inflation": 0.47731537125804907,
+        "monetary_policy": 0.45622549760098857,
+        "financial_conditions": 0.26046896563856475
+      },
+      {
+        "date": "2004-04-30",
+        "regime": "expansion",
+        "confidence": 0.4513236897402506,
+        "growth": 0.12019318363094252,
+        "inflation": 0.36490766455022894,
+        "monetary_policy": 0.4843369412955257,
+        "financial_conditions": 0.304481359293458
+      },
+      {
+        "date": "2004-05-31",
+        "regime": "expansion",
+        "confidence": 0.6053457606969294,
+        "growth": 0.3408512695088212,
+        "inflation": 0.2774751568410698,
+        "monetary_policy": 0.4743565606379415,
+        "financial_conditions": 0.34601499309277584
+      },
+      {
+        "date": "2004-06-30",
+        "regime": "late_cycle",
+        "confidence": 0.28363691453227086,
+        "growth": -0.030080268600053164,
+        "inflation": 0.2108827531507523,
+        "monetary_policy": 0.3884677386516654,
+        "financial_conditions": 0.3394234554554443
+      },
+      {
+        "date": "2004-07-31",
+        "regime": "expansion",
+        "confidence": 0.41313127348824463,
+        "growth": 0.09045915003724816,
+        "inflation": 0.28382766898569695,
+        "monetary_policy": 0.35369969215309477,
+        "financial_conditions": 0.3243354877812403
+      },
+      {
+        "date": "2004-08-31",
+        "regime": "expansion",
+        "confidence": 0.4424996368049435,
+        "growth": 0.07129967568170618,
+        "inflation": 0.35881700645133974,
+        "monetary_policy": 0.2780221894623703,
+        "financial_conditions": 0.31509568178284414
+      },
+      {
+        "date": "2004-09-30",
+        "regime": "expansion",
+        "confidence": 0.4269548247869864,
+        "growth": 0.13995382481629395,
+        "inflation": 0.3386013795896216,
+        "monetary_policy": 0.20609363101925232,
+        "financial_conditions": 0.3592526459365544
+      },
+      {
+        "date": "2004-10-31",
+        "regime": "expansion",
+        "confidence": 0.5039038165808356,
+        "growth": 0.2864351248864741,
+        "inflation": 0.22748553011567982,
+        "monetary_policy": 0.22803195182795935,
+        "financial_conditions": 0.32446079027878705
+      },
+      {
+        "date": "2004-11-30",
+        "regime": "late_cycle",
+        "confidence": 0.2529678400405381,
+        "growth": 0.00985638083743164,
+        "inflation": 0.15418356440884762,
+        "monetary_policy": 0.1796434670939359,
+        "financial_conditions": 0.4192856572775882
+      },
+      {
+        "date": "2004-12-31",
+        "regime": "expansion",
+        "confidence": 0.34490250569838815,
+        "growth": 0.259656576376113,
+        "inflation": 0.03924958349607385,
+        "monetary_policy": 0.22599755112216732,
+        "financial_conditions": 0.43065988910899994
+      },
+      {
+        "date": "2005-01-31",
+        "regime": "expansion",
+        "confidence": 0.46884569291199707,
+        "growth": 0.10843740367229587,
+        "inflation": 0.10517871356791146,
+        "monetary_policy": 0.12450201607594345,
+        "financial_conditions": 0.4548941324557587
+      },
+      {
+        "date": "2005-02-28",
+        "regime": "expansion",
+        "confidence": 0.34723376698321323,
+        "growth": 0.24203044019341488,
+        "inflation": 0.04094563384927981,
+        "monetary_policy": 0.058747763833525576,
+        "financial_conditions": 0.5111751311469406
+      },
+      {
+        "date": "2005-03-31",
+        "regime": "late_cycle",
+        "confidence": 0.22863093742595805,
+        "growth": -0.005057717681100243,
+        "inflation": -0.01427670696384159,
+        "monetary_policy": 0.012355848853705123,
+        "financial_conditions": 0.4367246736503115
+      },
+      {
+        "date": "2005-04-30",
+        "regime": "expansion",
+        "confidence": 0.40430589224714936,
+        "growth": 0.29661561987009877,
+        "inflation": 0.025866159300242636,
+        "monetary_policy": 0.023335464050909048,
+        "financial_conditions": 0.3724941605287383
+      },
+      {
+        "date": "2005-05-31",
+        "regime": "expansion",
+        "confidence": 0.3219735575997873,
+        "growth": 0.02171139769752044,
+        "inflation": 0.14897190363031862,
+        "monetary_policy": -0.006647141232897533,
+        "financial_conditions": 0.3692934369506121
+      },
+      {
+        "date": "2005-06-30",
+        "regime": "expansion",
+        "confidence": 0.591142951777815,
+        "growth": 0.3552803091479535,
+        "inflation": 0.23332403679759262,
+        "monetary_policy": -0.06324865204806125,
+        "financial_conditions": 0.37790924101109313
+      },
+      {
+        "date": "2005-07-31",
+        "regime": "expansion",
+        "confidence": 0.2899891342820143,
+        "growth": 0.22281155682350562,
+        "inflation": 0.1302342891241364,
+        "monetary_policy": -0.18218487119026433,
+        "financial_conditions": 0.455057507761475
+      },
+      {
+        "date": "2005-08-31",
+        "regime": "expansion",
+        "confidence": 0.27441742361636795,
+        "growth": 0.2047745569580999,
+        "inflation": 0.07137382009915771,
+        "monetary_policy": -0.07757644824527664,
+        "financial_conditions": 0.40151922950416896
+      },
+      {
+        "date": "2005-09-30",
+        "regime": "late_cycle",
+        "confidence": 0.2756063179124501,
+        "growth": -0.18961722435332773,
+        "inflation": -0.09196519561638204,
+        "monetary_policy": -0.12904675148638392,
+        "financial_conditions": 0.3906965915972647
+      },
+      {
+        "date": "2005-10-31",
+        "regime": "late_cycle",
+        "confidence": 0.3555144950133478,
+        "growth": 0.05432196095382026,
+        "inflation": -0.10765247993334717,
+        "monetary_policy": -0.280555453814339,
+        "financial_conditions": 0.34479464090368683
+      },
+      {
+        "date": "2005-11-30",
+        "regime": "expansion",
+        "confidence": 0.3584703454806552,
+        "growth": 0.29914079497309676,
+        "inflation": 0.05982261796742333,
+        "monetary_policy": -0.3902750701719529,
+        "financial_conditions": 0.36389601362523155
+      },
+      {
+        "date": "2005-12-31",
+        "regime": "late_cycle",
+        "confidence": 0.30081328356893816,
+        "growth": 0.05631138997796962,
+        "inflation": 0.08625415110693321,
+        "monetary_policy": -0.32848422043116904,
+        "financial_conditions": 0.3557171743510838
+      },
+      {
+        "date": "2006-01-31",
+        "regime": "expansion",
+        "confidence": 0.3108566506514288,
+        "growth": 0.27386764187353607,
+        "inflation": -0.021490920711930768,
+        "monetary_policy": -0.38346802811194153,
+        "financial_conditions": 0.40265641348209835
+      },
+      {
+        "date": "2006-02-28",
+        "regime": "expansion",
+        "confidence": 0.32085414081391356,
+        "growth": 0.1497893656890173,
+        "inflation": 0.030247486882556854,
+        "monetary_policy": -0.3580789808337377,
+        "financial_conditions": 0.45450711197351457
+      },
+      {
+        "date": "2006-03-31",
+        "regime": "late_cycle",
+        "confidence": 0.172957569598217,
+        "growth": 0.20376224468261678,
+        "inflation": 0.04118481403114465,
+        "monetary_policy": -0.47174102016295305,
+        "financial_conditions": 0.44880686020839616
+      },
+      {
+        "date": "2006-04-30",
+        "regime": "expansion",
+        "confidence": 0.2304007820990914,
+        "growth": 0.02896436914628388,
+        "inflation": -0.10368020868647754,
+        "monetary_policy": -0.3941626724667238,
+        "financial_conditions": 0.4479294268034612
+      },
+      {
+        "date": "2006-05-31",
+        "regime": "late_cycle",
+        "confidence": 0.2447942274999515,
+        "growth": -0.028288305793971156,
+        "inflation": -0.153985548953312,
+        "monetary_policy": -0.385253580428839,
+        "financial_conditions": 0.33384410416834026
+      },
+      {
+        "date": "2006-06-30",
+        "regime": "late_cycle",
+        "confidence": 0.317139101152042,
+        "growth": -0.10038318473854231,
+        "inflation": -0.18689380538176883,
+        "monetary_policy": -0.45424086606829717,
+        "financial_conditions": 0.3687870589902119
+      },
+      {
+        "date": "2006-07-31",
+        "regime": "late_cycle",
+        "confidence": 0.2714819985543025,
+        "growth": -0.12232607614303762,
+        "inflation": -0.1713808731754819,
+        "monetary_policy": -0.4695560907697489,
+        "financial_conditions": 0.3558040512688072
+      },
+      {
+        "date": "2006-08-31",
+        "regime": "late_cycle",
+        "confidence": 0.21685396114350902,
+        "growth": 0.0023140271643100393,
+        "inflation": -0.1737989312239345,
+        "monetary_policy": -0.41748697071745805,
+        "financial_conditions": 0.4017301974848309
+      },
+      {
+        "date": "2006-09-30",
+        "regime": "late_cycle",
+        "confidence": 0.30977251723366683,
+        "growth": 0.04370165157581331,
+        "inflation": 0.0800236336995509,
+        "monetary_policy": -0.41075317414172446,
+        "financial_conditions": 0.38794547300909765
+      },
+      {
+        "date": "2006-10-31",
+        "regime": "late_cycle",
+        "confidence": 0.23745607999306578,
+        "growth": -0.13424471060802506,
+        "inflation": 0.19155702201560498,
+        "monetary_policy": -0.3916686036917873,
+        "financial_conditions": 0.44282904917013594
+      },
+      {
+        "date": "2006-11-30",
+        "regime": "late_cycle",
+        "confidence": 0.3360292154040826,
+        "growth": -0.06043206158846207,
+        "inflation": 0.20550606503014732,
+        "monetary_policy": -0.3856915860461431,
+        "financial_conditions": 0.43491094050454016
+      },
+      {
+        "date": "2006-12-31",
+        "regime": "late_cycle",
+        "confidence": 0.3942892334823875,
+        "growth": 0.1107531775006305,
+        "inflation": 0.1578521921835132,
+        "monetary_policy": -0.428203882188661,
+        "financial_conditions": 0.43094155850690374
+      },
+      {
+        "date": "2007-01-31",
+        "regime": "late_cycle",
+        "confidence": 0.29610368622186023,
+        "growth": -0.1954993995956881,
+        "inflation": 0.1064856521212832,
+        "monetary_policy": -0.37220567989644027,
+        "financial_conditions": 0.48663007832150185
+      },
+      {
+        "date": "2007-02-28",
+        "regime": "late_cycle",
+        "confidence": 0.34344771733315616,
+        "growth": -0.09366621664733178,
+        "inflation": 0.09962473933477987,
+        "monetary_policy": -0.33033342946076966,
+        "financial_conditions": 0.4023190696443666
+      },
+      {
+        "date": "2007-03-31",
+        "regime": "expansion",
+        "confidence": 0.23357046844515666,
+        "growth": 0.016339841294773113,
+        "inflation": 0.07842222181668367,
+        "monetary_policy": -0.3089392662602916,
+        "financial_conditions": 0.3436914332801692
+      },
+      {
+        "date": "2007-04-30",
+        "regime": "late_cycle",
+        "confidence": 0.2330487169428861,
+        "growth": -0.1716786035299314,
+        "inflation": 0.11563722977742127,
+        "monetary_policy": -0.31136499604442913,
+        "financial_conditions": 0.3613178391750952
+      },
+      {
+        "date": "2007-05-31",
+        "regime": "late_cycle",
+        "confidence": 0.25714659628184466,
+        "growth": -0.021788965354196527,
+        "inflation": 0.15711341695891975,
+        "monetary_policy": -0.44188635516739244,
+        "financial_conditions": 0.3763448463228505
+      },
+      {
+        "date": "2007-06-30",
+        "regime": "late_cycle",
+        "confidence": 0.24916673461524225,
+        "growth": -0.16264845195196886,
+        "inflation": 0.156475809143375,
+        "monetary_policy": -0.4341551960047345,
+        "financial_conditions": 0.26246852795830966
+      },
+      {
+        "date": "2007-07-31",
+        "regime": "late_cycle",
+        "confidence": 0.304346713157853,
+        "growth": -0.2736020357277748,
+        "inflation": 0.1815591291791405,
+        "monetary_policy": -0.3767428722837716,
+        "financial_conditions": -0.08062408597806998
+      },
+      {
+        "date": "2007-08-31",
+        "regime": "late_cycle",
+        "confidence": 0.3432685314740946,
+        "growth": -0.24250620145660978,
+        "inflation": 0.29299087761207104,
+        "monetary_policy": -0.2687732178124112,
+        "financial_conditions": -0.4387439219853852
+      },
+      {
+        "date": "2007-09-30",
+        "regime": "late_cycle",
+        "confidence": 0.31063040758208543,
+        "growth": -0.16693047043871126,
+        "inflation": 0.13672523036306725,
+        "monetary_policy": -0.09330094667054073,
+        "financial_conditions": -0.27614482610097535
+      },
+      {
+        "date": "2007-10-31",
+        "regime": "late_cycle",
+        "confidence": 0.438222177285663,
+        "growth": -0.2221031940539842,
+        "inflation": 0.05246515180772848,
+        "monetary_policy": -0.13087536417989304,
+        "financial_conditions": -0.2739633052030361
+      },
+      {
+        "date": "2007-11-30",
+        "regime": "late_cycle",
+        "confidence": 0.32863825826111165,
+        "growth": -0.10017917570186112,
+        "inflation": -0.06486126346005489,
+        "monetary_policy": 0.09326240105259226,
+        "financial_conditions": -0.6267591107738796
+      },
+      {
+        "date": "2007-12-31",
+        "regime": "late_cycle",
+        "confidence": 0.264634645406736,
+        "growth": -0.3207708515893869,
+        "inflation": -0.03346503485227888,
+        "monetary_policy": 0.11023808183349484,
+        "financial_conditions": -0.6135234099205419
+      },
+      {
+        "date": "2008-01-31",
+        "regime": "recession",
+        "confidence": 0.15261358199514793,
+        "growth": -0.356955832232569,
+        "inflation": -0.0657074342439195,
+        "monetary_policy": 0.38693384504687184,
+        "financial_conditions": -0.7310261606592013
+      },
+      {
+        "date": "2008-02-29",
+        "regime": "recession",
+        "confidence": 0.3764031292075697,
+        "growth": -0.5060351304920468,
+        "inflation": -0.0578313661677846,
+        "monetary_policy": 0.35534660816104546,
+        "financial_conditions": -0.7893143781212046
+      },
+      {
+        "date": "2008-03-31",
+        "regime": "recession",
+        "confidence": 0.5226379912027547,
+        "growth": -0.5844007985696305,
+        "inflation": -0.038162634725398326,
+        "monetary_policy": 0.4224908922889886,
+        "financial_conditions": -0.8066179052052681
+      },
+      {
+        "date": "2008-04-30",
+        "regime": "recession",
+        "confidence": 0.5906580908743214,
+        "growth": -0.6052001743822506,
+        "inflation": 0.04458518873386963,
+        "monetary_policy": 0.31391360305725713,
+        "financial_conditions": -0.6792935207200461
+      },
+      {
+        "date": "2008-05-31",
+        "regime": "recession",
+        "confidence": 0.7585729543905223,
+        "growth": -0.6757249374399182,
+        "inflation": -0.10888147453635298,
+        "monetary_policy": 0.2743166027055444,
+        "financial_conditions": -0.5536920020560432
+      },
+      {
+        "date": "2008-06-30",
+        "regime": "recession",
+        "confidence": 0.7230824670967653,
+        "growth": -0.6650836229958654,
+        "inflation": -0.16014346695241005,
+        "monetary_policy": 0.27400844375913047,
+        "financial_conditions": -0.7273963617022896
+      },
+      {
+        "date": "2008-07-31",
+        "regime": "recession",
+        "confidence": 0.7820893780173335,
+        "growth": -0.7263685410284827,
+        "inflation": -0.1761842229465768,
+        "monetary_policy": 0.3511402716743117,
+        "financial_conditions": -0.6967360293433399
+      },
+      {
+        "date": "2008-08-31",
+        "regime": "recession",
+        "confidence": 0.7881670674806707,
+        "growth": -0.8118652754073544,
+        "inflation": -0.08901272375407396,
+        "monetary_policy": 0.2253487304854223,
+        "financial_conditions": -0.6911534247229828
+      },
+      {
+        "date": "2008-09-30",
+        "regime": "recession",
+        "confidence": 0.7279288767885116,
+        "growth": -0.8993405946454933,
+        "inflation": 0.07543599572679925,
+        "monetary_policy": 0.30938444408252336,
+        "financial_conditions": -0.9607693828669517
+      },
+      {
+        "date": "2008-10-31",
+        "regime": "recession",
+        "confidence": 0.7106856192587575,
+        "growth": -0.8661797428795064,
+        "inflation": 0.15232029375085906,
+        "monetary_policy": 0.3877937327377702,
+        "financial_conditions": -0.9960024610387788
+      },
+      {
+        "date": "2008-11-30",
+        "regime": "recession",
+        "confidence": 0.6723751354118651,
+        "growth": -0.9445050834633476,
+        "inflation": 0.4412775888515702,
+        "monetary_policy": 0.4096941907337124,
+        "financial_conditions": -0.9940093475951746
+      },
+      {
+        "date": "2008-12-31",
+        "regime": "recession",
+        "confidence": 0.6409621743828242,
+        "growth": -0.9434558191779803,
+        "inflation": 0.7451503296603045,
+        "monetary_policy": 0.4183730626510591,
+        "financial_conditions": -0.9428961914397259
+      },
+      {
+        "date": "2009-01-31",
+        "regime": "recession",
+        "confidence": 0.6308823529411764,
+        "growth": -0.945546346622719,
+        "inflation": 0.7133269535664927,
+        "monetary_policy": 0.5698664945228549,
+        "financial_conditions": -0.9437962890297659
+      },
+      {
+        "date": "2009-02-28",
+        "regime": "recession",
+        "confidence": 0.6396382851789468,
+        "growth": -0.9152629153713652,
+        "inflation": 0.7304422509425528,
+        "monetary_policy": 0.48837776884507317,
+        "financial_conditions": -0.943754015787818
+      },
+      {
+        "date": "2009-03-31",
+        "regime": "recession",
+        "confidence": 0.631465664379911,
+        "growth": -0.9524217688792043,
+        "inflation": 0.7105066364828582,
+        "monetary_policy": 0.5923888605613087,
+        "financial_conditions": -0.9133608666963503
+      },
+      {
+        "date": "2009-04-30",
+        "regime": "recession",
+        "confidence": 0.6583770150220741,
+        "growth": -0.8944955181440016,
+        "inflation": 0.6228139411253618,
+        "monetary_policy": 0.5642247302597905,
+        "financial_conditions": -0.8379127858346079
+      },
+      {
+        "date": "2009-05-31",
+        "regime": "recovery",
+        "confidence": 0.586376883456662,
+        "growth": -0.8204816687337475,
+        "inflation": 0.5929918989298228,
+        "monetary_policy": 0.5568721711110611,
+        "financial_conditions": -0.6444791498203171
+      },
+      {
+        "date": "2009-06-30",
+        "regime": "recovery",
+        "confidence": 0.702450859327771,
+        "growth": -0.7960683080770201,
+        "inflation": 0.6148794052517166,
+        "monetary_policy": 0.490909412804687,
+        "financial_conditions": -0.583092955051138
+      },
+      {
+        "date": "2009-07-31",
+        "regime": "recovery",
+        "confidence": 0.6254130623022043,
+        "growth": -0.6484839679186273,
+        "inflation": 0.6213444117758962,
+        "monetary_policy": 0.5084597014176037,
+        "financial_conditions": -0.4054578623068659
+      },
+      {
+        "date": "2009-08-31",
+        "regime": "recovery",
+        "confidence": 0.48369336307468036,
+        "growth": -0.5763076617325869,
+        "inflation": 0.6572306196782721,
+        "monetary_policy": 0.5095357557707766,
+        "financial_conditions": -0.342874968336951
+      },
+      {
+        "date": "2009-09-30",
+        "regime": "recovery",
+        "confidence": 0.4818366412673633,
+        "growth": -0.5707778499240874,
+        "inflation": 0.6517345603333214,
+        "monetary_policy": 0.4930804886349386,
+        "financial_conditions": -0.2516251166155875
+      },
+      {
+        "date": "2009-10-31",
+        "regime": "recovery",
+        "confidence": 0.5063701219289324,
+        "growth": -0.5717573375336538,
+        "inflation": 0.4752541196153203,
+        "monetary_policy": 0.45863440483537543,
+        "financial_conditions": -0.26070229100181047
+      },
+      {
+        "date": "2009-11-30",
+        "regime": "recovery",
+        "confidence": 0.20444579756155126,
+        "growth": -0.29744491901492875,
+        "inflation": 0.32995829555454564,
+        "monetary_policy": 0.4867017668288946,
+        "financial_conditions": -0.17072059943564624
+      },
+      {
+        "date": "2009-12-31",
+        "regime": "recovery",
+        "confidence": 0.24169884158375743,
+        "growth": -0.364186900424843,
+        "inflation": 0.16510565076963385,
+        "monetary_policy": 0.45486687116816876,
+        "financial_conditions": -0.04553372199980836
+      },
+      {
+        "date": "2010-01-31",
+        "regime": "recovery",
+        "confidence": 0.31443578702936603,
+        "growth": -0.1931879020442611,
+        "inflation": 0.14820337060388294,
+        "monetary_policy": 0.5158660131442399,
+        "financial_conditions": -0.0840769639761183
+      },
+      {
+        "date": "2010-02-28",
+        "regime": "recovery",
+        "confidence": 0.30265731714240496,
+        "growth": -0.18277024644176346,
+        "inflation": 0.2611182654120829,
+        "monetary_policy": 0.4726668763452589,
+        "financial_conditions": 0.012293376964878663
+      },
+      {
+        "date": "2010-03-31",
+        "regime": "expansion",
+        "confidence": 0.26425869220365195,
+        "growth": 0.2108168196330325,
+        "inflation": 0.1995171990731984,
+        "monetary_policy": 0.4310165773761611,
+        "financial_conditions": 0.10106300332120695
+      },
+      {
+        "date": "2010-04-30",
+        "regime": "expansion",
+        "confidence": 0.34787792292255976,
+        "growth": 0.16303889349023126,
+        "inflation": 0.20096984418549582,
+        "monetary_policy": 0.46818102728066646,
+        "financial_conditions": 0.0176475413273785
+      },
+      {
+        "date": "2010-05-31",
+        "regime": "expansion",
+        "confidence": 0.6637984552151582,
+        "growth": 0.41911661328943955,
+        "inflation": 0.31640695908765737,
+        "monetary_policy": 0.42696448754863686,
+        "financial_conditions": -0.3441643197378468
+      },
+      {
+        "date": "2010-06-30",
+        "regime": "expansion",
+        "confidence": 0.29737626271118206,
+        "growth": 0.047719233225266354,
+        "inflation": 0.4611923656954819,
+        "monetary_policy": 0.4587779759151994,
+        "financial_conditions": -0.34316341517202464
+      },
+      {
+        "date": "2010-07-31",
+        "regime": "expansion",
+        "confidence": 0.2365566153825289,
+        "growth": 0.004828684366979773,
+        "inflation": 0.4570589918109552,
+        "monetary_policy": 0.43902784396048183,
+        "financial_conditions": -0.1468244728061715
+      },
+      {
+        "date": "2010-08-31",
+        "regime": "expansion",
+        "confidence": 0.3899757563352201,
+        "growth": 0.08262774404828117,
+        "inflation": 0.5422477103515713,
+        "monetary_policy": 0.3877111103528887,
+        "financial_conditions": -0.209559861437186
+      },
+      {
+        "date": "2010-09-30",
+        "regime": "expansion",
+        "confidence": 0.3760621343024565,
+        "growth": 0.07046067964267341,
+        "inflation": 0.5123944106376066,
+        "monetary_policy": 0.4218435351440275,
+        "financial_conditions": -0.1337915817454256
+      },
+      {
+        "date": "2010-10-31",
+        "regime": "expansion",
+        "confidence": 0.3617036634974578,
+        "growth": 0.1463313243231888,
+        "inflation": 0.4274945702870503,
+        "monetary_policy": 0.4515547716360182,
+        "financial_conditions": -0.0634453611070147
+      },
+      {
+        "date": "2010-11-30",
+        "regime": "late_cycle",
+        "confidence": 0.27821636928757865,
+        "growth": 0.1595711336146459,
+        "inflation": 0.44124486194881485,
+        "monetary_policy": 0.4283885219292923,
+        "financial_conditions": -0.1146981425740015
+      },
+      {
+        "date": "2010-12-31",
+        "regime": "expansion",
+        "confidence": 0.25433678967139584,
+        "growth": 0.21128823659372015,
+        "inflation": 0.37352612117490813,
+        "monetary_policy": 0.44272712949895693,
+        "financial_conditions": 0.05480404004452795
+      },
+      {
+        "date": "2011-01-31",
+        "regime": "expansion",
+        "confidence": 0.3320077332185145,
+        "growth": 0.031244590107931663,
+        "inflation": 0.31186440633793544,
+        "monetary_policy": 0.4409071301189431,
+        "financial_conditions": 0.06059125418915837
+      },
+      {
+        "date": "2011-02-28",
+        "regime": "expansion",
+        "confidence": 0.3288438796790987,
+        "growth": 0.22037493795459082,
+        "inflation": 0.2524079162771385,
+        "monetary_policy": 0.42840881871785674,
+        "financial_conditions": 0.07511787977239649
+      },
+      {
+        "date": "2011-03-31",
+        "regime": "expansion",
+        "confidence": 0.5230468433667207,
+        "growth": 0.31397903971389124,
+        "inflation": 0.1530636779892513,
+        "monetary_policy": 0.42833131364424293,
+        "financial_conditions": 0.0942594412954015
+      },
+      {
+        "date": "2011-04-30",
+        "regime": "expansion",
+        "confidence": 0.3373627960344801,
+        "growth": 0.03255020705615371,
+        "inflation": 0.060151978628219666,
+        "monetary_policy": 0.45107043549972037,
+        "financial_conditions": 0.16720266204868062
+      },
+      {
+        "date": "2011-05-31",
+        "regime": "expansion",
+        "confidence": 0.42483543942711416,
+        "growth": 0.07210915736232196,
+        "inflation": 0.06091863964823738,
+        "monetary_policy": 0.44271940290216216,
+        "financial_conditions": 0.1349074918023754
+      },
+      {
+        "date": "2011-06-30",
+        "regime": "expansion",
+        "confidence": 0.26803694281198964,
+        "growth": 0.19647970816466612,
+        "inflation": -0.01843741580724741,
+        "monetary_policy": 0.4790078600588623,
+        "financial_conditions": 0.09043552933510676
+      },
+      {
+        "date": "2011-07-31",
+        "regime": "expansion",
+        "confidence": 0.29851470491817644,
+        "growth": 0.02368449934050765,
+        "inflation": -0.06444970461701538,
+        "monetary_policy": 0.4552396565273566,
+        "financial_conditions": -0.050168887375253025
+      },
+      {
+        "date": "2011-08-31",
+        "regime": "expansion",
+        "confidence": 0.3728898763945529,
+        "growth": 0.13133182099667115,
+        "inflation": -0.02438966268973838,
+        "monetary_policy": 0.4120727016445342,
+        "financial_conditions": -0.30723652056070966
+      },
+      {
+        "date": "2011-09-30",
+        "regime": "late_cycle",
+        "confidence": 0.2653884852296301,
+        "growth": 0.15169177398304706,
+        "inflation": 0.055444989783394495,
+        "monetary_policy": 0.3607268242136304,
+        "financial_conditions": -0.45984499794155137
+      },
+      {
+        "date": "2011-10-31",
+        "regime": "expansion",
+        "confidence": 0.3434316009145954,
+        "growth": 0.12119333977023909,
+        "inflation": 0.011060607895637165,
+        "monetary_policy": 0.3880573499659996,
+        "financial_conditions": -0.2736699514769392
+      },
+      {
+        "date": "2011-11-30",
+        "regime": "expansion",
+        "confidence": 0.4276713359778496,
+        "growth": 0.1067900588921242,
+        "inflation": -0.007655814414737418,
+        "monetary_policy": 0.35456102390384864,
+        "financial_conditions": -0.3481542888141319
+      },
+      {
+        "date": "2011-12-31",
+        "regime": "expansion",
+        "confidence": 0.2815321480825588,
+        "growth": 0.2182523906773633,
+        "inflation": -0.01250900215247627,
+        "monetary_policy": 0.3264716317044355,
+        "financial_conditions": -0.2610254689107047
+      },
+      {
+        "date": "2012-01-31",
+        "regime": "expansion",
+        "confidence": 0.37179742908253915,
+        "growth": 0.25460270392521733,
+        "inflation": -0.06235045644591884,
+        "monetary_policy": 0.3108743653998547,
+        "financial_conditions": -0.13536242444378058
+      },
+      {
+        "date": "2012-02-29",
+        "regime": "expansion",
+        "confidence": 0.31836107579546563,
+        "growth": 0.22417074949036628,
+        "inflation": -0.07341909303941072,
+        "monetary_policy": 0.3017257159048594,
+        "financial_conditions": -0.06707870238356166
+      },
+      {
+        "date": "2012-03-31",
+        "regime": "expansion",
+        "confidence": 0.3677173168819561,
+        "growth": 0.15316043579523217,
+        "inflation": -0.0970011107202573,
+        "monetary_policy": 0.3252794740298428,
+        "financial_conditions": -0.03037232551687684
+      },
+      {
+        "date": "2012-04-30",
+        "regime": "expansion",
+        "confidence": 0.48363662588297,
+        "growth": 0.09672427010417439,
+        "inflation": -0.005021567438443272,
+        "monetary_policy": 0.2842499598975993,
+        "financial_conditions": -0.08877906041734361
+      },
+      {
+        "date": "2012-05-31",
+        "regime": "expansion",
+        "confidence": 0.44694935084616083,
+        "growth": 0.11145017314867559,
+        "inflation": 0.12403859243446722,
+        "monetary_policy": 0.22327860053281792,
+        "financial_conditions": -0.2618648104768681
+      },
+      {
+        "date": "2012-06-30",
+        "regime": "late_cycle",
+        "confidence": 0.30072205500043026,
+        "growth": 0.034020260857201834,
+        "inflation": 0.12222384233824922,
+        "monetary_policy": 0.22078879861625722,
+        "financial_conditions": -0.14468234402756697
+      },
+      {
+        "date": "2012-07-31",
+        "regime": "late_cycle",
+        "confidence": 0.3251705325712634,
+        "growth": 0.019899293006614912,
+        "inflation": 0.15361755034216446,
+        "monetary_policy": 0.20745855634377303,
+        "financial_conditions": -0.1336406778246634
+      },
+      {
+        "date": "2012-08-31",
+        "regime": "expansion",
+        "confidence": 0.402192904362825,
+        "growth": 0.0853404197154363,
+        "inflation": 0.1681914955023598,
+        "monetary_policy": 0.2243773851778949,
+        "financial_conditions": -0.061454154169458396
+      },
+      {
+        "date": "2012-09-30",
+        "regime": "expansion",
+        "confidence": 0.4443137044844019,
+        "growth": 0.13530730366166915,
+        "inflation": 0.07829906166659656,
+        "monetary_policy": 0.2399092488504462,
+        "financial_conditions": 0.04660325877971334
+      },
+      {
+        "date": "2012-10-31",
+        "regime": "expansion",
+        "confidence": 0.32949608210284353,
+        "growth": 0.014848594139696896,
+        "inflation": -0.01449719434624265,
+        "monetary_policy": 0.23406530050968594,
+        "financial_conditions": 0.04782401176781179
+      },
+      {
+        "date": "2012-11-30",
+        "regime": "expansion",
+        "confidence": 0.3910597405812752,
+        "growth": 0.1625898728581796,
+        "inflation": 0.07450935897909378,
+        "monetary_policy": 0.22986515621714643,
+        "financial_conditions": 0.08083790348811667
+      },
+      {
+        "date": "2012-12-31",
+        "regime": "expansion",
+        "confidence": 0.4041030778719742,
+        "growth": 0.15521296805261042,
+        "inflation": 0.10145015918348373,
+        "monetary_policy": 0.2589016488631008,
+        "financial_conditions": 0.07793993566439998
+      },
+      {
+        "date": "2013-01-31",
+        "regime": "late_cycle",
+        "confidence": 0.3306733623334349,
+        "growth": -0.047678618740610745,
+        "inflation": 0.10817909805463499,
+        "monetary_policy": 0.2872801648353057,
+        "financial_conditions": 0.14493859295941597
+      },
+      {
+        "date": "2013-02-28",
+        "regime": "expansion",
+        "confidence": 0.2876922352757923,
+        "growth": 0.1854384521819497,
+        "inflation": 0.07749772266695515,
+        "monetary_policy": 0.26891115896510515,
+        "financial_conditions": 0.10597851927060027
+      },
+      {
+        "date": "2013-03-31",
+        "regime": "expansion",
+        "confidence": 0.32108290647082016,
+        "growth": 0.01065685974946805,
+        "inflation": 0.17513373859479262,
+        "monetary_policy": 0.27892762327060344,
+        "financial_conditions": 0.1360879448777708
+      },
+      {
+        "date": "2013-04-30",
+        "regime": "late_cycle",
+        "confidence": 0.28797856345034756,
+        "growth": -0.025338875905071057,
+        "inflation": 0.30031168651723844,
+        "monetary_policy": 0.2663473549445071,
+        "financial_conditions": 0.1638350672578783
+      },
+      {
+        "date": "2013-05-31",
+        "regime": "expansion",
+        "confidence": 0.3621525523629577,
+        "growth": 0.14103421272283692,
+        "inflation": 0.3144213126231852,
+        "monetary_policy": 0.30780801714228023,
+        "financial_conditions": 0.1294097732652978
+      },
+      {
+        "date": "2013-06-30",
+        "regime": "expansion",
+        "confidence": 0.4894574679817383,
+        "growth": 0.10272461566798863,
+        "inflation": 0.3458500138628777,
+        "monetary_policy": 0.318146548817139,
+        "financial_conditions": 0.05440875929939794
+      },
+      {
+        "date": "2013-07-31",
+        "regime": "late_cycle",
+        "confidence": 0.3046255701368179,
+        "growth": -0.0376854957232009,
+        "inflation": 0.2255697457171995,
+        "monetary_policy": 0.3551715117805275,
+        "financial_conditions": 0.1653070326596478
+      },
+      {
+        "date": "2013-08-31",
+        "regime": "expansion",
+        "confidence": 0.28722326365685436,
+        "growth": 0.217140185225573,
+        "inflation": 0.27120928860546173,
+        "monetary_policy": 0.349931402107499,
+        "financial_conditions": 0.1064821780233084
+      },
+      {
+        "date": "2013-09-30",
+        "regime": "expansion",
+        "confidence": 0.464870376986593,
+        "growth": 0.11897288977176229,
+        "inflation": 0.25861863938576257,
+        "monetary_policy": 0.36349135074397265,
+        "financial_conditions": 0.10705389777830693
+      },
+      {
+        "date": "2013-10-31",
+        "regime": "expansion",
+        "confidence": 0.3808845665329193,
+        "growth": 0.04483008871446075,
+        "inflation": 0.3230075593821751,
+        "monetary_policy": 0.3592657638945785,
+        "financial_conditions": 0.18423860728794103
+      },
+      {
+        "date": "2013-11-30",
+        "regime": "expansion",
+        "confidence": 0.30973211611709933,
+        "growth": 0.20077972236404024,
+        "inflation": 0.2764842914848177,
+        "monetary_policy": 0.37707444259490364,
+        "financial_conditions": 0.19358208630409673
+      },
+      {
+        "date": "2013-12-31",
+        "regime": "expansion",
+        "confidence": 0.3814735274883343,
+        "growth": 0.04461844780782962,
+        "inflation": 0.20406964591681226,
+        "monetary_policy": 0.3870469330404874,
+        "financial_conditions": 0.2407043338913142
+      },
+      {
+        "date": "2014-01-31",
+        "regime": "late_cycle",
+        "confidence": 0.31151194814144545,
+        "growth": -0.04411924928434358,
+        "inflation": 0.279794315698008,
+        "monetary_policy": 0.3629425817748849,
+        "financial_conditions": 0.1377631572878339
+      },
+      {
+        "date": "2014-02-28",
+        "regime": "expansion",
+        "confidence": 0.36466106512851826,
+        "growth": 0.1396076680279814,
+        "inflation": 0.3333482020712886,
+        "monetary_policy": 0.3653159464184989,
+        "financial_conditions": 0.23820550191227166
+      },
+      {
+        "date": "2014-03-31",
+        "regime": "expansion",
+        "confidence": 0.4161926326812067,
+        "growth": 0.24414396421993503,
+        "inflation": 0.2683104409426244,
+        "monetary_policy": 0.3403256337951752,
+        "financial_conditions": 0.25074662003575904
+      },
+      {
+        "date": "2014-04-30",
+        "regime": "expansion",
+        "confidence": 0.3625553038801083,
+        "growth": 0.1751885824931576,
+        "inflation": 0.17393557384232441,
+        "monetary_policy": 0.3370056623180612,
+        "financial_conditions": 0.2693408691471337
+      },
+      {
+        "date": "2014-05-31",
+        "regime": "expansion",
+        "confidence": 0.33436111271219277,
+        "growth": 0.2160001516128217,
+        "inflation": 0.09513864898339533,
+        "monetary_policy": 0.32608571663519365,
+        "financial_conditions": 0.3062117000246042
+      },
+      {
+        "date": "2014-06-30",
+        "regime": "expansion",
+        "confidence": 0.4987183381079142,
+        "growth": 0.2919470376094435,
+        "inflation": 0.1270692680004871,
+        "monetary_policy": 0.3203408284572922,
+        "financial_conditions": 0.31990467953790763
+      },
+      {
+        "date": "2014-07-31",
+        "regime": "expansion",
+        "confidence": 0.3143558766637089,
+        "growth": 0.1974362956209017,
+        "inflation": 0.10937546276015431,
+        "monetary_policy": 0.30944337678182354,
+        "financial_conditions": 0.2332525395250438
+      },
+      {
+        "date": "2014-08-31",
+        "regime": "expansion",
+        "confidence": 0.3933548161224678,
+        "growth": 0.16481968820250456,
+        "inflation": 0.22098252738856947,
+        "monetary_policy": 0.2786018644849213,
+        "financial_conditions": 0.2800987363339533
+      },
+      {
+        "date": "2014-09-30",
+        "regime": "expansion",
+        "confidence": 0.4369712261008354,
+        "growth": 0.25531526927977594,
+        "inflation": 0.261349168796696,
+        "monetary_policy": 0.26940283932795384,
+        "financial_conditions": 0.15969462668066683
+      },
+      {
+        "date": "2014-10-31",
+        "regime": "expansion",
+        "confidence": 0.3341490805824504,
+        "growth": 0.19201917493904813,
+        "inflation": 0.3007131856322642,
+        "monetary_policy": 0.2574349111397537,
+        "financial_conditions": 0.16891586476250559
+      },
+      {
+        "date": "2014-11-30",
+        "regime": "expansion",
+        "confidence": 0.5014787164275012,
+        "growth": 0.2959937747838678,
+        "inflation": 0.4034135042573797,
+        "monetary_policy": 0.2255982647055809,
+        "financial_conditions": 0.14849580996134334
+      },
+      {
+        "date": "2014-12-31",
+        "regime": "expansion",
+        "confidence": 0.37461250334767054,
+        "growth": 0.24893317354975575,
+        "inflation": 0.49600668924174235,
+        "monetary_policy": 0.1838683501731412,
+        "financial_conditions": 0.05929305722947394
+      },
+      {
+        "date": "2015-01-31",
+        "regime": "expansion",
+        "confidence": 0.42730518007780927,
+        "growth": 0.11095047131846528,
+        "inflation": 0.5917091427874728,
+        "monetary_policy": 0.16699593297036588,
+        "financial_conditions": -0.035205273871475116
+      },
+      {
+        "date": "2015-02-28",
+        "regime": "expansion",
+        "confidence": 0.4755553211009064,
+        "growth": 0.09937506354989609,
+        "inflation": 0.5118827443945233,
+        "monetary_policy": 0.17819393928726512,
+        "financial_conditions": 0.09509750996532246
+      },
+      {
+        "date": "2015-03-31",
+        "regime": "late_cycle",
+        "confidence": 0.38499464313965986,
+        "growth": 0.0901772803265834,
+        "inflation": 0.5094341337658783,
+        "monetary_policy": 0.1805967068388346,
+        "financial_conditions": 0.058544091474025076
+      },
+      {
+        "date": "2015-04-30",
+        "regime": "expansion",
+        "confidence": 0.4022540230927121,
+        "growth": 0.09502004945747178,
+        "inflation": 0.4686566872689831,
+        "monetary_policy": 0.19146676640884464,
+        "financial_conditions": 0.08456304905298756
+      },
+      {
+        "date": "2015-05-31",
+        "regime": "late_cycle",
+        "confidence": 0.37102043946802266,
+        "growth": 0.08240265145602732,
+        "inflation": 0.5050132686532434,
+        "monetary_policy": 0.17740119306440782,
+        "financial_conditions": 0.05558415392968843
+      },
+      {
+        "date": "2015-06-30",
+        "regime": "late_cycle",
+        "confidence": 0.29752581924152716,
+        "growth": 0.01856215872903414,
+        "inflation": 0.471377831115717,
+        "monetary_policy": 0.213248120269809,
+        "financial_conditions": -0.000031326297977073495
+      },
+      {
+        "date": "2015-07-31",
+        "regime": "expansion",
+        "confidence": 0.3250631647106091,
+        "growth": 0.14485133336710337,
+        "inflation": 0.48634139741121846,
+        "monetary_policy": 0.1580437727936996,
+        "financial_conditions": 0.024679673398722728
+      },
+      {
+        "date": "2015-08-31",
+        "regime": "late_cycle",
+        "confidence": 0.22668183892342914,
+        "growth": -0.022071753381599616,
+        "inflation": 0.4972657223980984,
+        "monetary_policy": 0.14933095938960658,
+        "financial_conditions": -0.271086326251053
+      },
+      {
+        "date": "2015-09-30",
+        "regime": "late_cycle",
+        "confidence": 0.2290132558684168,
+        "growth": -0.002811980839365751,
+        "inflation": 0.5307206102537385,
+        "monetary_policy": 0.13248185749124033,
+        "financial_conditions": -0.21779918847025753
+      },
+      {
+        "date": "2015-10-31",
+        "regime": "expansion",
+        "confidence": 0.212256916093196,
+        "growth": 0.0015752337103932452,
+        "inflation": 0.5166416683216635,
+        "monetary_policy": 0.1257906278643966,
+        "financial_conditions": -0.033269066336343814
+      },
+      {
+        "date": "2015-11-30",
+        "regime": "late_cycle",
+        "confidence": 0.2685344987296942,
+        "growth": -0.030994333341577758,
+        "inflation": 0.46566001417850167,
+        "monetary_policy": 0.0916445364671383,
+        "financial_conditions": -0.05378947427885908
+      },
+      {
+        "date": "2015-12-31",
+        "regime": "late_cycle",
+        "confidence": 0.2608592080162352,
+        "growth": -0.011814181828387931,
+        "inflation": 0.4487325599297002,
+        "monetary_policy": -0.16009545577875314,
+        "financial_conditions": -0.1200494826209957
+      },
+      {
+        "date": "2016-01-31",
+        "regime": "late_cycle",
+        "confidence": 0.31707927748212184,
+        "growth": -0.033638238987145574,
+        "inflation": 0.3544367632164945,
+        "monetary_policy": -0.1666540820891187,
+        "financial_conditions": -0.19149360550536018
+      },
+      {
+        "date": "2016-02-29",
+        "regime": "expansion",
+        "confidence": 0.21104015624157665,
+        "growth": 0.0007183185071593629,
+        "inflation": 0.3491045255452479,
+        "monetary_policy": -0.17597687577814747,
+        "financial_conditions": -0.19057147612863695
+      },
+      {
+        "date": "2016-03-31",
+        "regime": "late_cycle",
+        "confidence": 0.3014506463069653,
+        "growth": -0.043301231310576144,
+        "inflation": 0.3293965408353897,
+        "monetary_policy": -0.14857226399158052,
+        "financial_conditions": 0.015190478170846145
+      },
+      {
+        "date": "2016-04-30",
+        "regime": "late_cycle",
+        "confidence": 0.4302896015846231,
+        "growth": -0.07402234022724015,
+        "inflation": 0.2633958120350588,
+        "monetary_policy": -0.1362907422428013,
+        "financial_conditions": 0.03554030584568655
+      },
+      {
+        "date": "2016-05-31",
+        "regime": "late_cycle",
+        "confidence": 0.3326438553529131,
+        "growth": -0.1189971848517036,
+        "inflation": 0.27450406388862036,
+        "monetary_policy": -0.15257173246532663,
+        "financial_conditions": 0.04610677933421381
+      },
+      {
+        "date": "2016-06-30",
+        "regime": "expansion",
+        "confidence": 0.35728522468900004,
+        "growth": 0.06946264166221186,
+        "inflation": 0.28760957149877675,
+        "monetary_policy": -0.13416013752253286,
+        "financial_conditions": -0.0056564243870887215
+      },
+      {
+        "date": "2016-07-31",
+        "regime": "expansion",
+        "confidence": 0.3359120249768968,
+        "growth": 0.0310234735593517,
+        "inflation": 0.2917863592838586,
+        "monetary_policy": -0.1620192342169261,
+        "financial_conditions": 0.08201992699956441
+      },
+      {
+        "date": "2016-08-31",
+        "regime": "late_cycle",
+        "confidence": 0.3628592876905421,
+        "growth": -0.07209942633721446,
+        "inflation": 0.22474984473988538,
+        "monetary_policy": -0.1701676071037899,
+        "financial_conditions": 0.08603035728030538
+      },
+      {
+        "date": "2016-09-30",
+        "regime": "expansion",
+        "confidence": 0.33448581713079645,
+        "growth": 0.04990427706715588,
+        "inflation": 0.1738146313292426,
+        "monetary_policy": -0.15517798867304494,
+        "financial_conditions": 0.07500078386162373
+      },
+      {
+        "date": "2016-10-31",
+        "regime": "late_cycle",
+        "confidence": 0.377040746184001,
+        "growth": -0.07969305619981912,
+        "inflation": 0.11845974635301579,
+        "monetary_policy": -0.13920761833019682,
+        "financial_conditions": 0.055573106809644064
+      },
+      {
+        "date": "2016-11-30",
+        "regime": "late_cycle",
+        "confidence": 0.3747912362473186,
+        "growth": -0.037878598693914314,
+        "inflation": 0.09706676301026637,
+        "monetary_policy": -0.11939799383122941,
+        "financial_conditions": 0.1415448813545063
+      },
+      {
+        "date": "2016-12-31",
+        "regime": "expansion",
+        "confidence": 0.32000700284983535,
+        "growth": 0.15687179553505118,
+        "inflation": 0.03657870809144931,
+        "monetary_policy": -0.14704692241315936,
+        "financial_conditions": 0.16517287874902503
+      },
+      {
+        "date": "2017-01-31",
+        "regime": "expansion",
+        "confidence": 0.3674031178509169,
+        "growth": 0.04203252697049982,
+        "inflation": -0.08432629267773023,
+        "monetary_policy": -0.13217883408057324,
+        "financial_conditions": 0.23498890606908054
+      },
+      {
+        "date": "2017-02-28",
+        "regime": "expansion",
+        "confidence": 0.46822102689660255,
+        "growth": 0.09129621049472993,
+        "inflation": -0.10736163277314356,
+        "monetary_policy": -0.13523812106921448,
+        "financial_conditions": 0.2269165284409081
+      },
+      {
+        "date": "2017-03-31",
+        "regime": "expansion",
+        "confidence": 0.45160879837131823,
+        "growth": 0.08448323898433899,
+        "inflation": 0.03876821546157076,
+        "monetary_policy": -0.20670560795657214,
+        "financial_conditions": 0.2188443058229565
+      },
+      {
+        "date": "2017-04-30",
+        "regime": "expansion",
+        "confidence": 0.3263307236426505,
+        "growth": 0.17068449312416561,
+        "inflation": 0.1302571475616306,
+        "monetary_policy": -0.21470577060755588,
+        "financial_conditions": 0.24012509129992582
+      },
+      {
+        "date": "2017-05-31",
+        "regime": "expansion",
+        "confidence": 0.4405021611898966,
+        "growth": 0.11092462135472009,
+        "inflation": 0.2457077845068011,
+        "monetary_policy": -0.22272912837966582,
+        "financial_conditions": 0.2965527403552537
+      },
+      {
+        "date": "2017-06-30",
+        "regime": "expansion",
+        "confidence": 0.3622565528840349,
+        "growth": 0.14388965849426896,
+        "inflation": 0.28074407533560136,
+        "monetary_policy": -0.24790683087338508,
+        "financial_conditions": 0.3142059026973799
+      },
+      {
+        "date": "2017-07-31",
+        "regime": "expansion",
+        "confidence": 0.33732505121622197,
+        "growth": 0.045365128439796606,
+        "inflation": 0.2715456252640345,
+        "monetary_policy": -0.23882159594757466,
+        "financial_conditions": 0.3496151402045923
+      },
+      {
+        "date": "2017-08-31",
+        "regime": "expansion",
+        "confidence": 0.4171804401114021,
+        "growth": 0.08254196159205253,
+        "inflation": 0.2883687912424978,
+        "monetary_policy": -0.2447985149200399,
+        "financial_conditions": 0.31922620550823233
+      },
+      {
+        "date": "2017-09-30",
+        "regime": "expansion",
+        "confidence": 0.4524956547071654,
+        "growth": 0.1002919026561943,
+        "inflation": 0.25541940209195874,
+        "monetary_policy": -0.2409843771359165,
+        "financial_conditions": 0.3577203289111298
+      },
+      {
+        "date": "2017-10-31",
+        "regime": "expansion",
+        "confidence": 0.2513520556086773,
+        "growth": 0.20557566974049896,
+        "inflation": 0.20587139561484868,
+        "monetary_policy": -0.25509815256950086,
+        "financial_conditions": 0.37401236415627515
+      },
+      {
+        "date": "2017-11-30",
+        "regime": "expansion",
+        "confidence": 0.29720306587343165,
+        "growth": 0.2313044322081504,
+        "inflation": 0.19203596907171921,
+        "monetary_policy": -0.2826229563476265,
+        "financial_conditions": 0.3996030636036441
+      },
+      {
+        "date": "2017-12-31",
+        "regime": "expansion",
+        "confidence": 0.3141211688043798,
+        "growth": 0.16111127551349627,
+        "inflation": 0.1482044166474527,
+        "monetary_policy": -0.29640074787288395,
+        "financial_conditions": 0.3986941174200821
+      },
+      {
+        "date": "2018-01-31",
+        "regime": "expansion",
+        "confidence": 0.31792195200052376,
+        "growth": 0.04069161052406253,
+        "inflation": 0.06175900277803541,
+        "monetary_policy": -0.30121237617785823,
+        "financial_conditions": 0.4088627319073459
+      },
+      {
+        "date": "2018-02-28",
+        "regime": "expansion",
+        "confidence": 0.49039785688752896,
+        "growth": 0.3232386549317469,
+        "inflation": 0.049679759981477556,
+        "monetary_policy": -0.31753166027590635,
+        "financial_conditions": 0.278843437133662
+      },
+      {
+        "date": "2018-03-31",
+        "regime": "expansion",
+        "confidence": 0.2549785136704104,
+        "growth": 0.1953302949631197,
+        "inflation": -0.07912831457390918,
+        "monetary_policy": -0.337802775057404,
+        "financial_conditions": 0.19335595345262563
+      },
+      {
+        "date": "2018-04-30",
+        "regime": "expansion",
+        "confidence": 0.27096717147179644,
+        "growth": 0.18268085390969557,
+        "inflation": -0.11387645772370861,
+        "monetary_policy": -0.34342327316425464,
+        "financial_conditions": 0.27899641695829636
+      },
+      {
+        "date": "2018-05-31",
+        "regime": "expansion",
+        "confidence": 0.30041903437474005,
+        "growth": 0.23457757830060202,
+        "inflation": -0.17126593042644797,
+        "monetary_policy": -0.3417717569058724,
+        "financial_conditions": 0.27108873207971623
+      },
+      {
+        "date": "2018-06-30",
+        "regime": "expansion",
+        "confidence": 0.2855894422552875,
+        "growth": 0.22484020871288404,
+        "inflation": -0.17184086708872942,
+        "monetary_policy": -0.3497377543126497,
+        "financial_conditions": 0.21646170034540435
+      },
+      {
+        "date": "2018-07-31",
+        "regime": "expansion",
+        "confidence": 0.3649069434601404,
+        "growth": 0.13504148159483734,
+        "inflation": -0.20478074443066022,
+        "monetary_policy": -0.3524659005771556,
+        "financial_conditions": 0.30157685190876105
+      },
+      {
+        "date": "2018-08-31",
+        "regime": "expansion",
+        "confidence": 0.4531511917192096,
+        "growth": 0.31110023212124777,
+        "inflation": -0.11570498909226987,
+        "monetary_policy": -0.3521234959084379,
+        "financial_conditions": 0.2947539597608296
+      },
+      {
+        "date": "2018-09-30",
+        "regime": "expansion",
+        "confidence": 0.3391408841775649,
+        "growth": 0.1447463793214444,
+        "inflation": -0.1295469803898476,
+        "monetary_policy": -0.398057635814307,
+        "financial_conditions": 0.3213080119607654
+      },
+      {
+        "date": "2018-10-31",
+        "regime": "late_cycle",
+        "confidence": 0.3030994743543655,
+        "growth": 0.04977263991996587,
+        "inflation": -0.08662826371377247,
+        "monetary_policy": -0.40533647222414043,
+        "financial_conditions": 0.13455906575165322
+      },
+      {
+        "date": "2018-11-30",
+        "regime": "late_cycle",
+        "confidence": 0.4436341001484341,
+        "growth": 0.09205960118027064,
+        "inflation": -0.0941253865439462,
+        "monetary_policy": -0.4141615660428334,
+        "financial_conditions": 0.10597820379343549
+      },
+      {
+        "date": "2018-12-31",
+        "regime": "late_cycle",
+        "confidence": 0.4043286522284415,
+        "growth": 0.06708043140096531,
+        "inflation": -0.023239656861149687,
+        "monetary_policy": -0.40680194351928856,
+        "financial_conditions": -0.07896999535790789
+      },
+      {
+        "date": "2019-01-31",
+        "regime": "expansion",
+        "confidence": 0.23684077627159253,
+        "growth": 0.010505918518134538,
+        "inflation": 0.07102623087910725,
+        "monetary_policy": -0.377996168938994,
+        "financial_conditions": 0.10991985995332615
+      },
+      {
+        "date": "2019-02-28",
+        "regime": "late_cycle",
+        "confidence": 0.26446184803964795,
+        "growth": -0.11811983639288137,
+        "inflation": 0.08847451028641745,
+        "monetary_policy": -0.3808364370325459,
+        "financial_conditions": 0.20864251571523973
+      },
+      {
+        "date": "2019-03-31",
+        "regime": "expansion",
+        "confidence": 0.375565879086864,
+        "growth": 0.08944115656247258,
+        "inflation": 0.14546027588463262,
+        "monetary_policy": -0.3138974906512194,
+        "financial_conditions": 0.19318191081282418
+      },
+      {
+        "date": "2019-04-30",
+        "regime": "late_cycle",
+        "confidence": 0.2995851732990274,
+        "growth": -0.0478267298177813,
+        "inflation": 0.10447939769646605,
+        "monetary_policy": -0.3042318964436629,
+        "financial_conditions": 0.2512604881424621
+      },
+      {
+        "date": "2019-05-31",
+        "regime": "late_cycle",
+        "confidence": 0.3337146475825829,
+        "growth": -0.03546996753279037,
+        "inflation": 0.20524469292918598,
+        "monetary_policy": -0.2909747989482758,
+        "financial_conditions": 0.11882479733028067
+      },
+      {
+        "date": "2019-06-30",
+        "regime": "expansion",
+        "confidence": 0.3546330846090311,
+        "growth": 0.07181712787385239,
+        "inflation": 0.18537803275849457,
+        "monetary_policy": -0.22633449530083974,
+        "financial_conditions": 0.2031590841757423
+      },
+      {
+        "date": "2019-07-31",
+        "regime": "late_cycle",
+        "confidence": 0.3123436871283996,
+        "growth": -0.0997501763120118,
+        "inflation": 0.14134185498781257,
+        "monetary_policy": -0.2363038636508314,
+        "financial_conditions": 0.21742498626460788
+      },
+      {
+        "date": "2019-08-31",
+        "regime": "expansion",
+        "confidence": 0.40730158059620863,
+        "growth": 0.08702223963639824,
+        "inflation": 0.1238097109659223,
+        "monetary_policy": -0.12566040281876437,
+        "financial_conditions": 0.11175135477970279
+      },
+      {
+        "date": "2019-09-30",
+        "regime": "late_cycle",
+        "confidence": 0.3494824656482438,
+        "growth": -0.05230442608064254,
+        "inflation": 0.16815773074641552,
+        "monetary_policy": 0.008704961416416801,
+        "financial_conditions": 0.13538341254788788
+      },
+      {
+        "date": "2019-10-31",
+        "regime": "late_cycle",
+        "confidence": 0.28789589647612507,
+        "growth": -0.15531849509448217,
+        "inflation": 0.1736539435354557,
+        "monetary_policy": 0.092700750835385,
+        "financial_conditions": 0.2306360185939781
+      },
+      {
+        "date": "2019-11-30",
+        "regime": "expansion",
+        "confidence": 0.37245183371115104,
+        "growth": 0.06250675602936563,
+        "inflation": 0.16502691842482495,
+        "monetary_policy": 0.06792974066071894,
+        "financial_conditions": 0.24970812100461487
+      },
+      {
+        "date": "2019-12-31",
+        "regime": "late_cycle",
+        "confidence": 0.30624406287704786,
+        "growth": -0.030320963367849896,
+        "inflation": 0.11318797127571997,
+        "monetary_policy": 0.10168984245307537,
+        "financial_conditions": 0.2551056675069746
+      },
+      {
+        "date": "2020-01-31",
+        "regime": "late_cycle",
+        "confidence": 0.3961250168832384,
+        "growth": -0.04254937870426286,
+        "inflation": 0.10214840636987382,
+        "monetary_policy": 0.11434322690373212,
+        "financial_conditions": 0.16565189522089505
+      },
+      {
+        "date": "2020-02-29",
+        "regime": "expansion",
+        "confidence": 0.342320987830785,
+        "growth": 0.14117327098438245,
+        "inflation": 0.118622275640063,
+        "monetary_policy": 0.12671448808952332,
+        "financial_conditions": -0.19850595092646928
+      },
+      {
+        "date": "2020-03-31",
+        "regime": "recession",
+        "confidence": 0.6284474586251411,
+        "growth": -0.772840488687819,
+        "inflation": 0.36498659335842104,
+        "monetary_policy": 0.32755645603176614,
+        "financial_conditions": -0.6951380894184382
+      },
+      {
+        "date": "2020-04-30",
+        "regime": "recession",
+        "confidence": 0.687488074138449,
+        "growth": -0.9659873305030563,
+        "inflation": 0.6860840719492998,
+        "monetary_policy": 0.3732350006434653,
+        "financial_conditions": -0.5036101189475171
+      },
+      {
+        "date": "2020-05-31",
+        "regime": "late_cycle",
+        "confidence": 0.2853050259495922,
+        "growth": -0.08086989364149764,
+        "inflation": 0.6741991796930105,
+        "monetary_policy": 0.3872128042857075,
+        "financial_conditions": -0.1874003336691259
+      },
+      {
+        "date": "2020-06-30",
+        "regime": "expansion",
+        "confidence": 0.26652266086537174,
+        "growth": 0.0518062657268838,
+        "inflation": 0.6333370570014805,
+        "monetary_policy": 0.3887792369741638,
+        "financial_conditions": -0.19467343782679236
+      },
+      {
+        "date": "2020-07-31",
+        "regime": "expansion",
+        "confidence": 0.2903603158839839,
+        "growth": 0.019652458325353346,
+        "inflation": 0.47876341744756507,
+        "monetary_policy": 0.38056912577166874,
+        "financial_conditions": 0.0029187806502050124
+      },
+      {
+        "date": "2020-08-31",
+        "regime": "late_cycle",
+        "confidence": 0.27069673666281735,
+        "growth": -0.025197673597997277,
+        "inflation": 0.31701780212322184,
+        "monetary_policy": 0.36575159059812085,
+        "financial_conditions": 0.019673705632479235
+      },
+      {
+        "date": "2020-09-30",
+        "regime": "recovery",
+        "confidence": 0.35134843512073355,
+        "growth": -0.07620821654027297,
+        "inflation": 0.3380956242729058,
+        "monetary_policy": 0.3039458992540726,
+        "financial_conditions": -0.041664046226310945
+      },
+      {
+        "date": "2020-10-31",
+        "regime": "recovery",
+        "confidence": 0.391725198689185,
+        "growth": -0.08036155610585018,
+        "inflation": 0.37491847784516497,
+        "monetary_policy": 0.30172376617722596,
+        "financial_conditions": -0.11887514599317378
+      },
+      {
+        "date": "2020-11-30",
+        "regime": "late_cycle",
+        "confidence": 0.25113716394248203,
+        "growth": -0.16919909553135992,
+        "inflation": 0.3359747939184557,
+        "monetary_policy": 0.29154695313815815,
+        "financial_conditions": 0.17285001077696693
+      },
+      {
+        "date": "2020-12-31",
+        "regime": "late_cycle",
+        "confidence": 0.324465094201586,
+        "growth": -0.18163680107358132,
+        "inflation": 0.2619413463413762,
+        "monetary_policy": 0.30505789657420135,
+        "financial_conditions": 0.16892901014000403
+      },
+      {
+        "date": "2021-01-31",
+        "regime": "late_cycle",
+        "confidence": 0.36521079434102593,
+        "growth": -0.04028372792756042,
+        "inflation": 0.20228737037998273,
+        "monetary_policy": 0.3276458409600685,
+        "financial_conditions": 0.06815075848877662
+      },
+      {
+        "date": "2021-02-28",
+        "regime": "late_cycle",
+        "confidence": 0.3893200058163528,
+        "growth": -0.21605379666047442,
+        "inflation": 0.17226027068934818,
+        "monetary_policy": 0.36251481230324245,
+        "financial_conditions": 0.13580843466048526
+      },
+      {
+        "date": "2021-03-31",
+        "regime": "expansion",
+        "confidence": 0.49201517403291084,
+        "growth": 0.3548837030149294,
+        "inflation": -0.17504747264244613,
+        "monetary_policy": 0.19123979787756445,
+        "financial_conditions": 0.2735544852538754
+      },
+      {
+        "date": "2021-04-30",
+        "regime": "late_cycle",
+        "confidence": 0.504965826893542,
+        "growth": 0.4044612273976476,
+        "inflation": -0.6357689468585571,
+        "monetary_policy": 0.14325534001263185,
+        "financial_conditions": 0.3158251021141638
+      },
+      {
+        "date": "2021-05-31",
+        "regime": "late_cycle",
+        "confidence": 0.7657165031373356,
+        "growth": 0.5300890383065696,
+        "inflation": -0.7258392167619606,
+        "monetary_policy": 0.13128879193395618,
+        "financial_conditions": 0.33487288263724346
+      },
+      {
+        "date": "2021-06-30",
+        "regime": "late_cycle",
+        "confidence": 0.7678278613763292,
+        "growth": 0.5274961212513011,
+        "inflation": -0.7132727564705467,
+        "monetary_policy": 0.09432272959890495,
+        "financial_conditions": 0.3471764744841603
+      },
+      {
+        "date": "2021-07-31",
+        "regime": "late_cycle",
+        "confidence": 0.5012409175405566,
+        "growth": 0.36546118649999476,
+        "inflation": -0.7348799627158997,
+        "monetary_policy": 0.08600256786757042,
+        "financial_conditions": 0.2825848049286879
+      },
+      {
+        "date": "2021-08-31",
+        "regime": "late_cycle",
+        "confidence": 0.5009167567003876,
+        "growth": 0.3633063066745057,
+        "inflation": -0.7088237087653797,
+        "monetary_policy": 0.09377025593683445,
+        "financial_conditions": 0.28991843557592145
+      },
+      {
+        "date": "2021-09-30",
+        "regime": "late_cycle",
+        "confidence": 0.4093927088173993,
+        "growth": 0.3168102612020936,
+        "inflation": -0.7247400786573716,
+        "monetary_policy": 0.11010653074415681,
+        "financial_conditions": 0.20554150158551487
+      },
+      {
+        "date": "2021-10-31",
+        "regime": "late_cycle",
+        "confidence": 0.47323163697880405,
+        "growth": 0.3542667274672926,
+        "inflation": -0.7539473643365291,
+        "monetary_policy": 0.08903804857281156,
+        "financial_conditions": 0.3096779976755177
+      },
+      {
+        "date": "2021-11-30",
+        "regime": "late_cycle",
+        "confidence": 0.6031879372266109,
+        "growth": 0.4150125540804939,
+        "inflation": -0.7754372742859049,
+        "monetary_policy": 0.06944488226522703,
+        "financial_conditions": 0.10050684564533256
+      },
+      {
+        "date": "2021-12-31",
+        "regime": "late_cycle",
+        "confidence": 0.45988633712423277,
+        "growth": 0.3474239460400505,
+        "inflation": -0.7892929325062961,
+        "monetary_policy": 0.058387380251041926,
+        "financial_conditions": 0.22047371855372733
+      },
+      {
+        "date": "2022-01-31",
+        "regime": "late_cycle",
+        "confidence": 0.2530610555217131,
+        "growth": 0.16613195749250448,
+        "inflation": -0.7565499979328539,
+        "monetary_policy": 0.014493955679803227,
+        "financial_conditions": 0.0813325029738534
+      },
+      {
+        "date": "2022-02-28",
+        "regime": "late_cycle",
+        "confidence": 0.643713843969687,
+        "growth": 0.4337822020795085,
+        "inflation": -0.7899206378935318,
+        "monetary_policy": -0.010745978193502304,
+        "financial_conditions": -0.05579691242216719
+      },
+      {
+        "date": "2022-03-31",
+        "regime": "late_cycle",
+        "confidence": 0.3194290394264437,
+        "growth": 0.27763407754126124,
+        "inflation": -0.8372295904816057,
+        "monetary_policy": -0.08048036397598501,
+        "financial_conditions": 0.1322055173871876
+      },
+      {
+        "date": "2022-04-30",
+        "regime": "late_cycle",
+        "confidence": 0.34793740653541355,
+        "growth": 0.12070096414658013,
+        "inflation": -0.8568590471093968,
+        "monetary_policy": -0.08735241992992882,
+        "financial_conditions": -0.11171242365935208
+      },
+      {
+        "date": "2022-05-31",
+        "regime": "late_cycle",
+        "confidence": 0.27310017916770934,
+        "growth": 0.15853356552861983,
+        "inflation": -0.8208974355369495,
+        "monetary_policy": -0.2133856835565935,
+        "financial_conditions": -0.09514573098595784
+      },
+      {
+        "date": "2022-06-30",
+        "regime": "late_cycle",
+        "confidence": 0.24395698485008344,
+        "growth": 0.17668946729408574,
+        "inflation": -0.7556587514386006,
+        "monetary_policy": -0.39147216472079566,
+        "financial_conditions": -0.171678320713757
+      },
+      {
+        "date": "2022-07-31",
+        "regime": "late_cycle",
+        "confidence": 0.307764087759918,
+        "growth": 0.1409655661369445,
+        "inflation": -0.7937191601265423,
+        "monetary_policy": -0.4841440324150481,
+        "financial_conditions": -0.05237979989247887
+      },
+      {
+        "date": "2022-08-31",
+        "regime": "late_cycle",
+        "confidence": 0.3070359927223135,
+        "growth": 0.1415087940347383,
+        "inflation": -0.7841270575870273,
+        "monetary_policy": -0.5329960234895519,
+        "financial_conditions": -0.081382635580488
+      },
+      {
+        "date": "2022-09-30",
+        "regime": "late_cycle",
+        "confidence": 0.3169818167088254,
+        "growth": 0.14147379359688858,
+        "inflation": -0.7179498524513203,
+        "monetary_policy": -0.6243874866937197,
+        "financial_conditions": -0.2338289165899843
+      },
+      {
+        "date": "2022-10-31",
+        "regime": "late_cycle",
+        "confidence": 0.3171180271115375,
+        "growth": 0.06076785856239597,
+        "inflation": -0.787348132841914,
+        "monetary_policy": -0.6484637494160185,
+        "financial_conditions": -0.12923690040132169
+      },
+      {
+        "date": "2022-11-30",
+        "regime": "late_cycle",
+        "confidence": 0.21117344683732822,
+        "growth": 0.011140570076181312,
+        "inflation": -0.7326924763243615,
+        "monetary_policy": -0.688795862179801,
+        "financial_conditions": -0.012303711283000196
+      },
+      {
+        "date": "2022-12-31",
+        "regime": "late_cycle",
+        "confidence": 0.26555264857078026,
+        "growth": -0.03328160432822105,
+        "inflation": -0.683536751026991,
+        "monetary_policy": -0.6972566376167524,
+        "financial_conditions": 0.00041326677732033643
+      },
+      {
+        "date": "2023-01-31",
+        "regime": "late_cycle",
+        "confidence": 0.3590460460452084,
+        "growth": 0.08771613484194231,
+        "inflation": -0.6542448420735243,
+        "monetary_policy": -0.6925840715244672,
+        "financial_conditions": 0.10943127516576134
+      },
+      {
+        "date": "2023-02-28",
+        "regime": "late_cycle",
+        "confidence": 0.19908280163026945,
+        "growth": 0.006237623513259615,
+        "inflation": -0.6721175733880194,
+        "monetary_policy": -0.7113312019937714,
+        "financial_conditions": 0.04682379271693242
+      },
+      {
+        "date": "2023-03-31",
+        "regime": "late_cycle",
+        "confidence": 0.3465997747392864,
+        "growth": -0.08819744172018164,
+        "inflation": -0.6011922392923061,
+        "monetary_policy": -0.5991288649557616,
+        "financial_conditions": 0.02785620510096055
+      },
+      {
+        "date": "2023-04-30",
+        "regime": "late_cycle",
+        "confidence": 0.32875403644231904,
+        "growth": 0.06292806900916834,
+        "inflation": -0.5798323282816032,
+        "monetary_policy": -0.5910760559453934,
+        "financial_conditions": 0.10560074512570222
+      },
+      {
+        "date": "2023-05-31",
+        "regime": "late_cycle",
+        "confidence": 0.3300927331662811,
+        "growth": -0.056749332923541895,
+        "inflation": -0.5428465329295824,
+        "monetary_policy": -0.6438895968580809,
+        "financial_conditions": 0.05737188234315895
+      },
+      {
+        "date": "2023-06-30",
+        "regime": "late_cycle",
+        "confidence": 0.32636321426471904,
+        "growth": -0.06143888153810733,
+        "inflation": -0.4219775090898518,
+        "monetary_policy": -0.6691108666296298,
+        "financial_conditions": 0.20243534402285773
+      },
+      {
+        "date": "2023-07-31",
+        "regime": "late_cycle",
+        "confidence": 0.21219944780292058,
+        "growth": 0.014050165297299869,
+        "inflation": -0.48274419334501295,
+        "monetary_policy": -0.6664932306651749,
+        "financial_conditions": 0.24569946520724845
+      },
+      {
+        "date": "2023-08-31",
+        "regime": "late_cycle",
+        "confidence": 0.27770319511690766,
+        "growth": -0.03945268906127893,
+        "inflation": -0.42947448358373147,
+        "monetary_policy": -0.6322136756265763,
+        "financial_conditions": 0.2424256420017564
+      },
+      {
+        "date": "2023-09-30",
+        "regime": "late_cycle",
+        "confidence": 0.2676644027631209,
+        "growth": -0.03315215590924845,
+        "inflation": -0.4337111148555002,
+        "monetary_policy": -0.6534212026685777,
+        "financial_conditions": 0.19478192235638703
+      },
+      {
+        "date": "2023-10-31",
+        "regime": "late_cycle",
+        "confidence": 0.35195447919380285,
+        "growth": -0.06841805874374533,
+        "inflation": -0.4177653058367268,
+        "monetary_policy": -0.6448710372268668,
+        "financial_conditions": 0.15301890930800932
+      },
+      {
+        "date": "2023-11-30",
+        "regime": "late_cycle",
+        "confidence": 0.2721879270146868,
+        "growth": -0.03155551382848986,
+        "inflation": -0.3459609187195079,
+        "monetary_policy": -0.5595261454983227,
+        "financial_conditions": 0.2665401091696935
+      },
+      {
+        "date": "2023-12-31",
+        "regime": "late_cycle",
+        "confidence": 0.2378246080811823,
+        "growth": -0.0062737743492467775,
+        "inflation": -0.27249590511970107,
+        "monetary_policy": -0.4440594451829514,
+        "financial_conditions": 0.26581014173977663
+      },
+      {
+        "date": "2024-01-31",
+        "regime": "late_cycle",
+        "confidence": 0.31070431176450986,
+        "growth": -0.11163946830666535,
+        "inflation": -0.2744223805967987,
+        "monetary_policy": -0.4395295440008502,
+        "financial_conditions": 0.2534204848686261
+      },
+      {
+        "date": "2024-02-29",
+        "regime": "late_cycle",
+        "confidence": 0.25691501262938543,
+        "growth": -0.01615475561276823,
+        "inflation": -0.26817999372044415,
+        "monetary_policy": -0.44864024335881286,
+        "financial_conditions": 0.2773604319366615
+      },
+      {
+        "date": "2024-03-31",
+        "regime": "late_cycle",
+        "confidence": 0.2961514672490624,
+        "growth": -0.034375495276279894,
+        "inflation": -0.29293297868823864,
+        "monetary_policy": -0.4143656970223908,
+        "financial_conditions": 0.29250402103013656
+      },
+      {
+        "date": "2024-04-30",
+        "regime": "late_cycle",
+        "confidence": 0.3676100642984211,
+        "growth": -0.08406501776282177,
+        "inflation": -0.3030663263250809,
+        "monetary_policy": -0.44136619320882375,
+        "financial_conditions": 0.2449060528254316
+      },
+      {
+        "date": "2024-05-31",
+        "regime": "late_cycle",
+        "confidence": 0.2842434128845573,
+        "growth": -0.028249133943443635,
+        "inflation": -0.2496727753633876,
+        "monetary_policy": -0.43073474809402845,
+        "financial_conditions": 0.28991813022371216
+      },
+      {
+        "date": "2024-06-30",
+        "regime": "late_cycle",
+        "confidence": 0.3850348380098948,
+        "growth": -0.07297165460979103,
+        "inflation": -0.19500767719811676,
+        "monetary_policy": -0.4504526520889161,
+        "financial_conditions": 0.25280045594046946
+      },
+      {
+        "date": "2024-07-31",
+        "regime": "late_cycle",
+        "confidence": 0.37395818565990724,
+        "growth": -0.09331997870694478,
+        "inflation": -0.18891371769704315,
+        "monetary_policy": -0.38203546980470127,
+        "financial_conditions": 0.16965146159994904
+      },
+      {
+        "date": "2024-08-31",
+        "regime": "late_cycle",
+        "confidence": 0.3878970658936935,
+        "growth": -0.08771958348277765,
+        "inflation": -0.1478373972141603,
+        "monetary_policy": -0.31803629438348713,
+        "financial_conditions": 0.2179412980001801
+      },
+      {
+        "date": "2024-09-30",
+        "regime": "late_cycle",
+        "confidence": 0.41597689725283027,
+        "growth": -0.08083974387248286,
+        "inflation": -0.12863953022210925,
+        "monetary_policy": -0.22669692615968873,
+        "financial_conditions": 0.20804619153022053
+      },
+      {
+        "date": "2024-10-31",
+        "regime": "late_cycle",
+        "confidence": 0.3946002682966035,
+        "growth": -0.09442592423390156,
+        "inflation": -0.18255542587131235,
+        "monetary_policy": -0.22447321476491588,
+        "financial_conditions": 0.14966294811590652
+      },
+      {
+        "date": "2024-11-30",
+        "regime": "late_cycle",
+        "confidence": 0.32487494193606054,
+        "growth": -0.029925985527644652,
+        "inflation": -0.17588056393058865,
+        "monetary_policy": -0.20878415337251388,
+        "financial_conditions": 0.25213596925169485
+      },
+      {
+        "date": "2024-12-31",
+        "regime": "expansion",
+        "confidence": 0.2774969006955697,
+        "growth": 0.026433242231861363,
+        "inflation": -0.2132010678001068,
+        "monetary_policy": -0.1697707618147059,
+        "financial_conditions": 0.18907201193980883
+      },
+      {
+        "date": "2025-01-31",
+        "regime": "late_cycle",
+        "confidence": 0.3104397204893589,
+        "growth": -0.04839262473134623,
+        "inflation": -0.2300221788256579,
+        "monetary_policy": -0.18530679030194747,
+        "financial_conditions": 0.22731356967758043
+      },
+      {
+        "date": "2025-02-28",
+        "regime": "late_cycle",
+        "confidence": 0.27414323816546665,
+        "growth": -0.0006471536222402636,
+        "inflation": -0.22647968070755387,
+        "monetary_policy": -0.20519731979441946,
+        "financial_conditions": 0.1546869505952697
+      }
+    ],
+    "point_in_time": false,
+    "lookback_years": 20
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "cma",
+    "agent": "cma-judge",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:16:17.357114Z",
+    "produced_by": "hybrid",
+    "provenance": {},
+    "inputs": [
+      {
+        "contract": "cma_methods",
+        "path": "cma/us_small_cap/cma_methods.json",
+        "sha256": null
+      },
+      {
+        "contract": "signals",
+        "path": "cma/us_small_cap/signals.json",
+        "sha256": null
+      },
+      {
+        "contract": "historical_stats",
+        "path": "cma/us_small_cap/historical_stats.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-opus-5-5",
+        "tier": "flagship",
+        "effort": "high",
+        "input_tokens": 3775,
+        "output_tokens": 2529,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.10096,
+        "attempts": 1
+      }
+    ],
+    "report_path": "cma/us_small_cap/cma.md",
+    "seed": null
+  },
+  "body": {
+    "asset_id": "us_small_cap",
+    "horizon_years": 3,
+    "expected_return_pct": 9.69,
+    "volatility_pct": 19.6299,
+    "method_range": [
+      8.0402,
+      12.2554
+    ],
+    "judgment": {
+      "selection": "custom_blend",
+      "method_weights": [
+        {
+          "method": "historical_erp",
+          "weight": 0.15
+        },
+        {
+          "method": "regime_adjusted",
+          "weight": 0.3
+        },
+        {
+          "method": "bl_equilibrium",
+          "weight": 0.25
+        },
+        {
+          "method": "inverse_gordon",
+          "weight": 0.3
+        }
+      ],
+      "expected_return_pct": 9.69,
+      "confidence": "low",
+      "dispersion": "moderate",
+      "regime_logic": "Stage 1 calls late-cycle with stagflationary risk, but only at low confidence (0.35), with 20-35% recession odds. Exhibit 4 says late-cycle should tilt toward the regime-adjusted and valuation methods, so I raised regime_adjusted and inverse_gordon to 30% each, above their auto-blend weights of 23% and 24%. Regime_adjusted is predictive: it uses the three years after past late-cycle months, where the excess return was +5.58% against +7.94% unconditional. Its 111-month sample and 0.65 credibility weight are reasonable. Russell 2000 is the most rate-sensitive equity sleeve because of its floating-rate and short-maturity debt. With monetary policy scored at -0.21 and inflation sticky, short rates are unlikely to fall fast enough to relieve interest coverage. That risk sits on the downside, so I cut historical_erp rather than lean on it. I did not go further toward the Gordon floor because the regime call is low-confidence and growth is scored flat, not negative.",
+      "valuation_context": "The asset file says index-level P/E and CAPE are unreliable here, because roughly 40% of constituents lose money. The pipeline agrees: implied_erp_cape is unavailable because WRDS aggregate earnings are negative, and I did not substitute any P/E-based figure. The primary lens is relative value against large cap on price/book and EV/sales. That discount is widely reported as historically wide, but no metric for it is in this run's inputs, so it enters only qualitatively. It argues against putting the estimate at the Gordon floor. Inverse_gordon (8.04%) is a building block of net payout plus nominal GDP. It has no valuation-drift term, since there is no long anchor outside US large cap, and the low payout reflects small firms retaining cash rather than a rich price. I treat it as a conservative anchor, not as a valuation signal. Against corporate debt, the 9.69% estimate is about 5.5pp over the 4.20% T-bill. That leaves only a modest premium over high-yield starting yields, which were in the high single digits at the as-of date (not in this run's inputs) and come with less than half the volatility. Small caps therefore earn their place mainly on the relative discount to large cap, not on beating credit outright.",
+      "signal_alignment": "The composite is weakly bullish at +0.10, and the macro alignment signals are all near zero. The asset's measured correlations with the dimension scores are small, so the macro picture gives no directional push. The technical signals conflict. Relative momentum (+0.56) and mean reversion (+0.28) are positive, the latter because a 3-year return of 3.2% a year leaves room for catch-up. Trend is negative (-0.24): price is below its 10-month moving average after the Q1 2025 drawdown. Mean reversion modestly supports not sitting at the bottom of the range, and the broken trend argues against the historical figure. Net, the signals neither confirm nor overturn the methods, so I did not move the estimate on them.",
+      "rationale": "I used a custom blend: 15% historical_erp, 30% regime_adjusted, 25% bl_equilibrium and 30% inverse_gordon, giving 9.69%. That is slightly below the 10.09% auto-blend and inside the range of 8.04-12.26%.\n\nThe main departure is cutting historical_erp from 29% to 15%. Its +8.06% excess return comes from a 1990-2025 sample with a secular fall in rates, which flattered the most rate-sensitive equity sleeve. It also overstates the forward small-size premium, which has been weak for a decade (10-year return 7.18% against 9.18% since 1990).\n\nRegime_adjusted and inverse_gordon get the late-cycle tilt. BL_equilibrium is kept at 25% as a cross-check consistent with the covariance matrix. Its 4.84% implied premium at a 5.3% ETF weight is reasonable for an asset with about 20% volatility.\n\nPer the asset file, I excluded the CAPE route and did not proxy it with index P/E. The estimate is set against large cap and credit: it implies a Sharpe ratio of about 0.28, which is defensible only on the wide relative discount to large cap.\n\nIt is a mostly domestic asset with a direct short-rate channel, so in a stagflationary late cycle the risks are skewed down. Confidence is low given the 0.35 regime confidence and 19.6% volatility. The governing IPS (config/ips.yaml) is ratified."
+    }
+  }
+}

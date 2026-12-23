@@ -1,0 +1,183 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "peer_review",
+    "agent": "review-volatility-targeting",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:24:07.556245Z",
+    "produced_by": "llm",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261219T171314Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261203T213443Z",
+        "sha256": "84dfadb501ea9d84239aaba73b2d181748da7e3177f4b279583e4af32a664c06"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      },
+      {
+        "contract": "pc_proposal",
+        "path": "pc/equal_weight/pc_proposal.json",
+        "sha256": null
+      },
+      {
+        "contract": "cro_report",
+        "path": "review/equal_weight/cro_report.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 3937,
+        "output_tokens": 2702,
+        "cache_read_tokens": 3401,
+        "cost_usd": 0.0355742,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": 461512445
+  },
+  "body": {
+    "reviewer_agent_id": "volatility_targeting",
+    "reviewer_category": "heuristic",
+    "reviewed_agent_id": "equal_weight",
+    "reviewed_category": "heuristic",
+    "kind": "intra_category",
+    "strengths": [
+      "The execution is clean. All 18 weights are 1/18 = 5.56%, the effective N of 18.0 matches the Meucci entropy measure, and the active weights reconcile exactly to a 60/30/10 benchmark (us_large_cap 5.6-60 = -54.4, intermediate_treasuries 5.6-30 = -24.4, ig_corporates 5.6-10 = -4.4). There is no degenerate input, repair step or leverage to hide.",
+      "It passes the ex-ante IPS checks on return, volatility and tracking error. The 9.30% ex-ante volatility is inside the band, and the 3.63% tracking error is about 60% of the 6% budget, so it is a usable compliant candidate.",
+      "The proposal is candid about its own limits. It says it is blind to risk, that the Sharpe of 0.30 is judged by other methods' yardstick, and that it cannot claim full compliance because the drawdown limit is checked afterwards.",
+      "The estimation-error argument fits this setting. The CMAs are judged forecasts and the covariance comes from a finite sample. A portfolio that uses neither is a useful robustness anchor for an ensemble.",
+      "Backtest volatility of 8.49% against 9.30% ex-ante is consistent, and the backtest Sharpe of 0.55 is respectable. Nothing in the realised risk suggests a covariance failure."
+    ],
+    "weaknesses": [
+      "Its own invalidation conditions are already met. The backtest drawdown of -26.65% breaches the -25% limit, and risk contributions are visibly unequal. Calling it a 'clean, compliant reference portfolio' is stronger than the evidence supports.",
+      "Equal weight is not assumption-free. The 18-asset universe is itself the bet. Four overlapping US equity sleeves plus intl_developed and EM put 33% in equity, and REITs, HY and commodities add equity beta on top. Equal capital across an unevenly redundant universe is a hidden concentration in equity and growth risk. The effective-N figure of 18.0 measures capital dispersion, not risk dispersion, so it overstates diversification.",
+      "The DeMiguel-Garlappi-Uppal result is about mean-variance and its extensions, which need expected returns. Covariance-only methods (risk parity, HRP, min-variance, volatility scaling) avoid return-forecast error entirely. They also need far less data than mean-variance. The 1/N case is therefore weaker against those methods than the proposal suggests.",
+      "The drawdown breach comes from the structure of the portfolio: equity-like sleeves of 33% plus 16.7% in REITs, HY and commodities, with only about 11% in cash and short Treasuries. It would bite in the stock-bond-down, credit-widening episodes that matter late in a cycle. The CRO calls the backtest a floor because the panel omits a 1970s-style inflation episode, so the true breach risk is probably larger than -26.65%.",
+      "Tracking error and the 54-point underweight in US large cap are accidents of the method, not chosen positions. Benchmark-relative results will diverge for long stretches, and the portfolio uses much of the tracking-error budget without a view behind it.",
+      "Cash and short Treasuries at 11% drag expected return, and long_treasuries, gold and commodities each sit at full weight. This is the opposite of defensive positioning in a late-cycle regime.",
+      "The late-cycle argument that correlations rise and volatility estimates lag is asserted, not shown. It also cuts against equal weight, which has no defence against rising equity-credit-commodity correlation."
+    ],
+    "technical_errors": [],
+    "score": 0.55,
+    "rationale": "Judged as the method it claims to be, the execution is correct. The weights, effective N, active weights and tracking error are all internally consistent, and there is no estimator to misapply. The weak point is the premise. 1/N is presented as assumption-free and robust, but it carries an implicit universe bet. The universe has heavy equity overlap and many high-volatility sleeves. That produces a drawdown breach of the -25% limit, and the proposal lists this breach among its own invalidation conditions. The breach is modest and measured on one path, and the hard limits bind only on the CIO's final portfolio, so I do not treat it as disqualifying. It does mean the 'compliant anchor' label is only partly earned. Its value to the ensemble is as an estimation-free diversifier of capital, not of risk. Anyone using it as a counterweight should expect it to add equity-like drawdown exposure, not remove it. I score it as an acceptable, transparent baseline with a real risk flaw."
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "vote",
+    "agent": "vote-cvar-minimization",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:25:05.779433Z",
+    "produced_by": "llm",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261219T171314Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261203T213443Z",
+        "sha256": "84dfadb501ea9d84239aaba73b2d181748da7e3177f4b279583e4af32a664c06"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 328,
+        "output_tokens": 1714,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0471735,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": null
+  },
+  "body": {
+    "voter_agent_id": "cvar_minimization",
+    "top_five": [
+      "resampled_efficient_frontier",
+      "risk_parity",
+      "tail_risk_parity",
+      "inverse_variance",
+      "inverse_volatility"
+    ],
+    "bottom_flag": "adversarial_diversifier",
+    "rationale": "IPS status: ratified, as given in my instructions. I ranked on covariance-based robustness and clean IPS compliance, which fits the late-cycle regime (paper section 4.3), and used the reviews to break ties. 1) resampled_efficient_frontier: no hard breaches, Sharpe 0.35 (the best of the clean portfolios), effective N 13.0 and CRO risk 0.42. The reviews found no technical error. The main caveat is that it needs unbiased CMAs and sits at the 8% volatility floor, which is a minor flaw. 2) risk_parity: no breaches, CRO 0.48, effective N 14.7, and the covariance-only premise suits late cycle. The reviewer's points were an implicit equal-Sharpe assumption and a small numerical slip, neither of which is serious. 3) tail_risk_parity: no breaches, CRO 0.47, and a drawdown of -20.9%. The reviews say its weights are coherent. Its weaknesses are reliance on the 1993+ disinflation sample and a 'diversified in risk' claim that rests on capital-weight statistics, so it ranks below risk_parity. 4) inverse_variance: no breaches, CRO 0.44 and a drawdown of -21.1%. Its arithmetic reconciled, and the only quibble was HY weighted slightly above IG. 5) inverse_volatility: no breaches and effective N 15.1, but a -23.8% drawdown leaves little headroom to the -25% limit, and reviewers found two loosely stated claims about Sharpe and credit exposure. These are errors in the write-up and not in the weights. Together these five span the return_optimized, risk_structured, non_traditional and heuristic families. The first choice beats the fifth because it has a higher Sharpe (0.35 vs 0.28), a lower CRO score (0.42 vs 0.53), more drawdown headroom (-23.6% vs -23.8%, with a cleaner review record) and resampling that guards against CMA noise, while inverse_volatility has no mechanism to respond to correlation or drawdown risk. I flag adversarial_diversifier not reflexively but on its numbers: three hard breaches (volatility, a -53.1% drawdown and tracking error), a CRO score of 0.94, two assets and effective N 1.8. Its weights also depend on the centroid of the other proposals. The CIO should not lean on it, though its orthogonality may still be useful as a small sleeve."
+  }
+}

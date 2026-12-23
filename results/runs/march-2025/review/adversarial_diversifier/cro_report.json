@@ -1,0 +1,220 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "cro_report",
+    "agent": "cro",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:20:18.620010Z",
+    "produced_by": "hybrid",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261219T171314Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261203T213443Z",
+        "sha256": "84dfadb501ea9d84239aaba73b2d181748da7e3177f4b279583e4af32a664c06"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 2650,
+        "output_tokens": 3901,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0545925,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": null
+  },
+  "body": {
+    "portfolio_agent_id": "adversarial_diversifier",
+    "method": "Adversarial diversifier",
+    "category": "non_traditional",
+    "ex_ante_volatility_pct": 19.39015903656175,
+    "backtest_volatility_pct": 17.969028973829833,
+    "var_95_pct": 7.9968628990392725,
+    "cvar_95_pct": 11.259244430404676,
+    "max_drawdown_pct": -53.115823219425664,
+    "backtest_sharpe": 0.4514445469807551,
+    "ex_ante_tracking_error_pct": 12.003548838611191,
+    "backtest_months": 381,
+    "effective_n": 1.752928199598144,
+    "concentration_hhi": 0.6259530853247772,
+    "factor_tilts": {
+      "active_cash": 0.0,
+      "active_equity": 0.4,
+      "active_fixed_income": -0.4,
+      "active_real_assets": 0.0,
+      "benchmark_beta": 1.5770295876948415
+    },
+    "ips_compliance": {
+      "compliant": false,
+      "violations": [
+        {
+          "rule": "objectives.volatility",
+          "severity": "hard",
+          "message": "expected volatility 19.39% outside the 8.0-12.0% band",
+          "observed": 19.39015903656175,
+          "limit": 12.0,
+          "entity": null
+        },
+        {
+          "rule": "objectives.max_drawdown",
+          "severity": "hard",
+          "message": "maximum drawdown -53.12% breaches the -25.0% limit",
+          "observed": -53.115823219425664,
+          "limit": -25.0,
+          "entity": null
+        },
+        {
+          "rule": "active_risk.tracking_error",
+          "severity": "hard",
+          "message": "ex-ante tracking error 12.00% exceeds the 6.0% budget vs. 60/40 equity-bond benchmark",
+          "observed": 12.003548838611191,
+          "limit": 6.0,
+          "entity": null
+        }
+      ],
+      "not_evaluated": []
+    },
+    "risk_score": 0.9405925488456999,
+    "risk_score_components": {
+      "volatility": 1.0,
+      "concentration": 0.6039503256379994,
+      "drawdown": 1.0,
+      "tail": 1.0,
+      "tracking_error": 1.0
+    },
+    "judgment": {
+      "key_risks": [
+        "US equity drawdown with no offset: the portfolio is 100% equity (us_small_cap 75.1%, us_value 24.9%) with zero fixed income, so the -53.12% historical drawdown is a plain equity bear market with nothing to cushion it. Benchmark beta of 1.58 against the 60/40 means a 10% benchmark decline maps to roughly a 16% loss here.",
+        "Single-factor concentration in us_small_cap: three quarters of the portfolio sits in one sleeve, which is more cyclical, more rate- and credit-sensitive, and has deeper drawdowns than large-cap equity. In a late-cycle regime this is the exposure most likely to be hit by tightening financial conditions or a growth scare.",
+        "Two highly correlated holdings mean the 1.8 effective assets overstates the diversification. The risk is close to one equity-beta bet with a small-cap tilt and a value tilt layered on it.",
+        "Return-forecast dependence: the weights are set by the distance objective subject to a Sharpe floor anchored to judged CMAs. An overstated small-cap or value CMA moves the portfolio itself, not just its expected return, and the 75/25 split between two near-substitutes is likely sensitive to small CMA differences.",
+        "Tracking error of 12.00% to a 60/40 benchmark: the active position is +40% equity and -40% fixed income. A period of equity weakness combined with bond strength, as in 2000-02, 2008 or early 2020, produces large and fast underperformance versus the policy benchmark."
+      ],
+      "concentration_assessment": "This is the method working, not failing. Maximising distance from the centroid of the other proposals under a Sharpe floor is a convex objective over the simplex, and its solution lands at or near a vertex. The two-asset outcome is therefore the objective behaving as designed, not a near-singular covariance matrix producing spurious extreme weights. Working as designed does not make the concentration benign. With a Herfindahl of 0.626, and the two sleeves being highly correlated, the effective diversification is closer to a single equity bet than the 1.8 suggests. The 75/25 split should not be read as meaningful information about small-cap versus value. The method picked the equity sleeves that the CMAs favour, and the portfolio contains no asset whose role is to lose less when equities fall.",
+      "tail_risk_assessment": "The tail is severe and is largely credible for this asset mix. The 1993-2025 panel contains the 2000-02 bust, the 2008-09 crisis and the 2020 crash, which are the main historical episodes for US equity, so the -53.12% maximum drawdown is not obviously understated on the grounds that the panel misses the relevant history. The 8.00% monthly VaR and 11.26% CVaR show a tail about 1.4 times the VaR threshold, so losses beyond the 95th percentile are heavier than a normal fit implies. The panel does omit 1973-74, when US equities fell by roughly half amid inflation and rising rates, and the pre-1990s small-cap record, so the true worst case may be at least as bad as the figure shown. Gold, commodities and long Treasuries are not held, so the usual understated-tail concern for those assets does not apply. The more material caveat is that this is one realised path with a single peak-to-trough episode behind it. A different sequence of equity returns could have produced a deeper or shallower trough, and the drawdown figure should be read as 'at least this bad' for a 100% US equity portfolio.",
+      "ips_assessment": "All three hard breaches share one cause, 100% equity with no fixed income, so they are one finding rather than three independent ones. Volatility: ex-ante 19.39% is about 7.4 points above the 12% ceiling, so this candidate would carry equity-level risk into any blend and consume much of the volatility budget per unit of weight. Maximum drawdown: -53.12% is more than twice the -25% limit. This is the breach that matters most for a board, because it is a realised loss figure and not a model estimate, and it will be the hardest limit for the CIO to respect if this portfolio carries meaningful weight. Tracking error: 12.00% is double the 6% budget, which says this candidate is as far from the 60/40 benchmark as an all-equity portfolio can be, and will contribute heavily to active risk in any blend. The proposer's own case mentions only the volatility and tracking-error breaches. The drawdown breach is also listed, and is the largest relative to its limit. The IPS is ratified, so these limits are final. They do not disqualify the candidate. They bind on the CIO's final portfolio, and the breach shrinks with the weight given to this candidate, though drawdown and tracking error do not necessarily scale linearly with weight because of correlation with the other holdings. The blend's figures should therefore be checked directly, not inferred by pro-rating.",
+      "commentary": "The binding risk is equity drawdown. The portfolio holds only two correlated US equity sleeves and has no defensive asset, so every IPS limit that depends on loss or dispersion is breached by a wide margin. The ex-ante volatility, tracking error and drawdown breaches all come from the same all-equity, high-beta (1.58) position. The risk score of 0.94 is saturated on four of its five components: volatility, drawdown, tail and tracking error all read 1.00. The score therefore cannot show how far past the limits this portfolio sits, and the margin is large, with drawdown more than twice its limit and tracking error double its budget. Only concentration, at 0.60, leaves headroom in the score.\n\nOn ex-ante versus backtest, the two volatility figures (19.39% and 17.97%) are within about 1.4 points, so the covariance estimate is not the issue. With two assets there are few parameters to misestimate, and the shrunk matrix and the realised 381-month path agree on roughly equity-level risk. Either figure is far above the 12% ceiling, so the choice does not change the conclusion. For the tail I would trust the backtest drawdown and CVaR as the more informative figures, since they record what these sleeves actually did in 2000-02, 2008 and 2020, with the caveat that it is one path. For tracking error there is no backtest counterpart, so the ex-ante 12.00% is the figure available. The realised backtest Sharpe of 0.45 and the CMA-based Sharpe the proposer cites come from different bases, one from historical returns and the other from forward-looking forecasts, and neither should be read as expected performance.\n\nWhat this candidate would contribute to a blend is high-beta US equity exposure concentrated in small-cap, which brings drawdown and tracking-error risk in proportion to its weight and adds little diversification of its own. The reviewers and the CIO should treat the concentration as a product of the objective, not a signal about the merits of the two sleeves, and should treat its return as conditional on the CMAs. The risk is real, and it is the sort of risk a late-cycle equity sell-off would realise, but it is also well described by the metrics, with no hidden exposure beyond the equity beta and the small-cap concentration."
+    }
+  }
+}

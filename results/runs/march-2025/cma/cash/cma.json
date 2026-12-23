@@ -1,0 +1,80 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "cma",
+    "agent": "cma-judge",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:16:17.525999Z",
+    "produced_by": "hybrid",
+    "provenance": {},
+    "inputs": [
+      {
+        "contract": "cma_methods",
+        "path": "cma/cash/cma_methods.json",
+        "sha256": null
+      },
+      {
+        "contract": "signals",
+        "path": "cma/cash/signals.json",
+        "sha256": null
+      },
+      {
+        "contract": "historical_stats",
+        "path": "cma/cash/historical_stats.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-opus-5-5",
+        "tier": "flagship",
+        "effort": "high",
+        "input_tokens": 3910,
+        "output_tokens": 2436,
+        "cache_read_tokens": 7056,
+        "cost_usd": 0.06718239999999999,
+        "attempts": 1
+      }
+    ],
+    "report_path": "cma/cash/cma.md",
+    "seed": null
+  },
+  "body": {
+    "asset_id": "cash",
+    "horizon_years": 3,
+    "expected_return_pct": 3.79,
+    "volatility_pct": 0.6281,
+    "method_range": [
+      3.172,
+      4.2037
+    ],
+    "judgment": {
+      "selection": "custom_blend",
+      "method_weights": [
+        {
+          "method": "yield_building_block",
+          "weight": 0.6
+        },
+        {
+          "method": "survey_consensus",
+          "weight": 0.4
+        }
+      ],
+      "expected_return_pct": 3.79,
+      "confidence": "medium_high",
+      "dispersion": "tight",
+      "regime_logic": "The regime is late-cycle with stagflationary risk, held at low confidence (0.35), with a recession probability of 20-35%. For cash the regime matters only through the policy path. The monetary_policy score of -0.21 and flat growth point to a Fed more likely to cut than to hike over 36 months. Sticky core inflation limits how fast it can cut, and the recession tail pushes the other way, toward faster cuts. Exhibit 4's tilt toward regime-adjusted methods does not transfer to cash. The regime_adjusted candidate is just today's 4.20% T-bill plus a -0.08% excess over itself: it carries no regime-conditional view of where the bill rate goes. The regime's information enters this estimate as an expected decline in the overnight rate, not through that method.",
+      "valuation_context": "Cash has no valuation to stretch or compress. Its lens is the policy path (DTB3, DGS1MO, DFF). Today's 4.20% bill yield sits high against its own post-2008 history (yield_level +0.59). Key consideration 2 is the binding instruction here: a 3-year CMA must average the expected overnight-rate path, not quote the spot bill yield. The spot yield is the right figure for year one and an upper anchor for years two and three if easing proceeds. The SPF BILL10 of 3.17% is a 10-year average that embeds a lower long-run neutral rate. That is too low as a pure 3-year figure, but it is a fresh (Q1 2025) external read of where bills settle. The tight 1.03pp spread is a horizon mismatch between a spot yield and a decade average, not a data problem. A 60/40 blend gives 3.79%, close to the roughly 3.9% 3-year Treasury yield less a small term premium, so it is consistent with a market-implied average bill path of about 3.8%.",
+      "signal_alignment": "The composite of +0.41 is driven by trend (+0.68), momentum (+0.75), regime_fit (+0.49) and yield_level (+0.59). For cash these describe the trailing accrual at a high bill rate, not a forecast that rates stay there. Bill returns have little momentum that is independent of the policy rate. Mean_reversion (-0.78) is the more relevant technical signal here: a 36-month run of elevated bill returns is what a cutting cycle erodes. The macro alignments are small and positive, with monetary_policy_alignment at +0.15. That signal comes from cash's strong positive link to tighter policy combined with a mildly easing score, which reads as a modest headwind to future bill yields rather than support for them. On balance the signals confirm that 2025 accrues near 4.2% but do not argue against a declining path. I therefore hedge below the spot yield rather than accept the positive composite at face value.",
+      "rationale": "The final CMA is 3.79%: 60% yield_building_block (4.20%) and 40% survey_consensus (3.17%). It represents the expected average T-bill rate over three years, with no risk premium, per key consideration 2.\n\nThree candidates get zero weight: historical_erp, regime_adjusted and bl_equilibrium. Each is the 4.20% T-bill plus an excess return over itself that is essentially zero. Weighting them would merely re-count the spot yield. That redundancy is why the auto-blend (3.95%) leans too heavily on today's rate.\n\nThe spot yield anchors year one. The survey pulls the average toward a lower settled rate, which is consistent with a modest cutting cycle under a late-cycle, easing-tilted macro view. The result sits near the market-implied 3-year average.\n\nKey consideration 1 makes this the most consequential CMA in the universe. Under decision 38 it is the Sharpe-ratio risk-free rate for all 18 assets, so it must be a horizon-consistent policy path. Quoting 4.20% would understate every risky asset's excess return over three years. The blend also avoids taking a recession-sized cut as the base case.\n\nConsiderations 3-5 do not change the number but bear on how it is used:\n- Cash's roughly 0.63% volatility is the universe floor. Variance-minimising PC methods will gravitate to it absent IPS floors, and that is a construction issue, not a CMA issue.\n- At about 3.8% nominal against CPI near 3%, cash fails the CPI + 3% objective by construction.\n- Its role is liquidity and optionality, not return.\n\nThe governing IPS (config/ips.yaml) is ratified. Confidence is medium-high: the asset is near-mechanical, but the path's slope depends on a low-confidence regime call with a meaningful recession tail. The bull/bear range runs from about 4.2% (no cuts) to the low-3s (recessionary easing)."
+    }
+  }
+}

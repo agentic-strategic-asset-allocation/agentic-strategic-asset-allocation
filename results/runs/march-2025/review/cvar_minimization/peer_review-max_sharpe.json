@@ -1,0 +1,183 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "peer_review",
+    "agent": "review-cvar-minimization",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:24:07.626874Z",
+    "produced_by": "llm",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261219T171314Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261203T213443Z",
+        "sha256": "84dfadb501ea9d84239aaba73b2d181748da7e3177f4b279583e4af32a664c06"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      },
+      {
+        "contract": "pc_proposal",
+        "path": "pc/max_sharpe/pc_proposal.json",
+        "sha256": null
+      },
+      {
+        "contract": "cro_report",
+        "path": "review/max_sharpe/cro_report.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 3665,
+        "output_tokens": 2926,
+        "cache_read_tokens": 3401,
+        "cost_usd": 0.037270199999999996,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": 461512445
+  },
+  "body": {
+    "reviewer_agent_id": "cvar_minimization",
+    "reviewer_category": "non_traditional",
+    "reviewed_agent_id": "max_sharpe",
+    "reviewed_category": "return_optimized",
+    "kind": "inter_category",
+    "strengths": [
+      "The proposal states plainly that it is not the pure tangency portfolio. It moves along the long-only frontier from 5.80% to 8.00% volatility to meet the IPS band, and it says what that choice costs. The risk-taking decision is separated from the asset-attractiveness view.",
+      "Ex-ante compliance is correct on return, volatility and tracking error (4.31%). The proposal does not call itself fully compliant, because the drawdown limit is a backtest measure.",
+      "Ex-ante volatility (8.00%) and backtest volatility (7.57%) agree closely. The covariance input therefore looks adequate for the level of risk, and the weights do not come from a mis-scaled matrix.",
+      "The proposal is candid about its own fragility. It names the 42% single-sleeve weight and the 3.5 effective assets, and it concedes that the result inherits every CMA error. It gives falsifiable invalidation conditions: US value as noise, correlations rising in a late-cycle stress, and a cap that costs little Sharpe.",
+      "It offers a usable role in an ensemble: the explicit return-forecast view, best taken after a position cap or shrinkage. That is a sensible way to place a CMA-driven candidate in a late-cycle regime."
+    ],
+    "weaknesses": [
+      "The premise is fragile. The portfolio is only efficient if the judged US value premium over other equities and bonds is real and stable. Max-Sharpe turns small CMA gaps into large weights, and the proposal gives no evidence, such as a confidence level or a sensitivity of weights to CMA perturbation, that the premium can bear a 42% position. In a late-cycle regime, where the proposal itself says return forecasts deserve suspicion, that is an unsupported bet.",
+      "Diversification is overstated. The proposal says the portfolio is spread across assets with different risk drivers, but the CRO shows that nearly all the variance and the whole return forecast come from one equity sleeve. The other 39% is a cash-like short-Treasury base. The portfolio is bimodal, not diversified, and its asset count says little about where the risk sits.",
+      "The extra 2.2 points of volatility came from adding more of the same US value bet, funded from short Treasuries, not from a broader opportunity set. The marginal risk is therefore the least diversified risk in the portfolio. The proposal admits this but does not test whether a capped version reaches 8% volatility at similar Sharpe, which it names itself as the test of whether the concentration was necessary.",
+      "The backtest drawdown is -25.3%, which breaches the -25.0% limit, with drawdown saturated in the CRO score. Volatility is at the band floor and looks benign, but the tail risk is dominated by one equity sleeve. A Sharpe/volatility objective is blind to this, so the headline 0.41 Sharpe understates how much the portfolio depends on value equity not suffering a prolonged drawdown. The breach is small (30bp), so it is better read as evidence about concentration than as disqualifying.",
+      "The hedges are small and untested. Long Treasuries are 4.4% and gold is 9.0%. The 1993-2025 panel has little experience of the inflation-shock regime where stock-bond correlation turns positive. The stability of the covariance structure is assumed, not shown, and a late-cycle regime is where that assumption is most likely to fail.",
+      "Tracking error of 4.31% against the benchmark is uncompensated if the value premium is noise. The proposal cites no regime evidence that value should outperform in a late-cycle environment.",
+      "The portfolio is labelled maximum Sharpe, but at gamma 5.048 it is a mean-variance utility optimum, not the Sharpe maximiser. The claim that Sharpe 'stayed at 0.41' between 5.80% and 8.00% volatility holds only to rounding. The tangency portfolio has the strictly highest Sharpe, so the reported figures should show the small decline. The label and the portfolio should be kept apart in how the ensemble reads this proposal."
+    ],
+    "technical_errors": [],
+    "score": 0.55,
+    "rationale": "I judge the premise, not the distance from my own approach. For this portfolio to make sense, the CMA premium on US value must be accurate and persistent, and equity, gold and duration correlations must stay benign out of sample. The proposal's late-cycle argument cuts against the first condition: it says return forecasts deserve suspicion and then rests 42% of the portfolio on one of them. The execution is sound. The frontier move is explained, the ex-ante constraints are met, and ex-ante and backtest volatility agree, so I find no technical error. The substantive problems are the amplified CMA risk, a diversification story the CRO's analysis contradicts, a marginal -25.3% drawdown breach driven by the single equity sleeve, and no robustness check, such as a cap or CMA perturbation, to show the concentration is needed. The proposal is honest about these limits and positions itself as a return-view input for a capped or shrunk revision. I rate it as a competent but premise-dependent candidate, useful to the ensemble mainly as an input to a revision, and not a robust standalone portfolio."
+  }
+}

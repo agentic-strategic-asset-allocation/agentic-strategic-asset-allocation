@@ -1,0 +1,184 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "peer_review",
+    "agent": "review-tail-risk-parity",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:24:07.653090Z",
+    "produced_by": "llm",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261219T171314Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261203T213443Z",
+        "sha256": "84dfadb501ea9d84239aaba73b2d181748da7e3177f4b279583e4af32a664c06"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      },
+      {
+        "contract": "pc_proposal",
+        "path": "pc/market_cap_weight/pc_proposal.json",
+        "sha256": null
+      },
+      {
+        "contract": "cro_report",
+        "path": "review/market_cap_weight/cro_report.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 3996,
+        "output_tokens": 3373,
+        "cache_read_tokens": 3401,
+        "cost_usd": 0.042402199999999994,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": 461512445
+  },
+  "body": {
+    "reviewer_agent_id": "tail_risk_parity",
+    "reviewer_category": "non_traditional",
+    "reviewed_agent_id": "market_cap_weight",
+    "reviewed_category": "heuristic",
+    "kind": "inter_category",
+    "strengths": [
+      "The method is transparent: no expected-return or covariance input drives the weights, so the estimation-error and near-singular-matrix risks that affect optimisers do not apply. The proposer is right that the 49.7% US large-cap weight is the rule working as designed.",
+      "Ex-ante volatility (12.59%) and backtest volatility (11.83%) agree within about 0.8 points, so the shrunk covariance matrix is not misjudging this book. The IPS volatility breach is small and was disclosed openly.",
+      "The proposal states its key assumption and its invalidation conditions (sustained equity drawdown, ETF AUM not representing asset-class size), and these are the right ones. It is candid that the method has no lever to cure the breach.",
+      "As an ensemble component it is cheap, low-turnover and carries a positive equity risk premium. That is useful if the CIO needs a return-seeking leg and other candidates sit below the 8% volatility floor."
+    ],
+    "weaknesses": [
+      "Premise: the portfolio is ETF-AUM weighted, not market-cap weighted. ETF size reflects fund popularity, fees and US retail and institutional access. The result is about 74% equity, about 68% of the book in US equity and only about 5.8% in international and emerging equity. It holds just 13.5% in fixed income and 2.6% in intermediate Treasuries. The global investable portfolio holds far more bonds and far more non-US equity, so the claim that it holds what investors collectively hold fails on its own terms.",
+      "The method implicitly assumes that aggregate investor holdings are a good risk portfolio for this mandate. The IPS 8-12% volatility band and -25% drawdown limit make that false here. The backtest maximum drawdown of -40.39% is about 15 points past the limit, and benchmark beta is 1.23. The proposer's own case discusses only the 0.6-point volatility breach and says almost nothing about the drawdown breach, which is the larger problem.",
+      "Late-cycle regime: a method with no risk term concentrated in US large cap and growth is most exposed when equity valuations are stretched and equity-bond hedges may weaken. Drawdown risk is the main cost of the neutrality. The defensive sleeve is thin (long Treasuries 4.2%, gold 6.6%) and rests on a 1993-onward sample of mostly negative stock-bond correlation, so it may not hold up in an inflation shock.",
+      "The nominal diversification is overstated. Effective number of assets is 7.0, and large cap, growth, value and small cap are overlapping US equity exposures that share a single factor. The 17-of-18 assets held is not a diversification claim.",
+      "The 'neutral anchor, no model risk' pitch covers only the weights. The 7.36% expected return and 0.28 Sharpe come from the CMAs and covariance. The 0.28 is therefore not model-free, and it is not a clean bar for other methods. The backtest Sharpe is 0.61, a different historical basis.",
+      "The ensemble argument (blend with bond-heavy proposals to restore risk) assumes the CIO wants equity beta from the weakest-hedged sleeve. The sleeve carries 74% equity and a drawdown breach, so blending it in is not a cheap fix. A volatility-band repair could be achieved with less drawdown exposure."
+    ],
+    "technical_errors": [
+      "The universe is not a partition of the market. us_growth, us_value and us_small_cap are style and size subsets of, or overlap with, us_large_cap and broad US equity. Weighting by ETF market value therefore double counts parts of the US equity market. The result is a US-equity overweight that is neither a true cap-weighted portfolio nor 'no view'.",
+      "The tracking error of 3.05% is read as 'not far from the policy portfolio in risk terms'. The benchmark is itself equity-dominated (60% large cap), so low tracking error masks a -27.4% intermediate Treasury gap. Beta of 1.23, a -40.39% drawdown and a 14-point equity overweight versus 60/40 show the risk is materially different. The inference does not follow from the number."
+    ],
+    "score": 0.4,
+    "rationale": "I judged the premise, not the distance from my own method. Market-cap weighting is a coherent passive reference. It makes sense when return and covariance estimates are unreliable and the investor's risk tolerance matches the aggregate holder's. The current mandate fails that second condition: the IPS caps volatility at 12% and drawdown at -25%, and the proposal breaches both. The drawdown miss is the substantive one, about 15 points. The implementation also weakens the 'market portfolio' claim. ETF AUM and overlapping style funds give a US-equity-heavy, bond-light portfolio. That is not what investors collectively hold, and it leans on a no-opinion framing that the structure does not support. Strengths are real: transparency, no estimator risk in the weights, and honest disclosure of the volatility breach. A breach does not disqualify it as an ensemble component, and the neutral leg has some value to the CIO. But as a standalone candidate in a late-cycle regime it carries large, unhedged equity drawdown exposure and an imperfect proxy, so I score it below the midpoint."
+  }
+}

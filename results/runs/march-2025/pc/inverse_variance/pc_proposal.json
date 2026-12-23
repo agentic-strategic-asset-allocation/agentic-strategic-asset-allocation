@@ -1,0 +1,186 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "pc_proposal",
+    "agent": "pc-inverse-variance",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:18:30.857914Z",
+    "produced_by": "hybrid",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261219T171314Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261203T213443Z",
+        "sha256": "84dfadb501ea9d84239aaba73b2d181748da7e3177f4b279583e4af32a664c06"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 1188,
+        "output_tokens": 1296,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0348385,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": null
+  },
+  "body": {
+    "agent_id": "inverse_variance",
+    "method": "Inverse variance",
+    "category": "heuristic",
+    "weights": {
+      "us_large_cap": 0.038101986302133496,
+      "us_small_cap": 0.020248415078812903,
+      "us_value": 0.03581463796355378,
+      "us_growth": 0.030046403467583693,
+      "intl_developed": 0.03440439040733466,
+      "emerging_markets": 0.025803921791104405,
+      "intermediate_treasuries": 0.18066940179611998,
+      "long_treasuries": 0.04326258936363717,
+      "ig_corporates": 0.1180094996984269,
+      "hy_corporates": 0.1229563900370165,
+      "intl_sovereigns": 0.10384870677990714,
+      "intl_corporates": 0.08180574379239709,
+      "usd_em_debt": 0.0722507801176255,
+      "reits": 0.022981093208638823,
+      "gold": 0.03919144185722574,
+      "commodities": 0.030604598338482187
+    },
+    "expected_return_pct": 5.8861950492074735,
+    "expected_volatility_pct": 8.452497423273519,
+    "sharpe_ratio": 0.24799712371821697,
+    "effective_n": 12.723093951983238,
+    "ex_ante_tracking_error_pct": 4.669986485909739,
+    "ips_compliance": {
+      "compliant": true,
+      "violations": [],
+      "not_evaluated": [
+        "objectives.max_drawdown"
+      ]
+    },
+    "rationale": "Inverse variance ignores the CMAs and uses only the diagonal of the covariance matrix, so none of the estimation error in the expected-return forecasts reaches the weights. In a late-cycle regime, where return forecasts are least reliable and the agents in §4.3 favoured covariance-driven methods, that is the argument for it. The 5.89% expected return and 0.25 Sharpe are measured against the judged CMAs after the weights were set. They are a report on the portfolio, not something the method optimised.\n\nThe tilt toward intermediate Treasuries, investment-grade corporates and the other lower-volatility bond sleeves is the method working as designed. Every asset is weighted by the inverse of its variance, so equities, REITs, commodities and gold get small weights and 16 of 18 assets are held. Effective N is 12.7 and the Herfindahl is 0.095. No single position drives the result, and a noisy estimate for one asset cannot move the portfolio much. Because it weights by inverse variance, it leans harder toward low-volatility assets than inverse volatility does.\n\nThe cash-like assets (cash and short Treasuries) were excluded by construction under decision 61. Without that exclusion the method would have put 76-98% of the portfolio in them. Their zero weight is a design choice and not a view on liquidity or cash. The liquidity and defensive features here come from intermediate Treasuries and investment-grade credit.\n\nThe portfolio passes the ex-ante IPS limits on return, volatility (8.45%) and tracking error (4.67%) with no tuning, because the method has no parameter to tune. The IPS is ratified. The drawdown limit is a backtest measure the CRO will check, so this is not a full compliance claim. In a compliant ensemble the portfolio would serve as a low-estimation-risk anchor. It diversifies across the bond sleeves without depending on any return forecast.",
+    "revision_of": null,
+    "notes": "Key assumption: Expected returns are too noisy to rank assets, and risk is a better guide than forecasts, so the lower-volatility assets deserve more weight. The method also treats correlations as unimportant, because it uses only the diagonal of the covariance matrix. Main weakness: It ignores correlations, so it can load heavily on assets that move together. The bond tilt is large: intermediate Treasuries, IG, HY, international sovereign and corporate bonds, and EM debt together hold most of the book, and in a credit or rate shock they can fall together. HY credit at 12.3% is a particular concern, because it is low-volatility in calm periods but has equity-like tail behaviour that a variance measure understates. The method also takes no account of expected return, so it will not tilt away from an asset with poor risk-adjusted compensation. Its 0.25 Sharpe is low against what a return-aware method could reach if the CMAs are good. Preferred when: It should be preferred when return forecasts are unreliable or the CMA confidence is low, as in the late-cycle regime here. It also fits when the committee wants a diversified, transparent, low-turnover portfolio that is inside the IPS without tuning, and when it is judged better to avoid the overfitting risk of optimisers that work on a noisy covariance matrix. It suits the role of a defensive base within an ensemble more than that of a stand-alone recommendation. Invalidated if: It is the wrong choice if the CMAs are in fact informative, so that a return-aware method would be rewarded for tilting toward higher-return assets and the 0.25 Sharpe leaves a lot on the table. It is also wrong if correlations among the bond and credit sleeves rise sharply, for instance in a spread-widening or rising-rate shock, so that the 8.45% volatility understates realised risk and the drawdown check fails. And it is wrong if the investor needs the equity return that this portfolio gives up by weighting equities at only 3% each.",
+    "tuning": null
+  }
+}

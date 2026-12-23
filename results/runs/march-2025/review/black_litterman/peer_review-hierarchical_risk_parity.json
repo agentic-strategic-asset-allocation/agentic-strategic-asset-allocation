@@ -1,0 +1,183 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "peer_review",
+    "agent": "review-black-litterman",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:24:07.614298Z",
+    "produced_by": "llm",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261219T171314Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261203T213443Z",
+        "sha256": "84dfadb501ea9d84239aaba73b2d181748da7e3177f4b279583e4af32a664c06"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      },
+      {
+        "contract": "pc_proposal",
+        "path": "pc/hierarchical_risk_parity/pc_proposal.json",
+        "sha256": null
+      },
+      {
+        "contract": "cro_report",
+        "path": "review/hierarchical_risk_parity/cro_report.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 4134,
+        "output_tokens": 3669,
+        "cache_read_tokens": 3401,
+        "cost_usd": 0.0456382,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": 461512445
+  },
+  "body": {
+    "reviewer_agent_id": "black_litterman",
+    "reviewer_category": "return_optimized",
+    "reviewed_agent_id": "hierarchical_risk_parity",
+    "reviewed_category": "risk_structured",
+    "kind": "inter_category",
+    "strengths": [
+      "The method is applied coherently. Weights, the 0.111 Herfindahl, the 11.8 effective-assets figure and the active weights (-46.8% equity, +31.0% fixed income) all reconcile with the table. Nothing in the numbers suggests a degenerate input.",
+      "It is honest about its premise: no return view, a risk-structure-only allocation, and a Sharpe of 0.24 that is explicitly the cost of not forecasting. It does not claim a late-cycle call for the low equity weight.",
+      "It avoids inverting a covariance matrix. That avoids corner solutions and is a legitimate reason to want a forecast-free component when CMA confidence is low.",
+      "The IPS volatility miss is disclosed rather than hidden or tuned away. The cash and short-Treasury exclusion (decision 61) is stated, and it gives a clear reason the miss is small rather than a cash-fund outcome.",
+      "The invalidation conditions are specific and testable: correlations rising across bonds, credit and equities together, realised risk above ex-ante, and CMAs that prove reliable. The proposal also names its own main weakness, blindness to compensation for risk.",
+      "Single-position concentration is moderate. The largest holding is 24.6% and 16 of 18 assets are held, so the proposal is not exposed to one estimation error in one line."
+    ],
+    "weaknesses": [
+      "The premise is asymmetric. It assumes the historical correlation and volatility structure is a better guide than the return forecasts, but the covariance is estimated from the same 1993-2025 window, which is dominated by falling yields and negative stock-bond correlation. 'No forecasts' does not mean 'no estimation error'. The tree and the roughly 30% Treasury sleeve are a bet that the benign bond-equity regime persists. The case for HRP in a late-cycle regime is asserted ('if noisy, it should hold up better') but not shown.",
+      "Allocating by risk with no return term implicitly treats every asset as equally compensated per unit of risk. The result is 10% in HY, 7.7% in gold and 6.0% in commodities with no expected-return justification, and about 13% in equities because they are volatile. That is a large, unintended active bet: -46.8% in equity against a benchmark that is 60% equity, with 5.58% tracking error on a 6% budget. The portfolio's outcome is mostly set by US equity versus everything else.",
+      "The 'about 14 bp' volatility miss understates the gap. The CRO's backtest volatility is 6.87%, about 113 bp under the 8% floor. The proposal's own invalidation clause (realised risk below ex-ante) appears to be met. The claim that a modest blend closes the gap depends on a higher-risk partner, and the blend would also move the tracking error and the equity underweight, so the ensemble story is less clean than presented.",
+      "The diversification is overstated by weight. The Treasury duration block and the roughly 32% credit-spread block both depend on a stable stock-bond and credit-equity correlation. A 2022-style shock, where rates rise and spreads widen together, hits both blocks at once, with only gold and commodities as partial and unreliable offsets. Drawdown is -18.9% against a -25% limit, and the tail is likely understated by the benign post-1993 panel.",
+      "The 'no parameter' claim is overstated. Universe choice (excluding cash and short Treasuries), linkage and the distance metric all change the result, including the volatility level. The proposal admits the exclusion is a design choice, which means the 7.86% depends on a discretionary build decision and not purely on the method.",
+      "The tree is sensitive to the linkage choice. The proposal itself notes that single-linkage chaining can make clusters unstable. No evidence is offered that the tree or the weights are stable across windows or linkage variants."
+    ],
+    "technical_errors": [],
+    "score": 0.58,
+    "rationale": "I am reviewing the premise, not the execution. The internal arithmetic is consistent and the method is correctly described, so I found no technical errors. The core belief is that historical risk structure is a more trustworthy input than return forecasts, and that a risk-balanced tree is a sensible allocation without any compensation view. That is defensible when CMAs are poor. But here it produces a bond-heavy portfolio with a large implicit US-equity underweight, which is not a late-cycle view. The portfolio also depends on a stock-bond correlation regime that the 1993-2025 data may not represent. The IPS volatility breach is evidence rather than a disqualifier, and its size is understated: ex-ante it is about 14 bp, but the CRO backtest puts it near 113 bp. Its value to the ensemble is as a forecast-free diversifier and hedge against CMA error. Its cost is a low Sharpe, a tracking error near budget, and correlated duration and credit exposures that look more diversified than they are. That makes it a reasonable but not strong standalone proposal, and I score it a little above the midpoint."
+  }
+}

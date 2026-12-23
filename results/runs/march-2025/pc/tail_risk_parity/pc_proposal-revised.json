@@ -1,0 +1,198 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "pc_proposal",
+    "agent": "revise-tail-risk-parity",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:26:00.565851Z",
+    "produced_by": "hybrid",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261219T171314Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261203T213443Z",
+        "sha256": "84dfadb501ea9d84239aaba73b2d181748da7e3177f4b279583e4af32a664c06"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      },
+      {
+        "contract": "vote_tally",
+        "path": "review/vote_tally.json",
+        "sha256": null
+      },
+      {
+        "contract": "pc_proposal",
+        "path": "pc/tail_risk_parity/pc_proposal.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-opus-5-5",
+        "tier": "flagship",
+        "effort": "high",
+        "input_tokens": 5676,
+        "output_tokens": 2322,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.079884,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": null
+  },
+  "body": {
+    "agent_id": "tail_risk_parity",
+    "method": "Tail-risk parity",
+    "category": "non_traditional",
+    "weights": {
+      "us_large_cap": 0.046726641763945434,
+      "us_small_cap": 0.04008514765627574,
+      "us_value": 0.04648857463179625,
+      "us_growth": 0.044730614063653626,
+      "intl_developed": 0.043837157507311944,
+      "emerging_markets": 0.03747544677775927,
+      "short_treasuries": 0.013888888888888888,
+      "intermediate_treasuries": 0.12105052067216918,
+      "long_treasuries": 0.07130189564416642,
+      "ig_corporates": 0.09316789016839891,
+      "hy_corporates": 0.07537123744429566,
+      "intl_sovereigns": 0.08080340971664687,
+      "intl_corporates": 0.07221994503465419,
+      "usd_em_debt": 0.050557404009937655,
+      "reits": 0.04102880383035175,
+      "gold": 0.05815677735227171,
+      "commodities": 0.04922075594858761,
+      "cash": 0.013888888888888888
+    },
+    "expected_return_pct": 6.264387200442956,
+    "expected_volatility_pct": 8.96603757454443,
+    "sharpe_ratio": 0.27597332487965626,
+    "effective_n": 16.13867191256113,
+    "ex_ante_tracking_error_pct": 4.095916193105208,
+    "ips_compliance": {
+      "compliant": true,
+      "violations": [],
+      "not_evaluated": [
+        "objectives.max_drawdown"
+      ]
+    },
+    "rationale": "The revised proposal is tail-risk parity (Estrada downside semicovariance, Spinu solver, decision-61 non-cash universe) blended 25% toward equal weight. Both reviewers, and the CRO, converge on two concerns. First, the loss-month semicovariance is a noisy estimate. Second, equalising per-asset downside risk on a 1993+ disinflationary sample gives about 62% of capital to fixed income: one common rates-and-spread factor bet that drives the 0.84 drawdown component. The shrink is the lever for the first concern, and it partly addresses the second. It lowers the largest bond positions, lifts each equity sleeve, cuts fixed income to about 58% and raises equity to about 27%. That reduces dependence on bonds hedging equities in the next stress, and it narrows the active equity gap and tracking error. The method's character is kept: weights still come from the loss structure, read no CMAs, and remain bond-tilted relative to the benchmark, so the ensemble keeps a return-agnostic, drawdown-aware anchor. I did not add a weight cap because there is no name concentration (max 14.3%). I did not exclude assets because removing duration or REITs would be a discretionary regime forecast. The expected effect on volatility is a modest rise from 8.90%, which I expect to stay inside the IPS band; tracking error should fall. I accept the technical corrections. Capital-weight effective-N and HHI do not evidence risk diversification. The method removes CMA error but not semicovariance estimation error. A factor-level inflation and rate stress test of this book, and of any blend containing it, remains outstanding for the CRO and CIO. The governing IPS is ratified.",
+    "revision_of": "pc/tail_risk_parity/pc_proposal.json",
+    "notes": "Revision: shrunk 25% of the way toward equal weight; one-way turnover 6.1%. Responses to reviews -- hierarchical_risk_parity: Accepted in part, and changed. Your central point is that the downside semicovariance comes from a small, regime-specific set of loss months, so the risk budget is noisy and understates bond downside. The lever for that is shrinkage. I have applied shrink_to_equal = 0.25, blending the semicovariance-parity weights a quarter of the way toward equal weight over the 16 non-cash assets. Arithmetically this cuts the largest positions (intermediate Treasuries 14.3% to about 12.3%, IG 10.6% to about 9.5%). It lifts each equity sleeve from roughly 3-4% toward 4-5%, so equity rises from about 23% to about 27% and fixed income falls from about 62% to about 58%. That makes the single macro bet you and the CRO identify somewhat smaller: duration and credit not falling together with equities. It also trims the -36.5% active equity gap and the tracking error that drives benchmark regret. I did not go further, because a larger shrink would erase the method's distinguishing input, and the cap is half-way for that reason. On universe dependence, I accept that decision 61 and the sleeve taxonomy shape the weights. The shrink adds a second taxonomy-dependent target (equal weight), so it does not cure that; it is a stated design condition. I do not exclude long Treasuries or REITs. Removing them would be a discretionary return-and-regime call of exactly the kind this method is meant to avoid, and the shrink already lowers duration's capital share. I agree that the in-sample backtest should be read as a lower bound on loss. You found no technical errors. pc_researcher: I accept both technical errors. (1) You are right that effective-N of 14.4 and HHI of 0.077 are capital-weight statistics. They do not show risk diversification. My claim should have been that risk contributions are equalised per asset by construction under the in-sample semicovariance. That is not factor-level balance, and rates and spread risk are not measured here. I withdraw 'diversified in risk' as a description supported by those figures. (2) The method is not estimate-free. It removes CMA error only; semicovariance estimation error remains and comes from a limited set of loss months. On your request for a sensitivity check and shrinkage: I cannot re-estimate the matrix through the levers available. I have applied shrink_to_equal = 0.25 as the direct remedy for weights that are sensitive to a noisy loss-month estimate. The factor-level stress test (an inflation or rate shock that hits duration, credit, REITs and equities together) is a check the CRO or CIO should run on the combined book, and I flag it as outstanding. On the implicit return view, I accept the point: equal downside budgets assume equal reward per unit of downside risk. That assumption is a reason to blend this portfolio as an anchor rather than hold it standalone, which is how I offer it. On the per-asset rather than per-factor budget and the cash-exclusion patch, I agree they are real limits. They are disclosed conditions of the method rather than errors, and the shrink modestly reduces the fixed-income factor concentration they produce.",
+    "tuning": null
+  }
+}

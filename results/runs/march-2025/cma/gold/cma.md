@@ -1,0 +1,31 @@
+# CMA — gold
+
+**Expected return:** 6.05% (3y, nominal, arithmetic)  
+**Volatility:** 17.51%  
+**Confidence:** low  
+**Selection:** custom_blend — bl_equilibrium 75%, historical_erp 25%  
+**Candidate range:** 5.31% to 10.32% (moderate); -1.94pp vs. the auto-blend  
+**Regime:** late_cycle
+
+## Candidates
+
+| method | estimate % | confidence | components | rationale |
+|---|---|---|---|---|
+| `historical_erp` | 8.28 | 0.50 | risk_free_pct +4.20, excess_return_pct +4.08, months +422.00 | +4.08% mean excess return over T-bills across 422 months since 1990-01, plus the 4.20% T-bill yield. |
+| `regime_adjusted` | 10.32 | 0.40 | risk_free_pct +4.20, regime_excess_return_pct +6.37, unconditional_excess_return_pct +5.66, regime_months +111.00, credibility_weight +0.65 | After the 111 past months labelled late_cycle, excess returns over the next 3 years averaged +6.37% a year (all months +5.66%); credibility weight 0.65, plus 4.20% T-bill. |
+| `bl_equilibrium` | 5.31 | 0.40 | risk_free_pct +4.20, implied_excess_return_pct +1.11, market_weight_pct +6.57, risk_aversion +2.50 | Equilibrium excess return +1.11% at a 6.6% market weight and risk aversion 2.50, plus 4.20% T-bill. Weights are ETF sizes (CRSP market value, 2025-02-28), a proxy for asset-class size. |
+| `inverse_gordon` | – | – | – | unavailable: not applicable to real_assets |
+| `implied_erp_cape` | – | – | – | unavailable: not applicable to real_assets |
+| `survey_consensus` | – | – | – | unavailable: not applicable to real_assets |
+| `yield_building_block` | – | – | – | unavailable: not applicable to real_assets |
+| `auto_blend` | 7.99 | 0.44 | weight:historical_erp +0.38, weight:regime_adjusted +0.31, weight:bl_equilibrium +0.31 | Confidence-weighted average of 3 methods: historical_erp 38%, regime_adjusted 31%, bl_equilibrium 31%. |
+
+## Judgment
+
+**Regime logic.** Stage 1 calls late-cycle with stagflationary risk, but only at low confidence (0.35). Late-cycle logic would normally lift regime_adjusted, the 10.32% top of the range. For gold that candidate is the least trustworthy of the three. Its 111 late-cycle months sit inside a post-1990 sample dominated by gold's 2001-2011 and 2019-2025 bull runs. Its +6.37% forward excess is barely different from the +5.66% unconditional figure. The regime_fit signal, at +0.07, says the regime adds almost nothing for this asset. A low-confidence label paired with a method whose regime premium is mostly sample trend does not justify the top of the range, so regime_adjusted gets zero weight. Stagflation risk, a recession probability of 20-35% and policy uncertainty are the environment in which gold earns its hedge role. That supports a modestly positive excess return rather than a zero one, and it is why the estimate is not pinned at the floor.
+
+**Valuation context.** Gold has no cash flow, so inverse_gordon, implied_erp_cape and yield_building_block are structurally inapplicable; the pipeline correctly marks them unavailable, along with survey_consensus. I discard them, and historical_erp is read as a price trend, not a premium (Key consideration 1). Through gold's own lens, the 10-year real yield (DFII10) near 2% is a high real opportunity cost by post-2008 standards. On the pre-2022 relationship it argues against further real appreciation (Key consideration 2). Gold rallied regardless, on price-insensitive central-bank reserve buying, which pre-2010 history does not contain (Key consideration 3). That buying explains the decoupling, but it is not a cash flow that compounds. Key consideration 5 anchors the estimate. A near-zero long-run real return, about 2.5-3% expected inflation, a small storage drag and a roughly 1.5pp arithmetic variance add-back at 17.5% volatility point to about 4-4.5% nominal. That is below the 5.31% floor, so even the lowest candidate, bl_equilibrium, already implies a slightly positive real return. The final estimate therefore leans heavily on it. Any estimate near 8-10% would be a claim of a sustained regime change in gold's real return, which I am not making.
+
+**Signal alignment.** The composite signal of +0.34 is driven entirely by technicals. Momentum_12_1 is +0.66, relative momentum is +1.00 (gold ranks first of 18) and trend is +0.39, after a 39% one-year return. Those signals support a positive near-term view, but momentum's predictive power fades well inside a 3-year horizon. The mean_reversion signal (-0.21) and a 3-year trailing return of 13.85%, far above the 5.32% post-1990 average, argue that much of the move has been pulled forward. Every macro-alignment signal is essentially zero (-0.01 to +0.01), because gold's measured correlation with the four dimension scores is negligible. The macro view therefore neither confirms nor contradicts the methods. I hedge against the momentum: the 25% historical_erp weight keeps the estimate above the equilibrium floor, but I do not extrapolate the recent run by weighting regime_adjusted.
+
+**Rationale.** Final estimate: 6.05% nominal arithmetic, built as 75% bl_equilibrium (5.31%) and 25% historical_erp (8.28%). The estimate lies within the [5.31, 10.32] range, and confidence is low, as the guidance for no-cash-flow assets requires. Only three candidates are available, and none measures a true expected cash return, so the choice is which of them is least distorted. bl_equilibrium is the most conservative of the three. It reflects gold's diversifying covariance at a 6.6% market weight and is closest to the long-run near-zero real-return anchor. historical_erp captures the post-1990 price trend and the newer central-bank demand regime. It gets a minority weight because 1990-2025 includes two secular gold bull markets. regime_adjusted gets zero weight: the regime call has low confidence, and its premium is mostly sample trend. The auto-blend (7.99%) would imply roughly 3.5-4% a year of real appreciation for three years. Key consideration 5 says that is a regime-change claim, not a forecast for an asset with no yield. Gold's case in the portfolio is diversification, with a correlation of about -0.02 to US large cap (Key consideration 4). Risk-based PC methods will allocate to it on that basis, and they should not be read as endorsing a higher return. The governing IPS (config/ips.yaml) is ratified, so this estimate is set under approved policy.
