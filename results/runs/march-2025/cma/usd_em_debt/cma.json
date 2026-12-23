@@ -1,0 +1,84 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "cma",
+    "agent": "cma-judge",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:16:17.490616Z",
+    "produced_by": "hybrid",
+    "provenance": {},
+    "inputs": [
+      {
+        "contract": "cma_methods",
+        "path": "cma/usd_em_debt/cma_methods.json",
+        "sha256": null
+      },
+      {
+        "contract": "signals",
+        "path": "cma/usd_em_debt/signals.json",
+        "sha256": null
+      },
+      {
+        "contract": "historical_stats",
+        "path": "cma/usd_em_debt/historical_stats.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-opus-5-5",
+        "tier": "flagship",
+        "effort": "high",
+        "input_tokens": 3811,
+        "output_tokens": 2710,
+        "cache_read_tokens": 7056,
+        "cost_usd": 0.0722664,
+        "attempts": 1
+      }
+    ],
+    "report_path": "cma/usd_em_debt/cma.md",
+    "seed": null
+  },
+  "body": {
+    "asset_id": "usd_em_debt",
+    "horizon_years": 3,
+    "expected_return_pct": 6.73,
+    "volatility_pct": 14.2715,
+    "method_range": [
+      5.7684,
+      10.7831
+    ],
+    "judgment": {
+      "selection": "custom_blend",
+      "method_weights": [
+        {
+          "method": "yield_building_block",
+          "weight": 0.5
+        },
+        {
+          "method": "bl_equilibrium",
+          "weight": 0.35
+        },
+        {
+          "method": "regime_adjusted",
+          "weight": 0.15
+        }
+      ],
+      "expected_return_pct": 6.73,
+      "confidence": "medium",
+      "dispersion": "moderate",
+      "regime_logic": "The macro view is late-cycle with stagflationary risk, at low confidence (0.35) and a 20-35% recession probability. For EM sovereigns this cuts both ways, so it calls for caution rather than a directional tilt. Sticky inflation and a hawkish-leaning Fed keep the US-rate leg (duration near 7 years) exposed. A growth stumble or a dollar spike would widen spreads, because it tightens issuer funding even though the bonds are dollar-denominated. That is the indirect dollar channel in consideration 1. Exhibit 4 tilts late-cycle toward valuation methods and regime-adjusted ones. Here the valuation anchor is the starting yield, so yield_building_block takes the largest weight. regime_adjusted is kept at only 15% because it has just 111 late-cycle months, all post-1993 and dominated by the 1990s spread-compression era (consideration 4). Its 5.27% conditional premium sits below the 6.50% unconditional premium, which confirms late cycle has been a weaker-than-average entry point for this asset. The regime_fit signal of -0.04 agrees.",
+      "valuation_context": "The starting-yield candidate (5.75% yield, less a 1.00% loss, plus a 1.02% variance add-back) relies on BAMLEMCBPIEY. That is an EM corporate yield, a proxy for EMB's sovereign book. EMBI sovereign yields have generally run above the EM corporate index, because the corporate index is weighted to higher-rated issuers. So 5.77% likely understates carry, which is why I do not take it as a single method. The 1.00% expected credit loss is a corporate-style default-times-recovery haircut. Consideration 2 says this transfers poorly to sovereigns, whose losses come through negotiated restructurings. I treat it as a rough allowance rather than a precise figure, and I do not deduct any further loss on top of the spread. Splitting the legs (consideration 3): the rate leg is a 10-year Treasury near 4.2%, high against its own post-2008 history, hence the +0.54 yield_level signal. The spread leg provides the remainder of the carry. historical_erp (10.78%) captures 1993-2000s spread compression from Brady-era levels, which cannot repeat from today's spreads. The 10-year realised return is only 2.77%, so I give it zero weight.",
+      "signal_alignment": "The composite of +0.27 is mildly supportive and leans on two things. The first is a high DGS10 starting yield, which bears on the rate leg only. The second is technicals: mean reversion is +0.26 after a weak 3-year run, and trend and momentum are modestly positive after a 10.1% trailing year. The macro alignment signals are all near zero. The spread signal in the signal layer is proxied by the US IG OAS, not an EM series (consideration 5), so the signals give no independent read on EM sovereign spreads. The CMA's yield input did use the EM corporate series. I let the signals support a blend above the raw yield candidate but not toward the historical figures. Fund-flow and positioning data are not available, and I make no claim about them.",
+      "rationale": "The blend is yield_building_block 50%, bl_equilibrium 35% and regime_adjusted 15%, giving 6.73%, inside the [5.77, 10.78] range. The starting yield is the strongest single guide for a roughly 7-year-duration bond over a 3-year horizon, so it anchors the estimate. Taken alone it is biased low, for two reasons: it uses an EM corporate proxy rather than sovereign yields, and it subtracts a corporate-style 1% credit loss that fits poorly with sovereign restructuring dynamics. BL equilibrium (6.75%) is an independent, structure-based cross-check that sits just above the yield figure, and it receives the second-largest weight. regime_adjusted gets a small weight to reflect late-cycle conditional evidence, but its history is thin and comes from an earlier era. historical_erp is excluded because its premium reflects one-off spread compression since 1993. The result sits about 1pp below the auto-blend (7.71%), which gave the backward-looking methods 37% between them. Risks are two-sided and arrive through both the Treasury leg and spread widening tied to a strong dollar. Confidence is medium. The governing IPS (config/ips.yaml) is ratified."
+    }
+  }
+}

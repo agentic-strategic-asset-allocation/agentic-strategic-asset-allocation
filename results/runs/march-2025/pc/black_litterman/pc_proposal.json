@@ -1,0 +1,184 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "pc_proposal",
+    "agent": "pc-black-litterman",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:18:30.869135Z",
+    "produced_by": "hybrid",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261219T171314Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261203T213443Z",
+        "sha256": "84dfadb501ea9d84239aaba73b2d181748da7e3177f4b279583e4af32a664c06"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 1146,
+        "output_tokens": 1558,
+        "cache_read_tokens": 7801,
+        "cost_usd": 0.0194322,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": null
+  },
+  "body": {
+    "agent_id": "black_litterman",
+    "method": "Black-Litterman",
+    "category": "return_optimized",
+    "weights": {
+      "us_large_cap": 0.2648538018222408,
+      "us_small_cap": 0.03831734215878358,
+      "us_value": 0.10282310761895516,
+      "emerging_markets": 0.06773611255928566,
+      "short_treasuries": 0.4379939670768604,
+      "long_treasuries": 0.022418606396216133,
+      "reits": 0.02537371338426664,
+      "gold": 0.04048334898339158
+    },
+    "expected_return_pct": 6.391997970399102,
+    "expected_volatility_pct": 8.00061677882867,
+    "sharpe_ratio": 0.32522467233833025,
+    "effective_n": 4.7726082065195925,
+    "ex_ante_tracking_error_pct": 3.229079821379235,
+    "ips_compliance": {
+      "compliant": true,
+      "violations": [],
+      "not_evaluated": [
+        "objectives.max_drawdown"
+      ]
+    },
+    "rationale": "This is Black-Litterman at a tuned setting, not the default. The default is the long-only mean-variance solution on the posterior returns. It had 7.93% volatility and a Sharpe of 0.33, just under the IPS 8% floor. Lowering risk aversion gamma to 3.889 moves the portfolio along the same frontier to 8.00% volatility. The setting changed risk and return only; the method, the posterior and the covariance matrix are the same. The equilibrium delta of 2.5 used to reverse-optimise the market was not touched. The move was small (7.93% to 8.00%), and the Sharpe stayed at 0.33, so the tuning did not change the character of the portfolio. It put it at the band edge. The portfolio is compliant on the ex-ante limits (return, volatility, tracking error). The drawdown limit is a backtest measure the CRO checks later, so this is not a full compliance claim. The IPS is ratified.\n\nThe method's appeal in a late-cycle regime is that it does not trust the CMAs alone. The posterior shrinks the judged views toward market-implied equilibrium returns, with each view held more or less tightly according to the CMA judge's confidence (Idzorek). A pure maximum-Sharpe portfolio takes the CMAs at face value and tends to pile into whichever asset has the largest return-to-risk gap. Here the shrinkage yields a more diversified portfolio of 4.8 effective assets, with a 3.23% tracking error to the benchmark. That is a moderate active bet, not a wholesale departure. The large short-Treasury position (43.8%) is where the posterior's return per unit of risk is attractive relative to the covariance. It is also a defensive anchor that suits late-cycle conditions. The equity tilt toward US large cap and value is the part that depends on the views.\n\nThe contribution to an ensemble is a return-aware portfolio that is disciplined by market-equilibrium priors. The heuristic and risk-structured methods ignore the CMAs entirely. If the CIO wants one proposal that uses the forecasts without being captured by them, this is it. The comparison with covariance-only methods is fair: they avoid CMA error, and this portfolio does not.",
+    "revision_of": null,
+    "notes": "Key assumption: The judged CMAs, shrunk toward market-implied equilibrium returns by the confidence-weighted views, carry real information about relative asset returns beyond what the market portfolio already prices in, and the covariance matrix is a reliable guide to risk. Main weakness: It inherits all of the CMA error. Any view that is wrong in direction or magnitude flows into the weights even after shrinkage, and the optimiser amplifies small differences between posterior returns. Concentration is real: 4.8 effective assets, with about 44% in short Treasuries and about 26% in US large cap. Part of the short-Treasury weight reflects the low volatility of cash-like assets in the covariance matrix rather than conviction about their return. The long-only mean-variance step can also overweight assets whose posterior returns differ only marginally from others. The market-cap proxy for equilibrium uses ETF sizes, not true asset-class sizes, so the prior itself is approximate. Lowering gamma to reach the band pushes the portfolio further toward the risk the views favour, which adds exposure to the very forecasts that are least verified. Preferred when: When the CMAs are informative and their confidence ratings are credible, so that tilting away from the market portfolio is worth the estimation risk, and when the investor wants a return-aware portfolio that does not collapse onto one or two assets the way unconstrained maximum Sharpe can. It should also beat equal weight and covariance-only methods when the expected-return dispersion across assets is large relative to its noise, and when the vote values reaching the 8-12% volatility band without a repair step. It is less suited to regimes where forecasts are unreliable and covariance-driven methods have the edge, as the paper found in late-cycle conditions. Invalidated if: The portfolio is the wrong choice if the CMAs for US large cap, US value and short Treasuries prove to be materially biased, or if the CMA judge's confidence levels were overstated, so that the posterior leans on views that deserve more shrinkage. It is also wrong if the covariance matrix understates correlations in a stress, so that the apparent diversification across equities, gold and Treasuries fails when needed, or if the 8% volatility and 3.23% tracking error turn out to understate the realised drawdown against the IPS limit. A regime shift that makes late-cycle covariance-driven methods clearly superior, or a backtest drawdown breach found by the CRO, would also count against it.",
+    "tuning": {
+      "parameter": "risk_aversion",
+      "value": 3.8893252899234203,
+      "untuned_volatility_pct": 7.9334271457829315,
+      "reached_band": true,
+      "untuned_sharpe": 0.3252674570158234
+    }
+  }
+}

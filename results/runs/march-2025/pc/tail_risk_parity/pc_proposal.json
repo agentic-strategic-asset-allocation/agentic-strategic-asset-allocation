@@ -1,0 +1,186 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "pc_proposal",
+    "agent": "pc-tail-risk-parity",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:18:30.888295Z",
+    "produced_by": "hybrid",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261219T171314Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261203T213443Z",
+        "sha256": "84dfadb501ea9d84239aaba73b2d181748da7e3177f4b279583e4af32a664c06"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 1224,
+        "output_tokens": 1332,
+        "cache_read_tokens": 7801,
+        "cost_usd": 0.017328200000000002,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": null
+  },
+  "body": {
+    "agent_id": "tail_risk_parity",
+    "method": "Tail-risk parity",
+    "category": "non_traditional",
+    "weights": {
+      "us_large_cap": 0.043783670500075395,
+      "us_small_cap": 0.03492834502318246,
+      "us_value": 0.04346624765720982,
+      "us_growth": 0.04112230023301965,
+      "intl_developed": 0.03993102482456407,
+      "emerging_markets": 0.03144874385182718,
+      "intermediate_treasuries": 0.14288217571104037,
+      "long_treasuries": 0.07655067567370338,
+      "ig_corporates": 0.10570533503934669,
+      "hy_corporates": 0.08197646474054236,
+      "intl_sovereigns": 0.08921936110367733,
+      "intl_corporates": 0.07777474152768707,
+      "usd_em_debt": 0.048891353494731685,
+      "reits": 0.03618655325528381,
+      "gold": 0.05902385128451043,
+      "commodities": 0.04710915607959829
+    },
+    "expected_return_pct": 6.160294045035053,
+    "expected_volatility_pct": 8.89723913477584,
+    "sharpe_ratio": 0.2664078158549766,
+    "effective_n": 14.429134621303003,
+    "ex_ante_tracking_error_pct": 4.336175747804542,
+    "ips_compliance": {
+      "compliant": true,
+      "violations": [],
+      "not_evaluated": [
+        "objectives.max_drawdown"
+      ]
+    },
+    "rationale": "Tail-risk parity equalises each asset's contribution to downside semicovariance, using shortfalls below each asset's mean (Estrada 2008) in the historical monthly scenarios, solved with Spinu's convex programme. It reads no CMAs, so none of their estimation error reaches the weights. In a late-cycle regime, when return forecasts are least trustworthy and drawdown risk matters most, a method built on the covariance and loss structure fits the evidence that §4.3 found agents favoured. The expected return (6.16%) and Sharpe (0.27) shown above are scored with the judged CMAs after the fact. They are not something the method optimised, and the modest Sharpe should be read that way: it is the price of ignoring returns, not a failure of the optimiser.\n\nThe portfolio is diversified in risk rather than in capital: 14.4 effective assets out of 18, Herfindahl 0.077, with no single position dominating. That is the method behaving as designed. Bonds and credit carry more capital than equities because their downside deviations are smaller, so equal risk shares need more capital there. The result is a bond-heavy, equity-light book with gold and commodities as separate loss sources. Volatility of 8.90% lands inside the IPS band without any tuning, and the ex-ante return, volatility and tracking-error limits are all met (4.34% tracking error). The drawdown limit is a backtest measure that the CRO still has to check, so I do not call this fully IPS-compliant.\n\nOne design choice needs stating. The method was built over the universe excluding cash-like assets (cash and short Treasuries), under decision 61. Without that exclusion, risk-only weighting would put 76-98% of the portfolio in them. Their zero weight reflects that construction rule and says nothing about the method's view of liquidity or cash. Portfolio liquidity should be judged with that in mind.\n\nTo the ensemble, this proposal adds a downside-semicovariance risk budget that is neither volatility-based nor return-based. It differs from risk parity by weighting assets according to the loss side of their return distribution. It also gives the CIO a compliant, return-agnostic anchor to set against the return-optimised proposals.",
+    "revision_of": null,
+    "notes": "Key assumption: The downside shortfalls in the 1993-onward monthly scenarios, and how assets co-move in them, are a fair guide to the losses that will occur in the future. A risk budget equalised on that history will then also be balanced out of sample. Main weakness: The method sees only the tails that history contained. Bond, credit and gold downside is judged by a sample that includes a long era of falling rates. If inflation or rate shocks hit stocks and bonds together, the roughly 70% weight in fixed income and credit becomes a concentrated common-factor exposure, even though risk contributions look equal. The method also ignores returns completely, so it can hold low-yielding assets with little compensation, and that shows in a Sharpe of only 0.27. Downside semicovariance is also estimated from a limited number of loss months, so it is noisier than full covariance. Preferred when: When return forecasts are unreliable, as is typical late in the cycle. When the main concern is drawdown and tail loss rather than maximising return. When the CIO wants a compliant, broadly diversified, estimate-free component for the ensemble. It should beat return-optimised methods if the CMAs prove noisy, and beat volatility-based risk parity if loss asymmetry in the assets matters. Invalidated if: If the CMAs prove accurate and the return gaps between assets are large and persistent, the return-optimised methods would dominate and this portfolio would be leaving a lot of return unclaimed. It would also be the wrong choice if the next stress is a joint stock-bond sell-off driven by inflation or rising rates, which the historical scenarios underweight. A drawdown-limit breach in the CRO's backtest would likewise count against it, as would a materially different tail structure appearing in newer data than the 1993-onward sample implies.",
+    "tuning": null
+  }
+}

@@ -1,0 +1,31 @@
+# CMA — intl_developed
+
+**Expected return:** 8.13% (3y, nominal, arithmetic)  
+**Volatility:** 16.19%  
+**Confidence:** medium  
+**Selection:** custom_blend — bl_equilibrium 20%, historical_erp 25%, implied_erp_cape 15%, inverse_gordon 15%, regime_adjusted 25%  
+**Candidate range:** 7.08% to 9.45% (tight); -0.09pp vs. the auto-blend  
+**Regime:** late_cycle
+
+## Candidates
+
+| method | estimate % | confidence | components | rationale |
+|---|---|---|---|---|
+| `historical_erp` | 7.96 | 0.50 | risk_free_pct +4.20, excess_return_pct +3.77, months +422.00 | +3.76% mean excess return over T-bills across 422 months since 1990-01, plus the 4.20% T-bill yield. |
+| `regime_adjusted` | 7.08 | 0.40 | risk_free_pct +4.20, regime_excess_return_pct +2.26, unconditional_excess_return_pct +4.02, regime_months +111.00, credibility_weight +0.65 | After the 111 past months labelled late_cycle, excess returns over the next 3 years averaged +2.26% a year (all months +4.02%); credibility weight 0.65, plus 4.20% T-bill. |
+| `bl_equilibrium` | 8.23 | 0.40 | risk_free_pct +4.20, implied_excess_return_pct +4.03, market_weight_pct +4.53, risk_aversion +2.50 | Equilibrium excess return +4.03% at a 4.5% market weight and risk aversion 2.50, plus 4.20% T-bill. Weights are ETF sizes (CRSP market value, 2025-02-28), a proxy for asset-class size. |
+| `inverse_gordon` | 8.72 | 0.29 | dividend_yield_pct +3.01, net_buyback_yield_pct +0.00, real_growth_pct +2.10, inflation_pct +2.30, valuation_change_pct +0.00, variance_addback_pct +1.31 | 3.01% dividends +0.00% net buybacks + 2.1% real growth + 2.3% inflation +0.00% valuation change + 1.31% variance add-back (dividends from WRDS 2025-02; no buyback data; no long valuation history, drift 0). |
+| `implied_erp_cape` | 9.45 | 0.35 | earnings_yield_pct +5.84, inflation_pct +2.30, variance_addback_pct +1.31 | 5.84% real earnings yield (aggregate earnings yield from WRDS 2025-02) + 2.3% expected inflation + 1.31% variance add-back. |
+| `survey_consensus` | – | – | – | unavailable: no public consensus forecast for this asset; the judge may use the macro agent's view instead (the paper's alternative) |
+| `yield_building_block` | – | – | – | unavailable: not applicable to equity |
+| `auto_blend` | 8.22 | 0.40 | weight:historical_erp +0.26, weight:regime_adjusted +0.21, weight:bl_equilibrium +0.21, weight:inverse_gordon +0.15, weight:implied_erp_cape +0.18 | Confidence-weighted average of 5 methods: historical_erp 26%, regime_adjusted 21%, bl_equilibrium 21%, inverse_gordon 15%, implied_erp_cape 18%. |
+
+## Judgment
+
+**Regime logic.** Stage 1 calls late-cycle with stagflationary risk, but at low confidence (0.35). Exhibit 4 tilts late-cycle toward regime-adjusted and valuation methods. For EAFE the regime-adjusted candidate is the most cautious at 7.08%, because past late-cycle months were followed by about 2.3% a year of excess return against 4.0% unconditionally. That fits the asset's profile: Growth (+), Inflation (-), and a heavy weight in cyclical financials and industrials that tend to lag as cycles turn. I raised regime_adjusted from 21% to 25% of the blend. I did not go further, because the regime confidence is low and the measured growth and monetary-policy alignments are close to zero. Europe (about 60%) and Japan (about a fifth) are also at different points in their cycles, and averaging them into one regime label weakens its predictive power.
+
+**Valuation context.** The valuation methods sit at the top of the range: inverse Gordon 8.72% and implied ERP 9.45%, the latter from a 5.84% aggregate earnings yield. Key consideration 4 applies directly. EAFE always looks cheap against the US, and much of that gap is structural: less technology, more financials, industrials and staples, and weaker governance. So the high earnings-yield figure is not a mean-reversion opportunity at face value, and I cut implied_erp_cape from 18% to 15%. The Gordon candidate cuts both ways. It is dividends only, with net buybacks counted as zero, which understates payout given rising Japanese buybacks under governance reform. It also assumes no valuation drift and applies US SPF growth and inflation. I kept it at 15%. On key consideration 5: every candidate's build-up uses the 4.20% US T-bill as the risk-free base, not Bund, JGB or Gilt yields, which are lower. The US-dollar framing is correct for an unhedged USD share class, but it means none of the candidates is anchored to local discount rates.
+
+**Signal alignment.** The composite signal is +0.01, which is neutral. Trend (+0.04) and financial-conditions alignment (+0.06) are mildly positive. Mean reversion (-0.06) is mildly negative after a decent 1-year run (8.9%). Momentum and relative momentum are flat. Nothing in the signals confirms or contradicts the direction of the methods, so they argue against moving away from the centre of a tight range. That supports a small markdown from the blend rather than a large one either way.
+
+**Rationale.** Dispersion is tight at 2.37pp, so the choice matters only at the margin, and the auto-blend's 8.22% is a reasonable anchor. I used a custom blend: historical_erp 25%, regime_adjusted 25%, bl_equilibrium 20%, inverse_gordon 15%, implied_erp_cape 15%. The result is 8.13%, about 0.1pp below the blend. That is in line with the paper's small -0.3% markdown for this asset. The markdown reflects two things. First, extra weight on the cautious late-cycle regime evidence. Second, less weight on the earnings-yield method, because EAFE's structural valuation discount from sector mix and governance should not be read as mean-reverting upside. Currency: the estimate assumes no expected contribution from currency, neither positive nor negative. The candidates are USD-based with a US T-bill risk-free rate, and none forecasts the dollar. The dollar is a first-order source of the 16.19% volatility for this unhedged USD share class, and it explains much of EAFE's historical gap against the US. At about 3.9pp over the T-bill and 16.2% volatility, the implied Sharpe ratio is about 0.24. That is consistent with EAFE's long-run history (0.23 since 1990). Confidence is medium: the range is tight and coherent, but the regime call is low-confidence and the inputs have gaps (dividends only, US growth applied abroad). The governing IPS is ratified.

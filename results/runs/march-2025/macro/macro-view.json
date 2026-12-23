@@ -1,0 +1,510 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "macro_view",
+    "agent": "macro",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:14:17.313684Z",
+    "produced_by": "hybrid",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      }
+    },
+    "inputs": [],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-opus-5-5",
+        "tier": "flagship",
+        "effort": "high",
+        "input_tokens": 2310,
+        "output_tokens": 2826,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0902,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": null
+  },
+  "body": {
+    "scores": {
+      "dimensions": [
+        {
+          "dimension": "growth",
+          "score": -0.0006471536222402636,
+          "indicators": [
+            {
+              "series_id": "PAYEMS",
+              "name": "Nonfarm payrolls",
+              "value": -0.016645233834962234,
+              "raw_value": null,
+              "transform": "mom_annualised",
+              "score": -0.016645233834962234,
+              "weight": 0.2,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-07",
+              "point_in_time": false
+            },
+            {
+              "series_id": "CFNAI",
+              "name": "Chicago Fed National Activity Index",
+              "value": 0.11214735167919639,
+              "raw_value": null,
+              "transform": "level",
+              "score": 0.11214735167919639,
+              "weight": 0.15,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-25",
+              "point_in_time": false
+            },
+            {
+              "series_id": "INDPRO",
+              "name": "Industrial production index",
+              "value": 0.0942956785185875,
+              "raw_value": null,
+              "transform": "yoy",
+              "score": 0.0942956785185875,
+              "weight": 0.12,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-17",
+              "point_in_time": false
+            },
+            {
+              "series_id": "RSAFS",
+              "name": "Advance retail sales",
+              "value": -0.09200709456520054,
+              "raw_value": null,
+              "transform": "yoy",
+              "score": -0.09200709456520054,
+              "weight": 0.1,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-16",
+              "point_in_time": false
+            },
+            {
+              "series_id": "GDPC1",
+              "name": "Real GDP",
+              "value": -0.2121960301573842,
+              "raw_value": null,
+              "transform": "yoy",
+              "score": -0.2121960301573842,
+              "weight": 0.12,
+              "observation_date": "2024-10-31",
+              "available_from": "2024-11-30",
+              "point_in_time": false
+            },
+            {
+              "series_id": "GDPNOW",
+              "name": "Atlanta Fed GDPNow real GDP nowcast",
+              "value": -0.35520910543941986,
+              "raw_value": null,
+              "transform": "level",
+              "score": -0.35520910543941986,
+              "weight": 0.08,
+              "observation_date": "2025-01-31",
+              "available_from": "2025-03-02",
+              "point_in_time": false
+            },
+            {
+              "series_id": "UNRATE",
+              "name": "Unemployment rate",
+              "value": -0.09473166542135318,
+              "raw_value": null,
+              "transform": "diff",
+              "score": -0.09473166542135318,
+              "weight": 0.1,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-07",
+              "point_in_time": false
+            },
+            {
+              "series_id": "ICSA",
+              "name": "Initial jobless claims",
+              "value": 0.02914879181106834,
+              "raw_value": null,
+              "transform": "yoy",
+              "score": 0.02914879181106834,
+              "weight": 0.05,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-05",
+              "point_in_time": false
+            },
+            {
+              "series_id": "JTSJOL",
+              "name": "JOLTS job openings",
+              "value": -0.3755367658930294,
+              "raw_value": null,
+              "transform": "yoy",
+              "score": -0.3755367658930294,
+              "weight": 0.04,
+              "observation_date": "2025-01-31",
+              "available_from": "2025-03-12",
+              "point_in_time": false
+            },
+            {
+              "series_id": "SAHMREALTIME",
+              "name": "Real-time Sahm rule recession indicator",
+              "value": 0.08662248653133389,
+              "raw_value": null,
+              "transform": "level",
+              "score": 0.08662248653133389,
+              "weight": 0.02,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-07",
+              "point_in_time": false
+            },
+            {
+              "series_id": "UMCSENT",
+              "name": "University of Michigan consumer sentiment",
+              "value": -0.49081937412724147,
+              "raw_value": null,
+              "transform": "yoy",
+              "score": -0.49081937412724147,
+              "weight": 0.02,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-30",
+              "point_in_time": false
+            }
+          ]
+        },
+        {
+          "dimension": "inflation",
+          "score": -0.22647968070755387,
+          "indicators": [
+            {
+              "series_id": "CPILFESL",
+              "name": "Core CPI",
+              "value": -0.2647470731412696,
+              "raw_value": null,
+              "transform": "yoy",
+              "score": -0.2647470731412696,
+              "weight": 0.22,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-13",
+              "point_in_time": false
+            },
+            {
+              "series_id": "PCEPILFE",
+              "name": "Core PCE price index",
+              "value": -0.28071586531869136,
+              "raw_value": null,
+              "transform": "yoy",
+              "score": -0.28071586531869136,
+              "weight": 0.22,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-30",
+              "point_in_time": false
+            },
+            {
+              "series_id": "CPIAUCSL",
+              "name": "CPI all items",
+              "value": -0.05570160850266928,
+              "raw_value": null,
+              "transform": "yoy",
+              "score": -0.05570160850266928,
+              "weight": 0.15,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-13",
+              "point_in_time": false
+            },
+            {
+              "series_id": "PCEPI",
+              "name": "PCE price index",
+              "value": -0.10049425920286864,
+              "raw_value": null,
+              "transform": "yoy",
+              "score": -0.10049425920286864,
+              "weight": 0.11,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-30",
+              "point_in_time": false
+            },
+            {
+              "series_id": "T5YIFR",
+              "name": "5-year 5-year forward inflation expectation",
+              "value": 0.0951710186790641,
+              "raw_value": null,
+              "transform": "level",
+              "score": 0.0951710186790641,
+              "weight": 0.1,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-01",
+              "point_in_time": false
+            },
+            {
+              "series_id": "T10YIE",
+              "name": "10-year breakeven inflation",
+              "value": -0.3530070633992484,
+              "raw_value": null,
+              "transform": "level",
+              "score": -0.3530070633992484,
+              "weight": 0.08,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-01",
+              "point_in_time": false
+            },
+            {
+              "series_id": "T5YIE",
+              "name": "5-year breakeven inflation",
+              "value": -0.4939894830434755,
+              "raw_value": null,
+              "transform": "level",
+              "score": -0.4939894830434755,
+              "weight": 0.05,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-01",
+              "point_in_time": false
+            },
+            {
+              "series_id": "MICH",
+              "name": "University of Michigan 1-year inflation expectations",
+              "value": -0.616734531739507,
+              "raw_value": null,
+              "transform": "level",
+              "score": -0.616734531739507,
+              "weight": 0.04,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-30",
+              "point_in_time": false
+            },
+            {
+              "series_id": "EXPINF10YR",
+              "name": "Cleveland Fed 10-year expected inflation",
+              "value": -0.6325301944286329,
+              "raw_value": null,
+              "transform": "level",
+              "score": -0.6325301944286329,
+              "weight": 0.03,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-15",
+              "point_in_time": false
+            }
+          ]
+        },
+        {
+          "dimension": "monetary_policy",
+          "score": -0.20519731979441946,
+          "indicators": [
+            {
+              "series_id": "DFEDTARU",
+              "name": "Federal funds target range upper limit",
+              "value": 0.5051251701738758,
+              "raw_value": null,
+              "transform": "diff",
+              "score": 0.5051251701738758,
+              "weight": 0.22,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-01",
+              "point_in_time": false
+            },
+            {
+              "series_id": "DFF",
+              "name": "Effective federal funds rate",
+              "value": -0.5814253366014102,
+              "raw_value": null,
+              "transform": "level",
+              "score": -0.5814253366014102,
+              "weight": 0.13,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-01",
+              "point_in_time": false
+            },
+            {
+              "series_id": "T10Y3M",
+              "name": "10-year minus 3-month Treasury spread",
+              "value": -0.46648489787189834,
+              "raw_value": null,
+              "transform": "level",
+              "score": -0.46648489787189834,
+              "weight": 0.18,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-01",
+              "point_in_time": false
+            },
+            {
+              "series_id": "T10Y2Y",
+              "name": "10-year minus 2-year Treasury spread",
+              "value": -0.3619580185543941,
+              "raw_value": null,
+              "transform": "level",
+              "score": -0.3619580185543941,
+              "weight": 0.12,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-01",
+              "point_in_time": false
+            },
+            {
+              "series_id": "DFII10",
+              "name": "10-year TIPS real yield",
+              "value": -0.4785893432812305,
+              "raw_value": null,
+              "transform": "level",
+              "score": -0.4785893432812305,
+              "weight": 0.15,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-01",
+              "point_in_time": false
+            },
+            {
+              "series_id": "DGS2",
+              "name": "2-year Treasury constant maturity",
+              "value": -0.03686829372080992,
+              "raw_value": null,
+              "transform": "diff",
+              "score": -0.03686829372080992,
+              "weight": 0.1,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-01",
+              "point_in_time": false
+            },
+            {
+              "series_id": "WALCL",
+              "name": "Federal Reserve total assets",
+              "value": -0.3786208876675429,
+              "raw_value": null,
+              "transform": "yoy",
+              "score": -0.3786208876675429,
+              "weight": 0.1,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-02",
+              "point_in_time": false
+            }
+          ]
+        },
+        {
+          "dimension": "financial_conditions",
+          "score": 0.1546869505952697,
+          "indicators": [
+            {
+              "series_id": "NFCI",
+              "name": "Chicago Fed National Financial Conditions Index",
+              "value": 0.1474549560285442,
+              "raw_value": null,
+              "transform": "level",
+              "score": 0.1474549560285442,
+              "weight": 0.24,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-05",
+              "point_in_time": false
+            },
+            {
+              "series_id": "BAA10Y",
+              "name": "Moody's Baa minus 10-year Treasury spread",
+              "value": 0.5101330517321224,
+              "raw_value": null,
+              "transform": "level",
+              "score": 0.5101330517321224,
+              "weight": 0.18,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-01",
+              "point_in_time": false
+            },
+            {
+              "series_id": "VIXCLS",
+              "name": "CBOE VIX",
+              "value": -0.017129559299113903,
+              "raw_value": null,
+              "transform": "level",
+              "score": -0.017129559299113903,
+              "weight": 0.16,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-01",
+              "point_in_time": false
+            },
+            {
+              "series_id": "STLFSI4",
+              "name": "St. Louis Fed Financial Stress Index",
+              "value": 0.18593359234169002,
+              "raw_value": null,
+              "transform": "level",
+              "score": 0.18593359234169002,
+              "weight": 0.14,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-07",
+              "point_in_time": false
+            },
+            {
+              "series_id": "DTWEXBGS",
+              "name": "Nominal broad US dollar index",
+              "value": -0.3344193965299405,
+              "raw_value": null,
+              "transform": "yoy",
+              "score": -0.3344193965299405,
+              "weight": 0.08,
+              "observation_date": "2025-02-28",
+              "available_from": "2025-03-07",
+              "point_in_time": false
+            }
+          ]
+        }
+      ],
+      "pit_quality": [
+        {
+          "dimension": "growth",
+          "indicators_total": 11,
+          "indicators_point_in_time": 0
+        },
+        {
+          "dimension": "inflation",
+          "indicators_total": 9,
+          "indicators_point_in_time": 0
+        },
+        {
+          "dimension": "monetary_policy",
+          "indicators_total": 7,
+          "indicators_point_in_time": 0
+        },
+        {
+          "dimension": "financial_conditions",
+          "indicators_total": 5,
+          "indicators_point_in_time": 0
+        }
+      ],
+      "lookback_years": 20,
+      "data_end": "2025-02-28",
+      "point_in_time": false
+    },
+    "judgment": {
+      "regime": "late_cycle",
+      "regime_qualifier": "late-cycle with stagflationary risk: flat growth, sticky core inflation, and a sharp rise in short-horizon inflation expectations and policy uncertainty",
+      "confidence": "low",
+      "confidence_score": 0.35,
+      "recession_probability": {
+        "low_pct": 20.0,
+        "high_pct": 35.0
+      },
+      "dimension_rationales": [
+        {
+          "dimension": "growth",
+          "rationale": "The near-zero composite hides a split. Hard monthly activity (CFNAI, industrial production, claims, Sahm) is roughly neutral to slightly positive. Forward-looking and lagged measures are weaker: GDPNow, real GDP, JOLTS openings and consumer sentiment all read negative. GDPNow and JOLTS end in January and real GDP in October 2024, so the soft side is partly stale and may understate deterioration."
+        },
+        {
+          "dimension": "inflation",
+          "rationale": "Negative means inflation is not contained. Core CPI and core PCE remain above their historical norm, and short-horizon expectations (Michigan 1-year, 5-year breakeven) are the weakest components. Long-run 5y5y expectations remain anchored, so this reads as a near-term price shock rather than de-anchoring."
+        },
+        {
+          "dimension": "monetary_policy",
+          "rationale": "The direction is easing: the fed funds upper bound is down from its 2024 peak and scores strongly positive. Levels are still restrictive, with the policy rate, real yields and balance-sheet runoff all negative, and curve spreads only recently disinverted. We read this as restrictive policy that is loosening slowly and has paused, not as easy policy."
+        },
+        {
+          "dimension": "financial_conditions",
+          "rationale": "Mildly loose, led by tight Baa credit spreads and benign NFCI and stress indices. A strong dollar is a partial offset and VIX is neutral. These readings end in February, before March's equity drawdown and volatility pickup."
+        }
+      ],
+      "key_risks": [
+        "Tariff escalation lifting near-term inflation while hitting confidence and capex, pushing the regime toward stagflation",
+        "Soft-data weakness (sentiment, JOLTS, GDPNow) spreading into payrolls and unemployment; watch claims and the Sahm indicator",
+        "Financial conditions tightening from February's loose reading: a March volatility spike or credit-spread widening would lead activity lower",
+        "The Fed staying on hold longer because of inflation expectations, keeping real rates restrictive into a slowdown",
+        "Stale coverage: GDP data end in October 2024 and GDPNow and JOLTS in January, so the growth composite may lag a turning point",
+        "Growth composite sitting essentially on the threshold, so the label could flip to expansion or a contraction regime on small revisions"
+      ],
+      "narrative": "We keep the rule-based late_cycle call and add a stagflationary-risk qualifier. Confidence is low: our score of 0.35 is only modestly above the deterministic 0.27.\n\nThe growth composite is effectively zero, which is the main source of uncertainty. Any small move decides which rule fires. The zero also masks a divergence:\n- Hard monthly activity (Chicago Fed index, industrial production, jobless claims, Sahm rule) is roughly flat to slightly positive.\n- Forward-looking and slower data are clearly weaker: the GDPNow nowcast, JOLTS openings and especially consumer sentiment.\n- Several of the weak series are stale. GDPNow and JOLTS end in January and real GDP in October 2024, against a February data_end and a March as-of date.\n\nWe read this as an economy that has stopped accelerating, with expectations-sensitive data turning first. That is a late-cycle shape, not steady expansion.\n\nInflation is the reason for the qualifier. Remember the sign convention: the negative inflation score means price pressure, not calm. Core CPI and core PCE remain above historical norms. Short-horizon expectations, Michigan 1-year and 5-year breakevens, are the weakest readings in the dimension, consistent with tariff-driven price fears. Long-run 5y5y expectations stay anchored.\n\nMonetary policy shows the level-versus-direction distinction:\n- The Fed cut through late 2024, and the target-range change scores clearly easing.\n- The policy rate, real yields and ongoing balance-sheet runoff remain restrictive.\n- The curve has only recently left inversion. We treat that as a late-cycle marker, not a recession signal.\n\nWith inflation expectations rising, further easing is constrained. That is the classic late-cycle squeeze.\n\nFinancial conditions are the main counterweight. Credit spreads are tight, NFCI and the stress indices are benign, and only the strong dollar leans against them. Because financial conditions lead activity, they argue against an imminent recession and anchor the lower end of our 20-35% recession probability range. These readings run only through February, however. Any March widening in spreads or rise in volatility would be the first signal to cut confidence further and move the risk read toward contraction.\n\nTwo notes on the inputs. First, the prompt says the label has held for 2 of the last 13 months. The regime path actually shows late_cycle in 12 of 13 months, broken only by a one-month expansion print in December 2024, so the 2 appears to count the current consecutive run. The regime is persistent but sits near a threshold. Second, the growth momentum figure of +0.087 is labelled as spanning 362 months, which is likely a labelling artifact. We give it little weight against the visible split in the table. All series come from latest vintages, which is appropriate for a live run.\n\nGoverning policy is config/ips.yaml, which is ratified."
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "vote",
+    "agent": "vote-pc-researcher",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:25:05.813401Z",
+    "produced_by": "llm",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261219T171314Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261203T213443Z",
+        "sha256": "84dfadb501ea9d84239aaba73b2d181748da7e3177f4b279583e4af32a664c06"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 328,
+        "output_tokens": 1674,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0467635,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": null
+  },
+  "body": {
+    "voter_agent_id": "pc_researcher",
+    "top_five": [
+      "risk_parity",
+      "resampled_efficient_frontier",
+      "tail_risk_parity",
+      "cvar_minimization",
+      "inverse_variance"
+    ],
+    "bottom_flag": "adversarial_diversifier",
+    "rationale": "IPS status: ratified, as given in this task. Every hard breach below is therefore binding. Ranking logic: I put weight on IPS-clean portfolios that rely on covariance structure rather than return forecasts, consistent with the late-cycle finding, and that span families. 1) risk_parity (risk_structured): no hard breaches, CRO 0.48, effective N 14.7, backtest drawdown -21.8%. Its weights come from the covariance matrix alone, so CMA error does not reach them. The reviews' main criticism is that it implicitly assumes equal Sharpe ratios, and that is a premise risk rather than an execution error. 2) resampled_efficient_frontier (return_optimized): no breaches, the best Sharpe among clean candidates (0.35), CRO 0.42, effective N 13.0. Resampling tempers CMA noise. The reviewers flagged that it sits on the 8% volatility floor and cannot fix biased means, but it is the most defensible return-aware input. 3) tail_risk_parity (non_traditional): no breaches, CRO 0.47, drawdown -20.9%, and an internally coherent semicovariance construction. Its weakness is that the 1993+ sample is dominated by falling rates, which also affects the others. 4) cvar_minimization (non_traditional): no breaches, CRO 0.40, the best backtest Sharpe (0.73) and drawdown -18.7%. The reviews note a tuned return constraint and a bond-bull sample, so it ranks lower. It also adds a distinct tail-focused view. 5) inverse_variance (heuristic): no breaches and CRO 0.44, and it keeps a heuristic in the mix. It ranks fifth because its ex-ante Sharpe is 0.25 and it ignores correlations. The reviewer noted that HY, IG and EM debt share one spread factor. Risk parity beats it for that reason: it has the same covariance-only, forecast-free appeal but accounts for correlation, with a higher ex-ante Sharpe (0.28 vs 0.25) and a larger effective N (14.7 vs 12.7). Bottom flag: adversarial_diversifier. I am not flagging it for being orthogonal. I am flagging it because it breaches volatility, drawdown and tracking error at once, with a -53.1% backtest drawdown, a CRO risk score of 0.94 and an effective N of 1.8. The CVaR reviewer also noted that it is a function of the other proposals' centroid, so it is unstable. I would not want the CIO to lean on it. My own GMV proposal has its own problems: three breaches, an effective N of 2.3, and a rationale that did not match the method. I therefore did not use it as a benchmark for the ballot."
+  }
+}

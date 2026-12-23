@@ -1,0 +1,119 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "correlation_row",
+    "agent": "emerging-markets",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:14:18.505991Z",
+    "produced_by": "script",
+    "provenance": {
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      },
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "market/prices_daily": {
+        "run_id": "20261203T213443Z",
+        "sha256": "9876003163b45ecbb4b268ef89d72e0c77c28230450e1687d22bde482ddc8a2f"
+      }
+    },
+    "inputs": [],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [],
+    "report_path": null,
+    "seed": null
+  },
+  "body": {
+    "asset_id": "emerging_markets",
+    "end": "2025-02-28",
+    "months": {
+      "3y": 36,
+      "5y": 60,
+      "10y": 120,
+      "since_1990": 422
+    },
+    "correlations": {
+      "3y": {
+        "us_large_cap": 0.6585371297603337,
+        "us_small_cap": 0.5346422022981311,
+        "us_value": 0.6396052499282929,
+        "us_growth": 0.5951583569228561,
+        "intl_developed": 0.8267754961996883,
+        "short_treasuries": 0.5772988531172375,
+        "intermediate_treasuries": 0.6843628654749101,
+        "long_treasuries": 0.7301374034192871,
+        "ig_corporates": 0.7824946430848677,
+        "hy_corporates": 0.6475182760917727,
+        "intl_sovereigns": 0.8181920212233185,
+        "intl_corporates": 0.8003115647311178,
+        "usd_em_debt": 0.8658676376968052,
+        "reits": 0.683281519704066,
+        "gold": 0.5816189434724508,
+        "commodities": 0.2581172206404999,
+        "cash": 0.27720821249093197
+      },
+      "5y": {
+        "us_large_cap": 0.7006983474849751,
+        "us_small_cap": 0.6753969697175863,
+        "us_value": 0.7031343527670564,
+        "us_growth": 0.6339794989384206,
+        "intl_developed": 0.8224638980402388,
+        "short_treasuries": 0.30756813720874543,
+        "intermediate_treasuries": 0.38976646550248045,
+        "long_treasuries": 0.42641930128707173,
+        "ig_corporates": 0.7443232415027711,
+        "hy_corporates": 0.7179604153430957,
+        "intl_sovereigns": 0.7472406118570133,
+        "intl_corporates": 0.8105289024677196,
+        "usd_em_debt": 0.8443399956431044,
+        "reits": 0.6928623238201537,
+        "gold": 0.41708219914504086,
+        "commodities": 0.4286511699125912,
+        "cash": 0.0032992051187247327
+      },
+      "10y": {
+        "us_large_cap": 0.6838733450859392,
+        "us_small_cap": 0.613629577118292,
+        "us_value": 0.6792210969479134,
+        "us_growth": 0.6273366266096677,
+        "intl_developed": 0.8114648442843028,
+        "short_treasuries": 0.17166169716031227,
+        "intermediate_treasuries": 0.17242431449768003,
+        "long_treasuries": 0.17619526279182526,
+        "ig_corporates": 0.5966980417413156,
+        "hy_corporates": 0.6824313695725849,
+        "intl_sovereigns": 0.6530013292493249,
+        "intl_corporates": 0.7461903164745541,
+        "usd_em_debt": 0.742227787841951,
+        "reits": 0.5634067734768249,
+        "gold": 0.3355954136046758,
+        "commodities": 0.4588382625587271,
+        "cash": 0.002772339093652492
+      },
+      "since_1990": {
+        "us_large_cap": 0.6998215607307059,
+        "us_small_cap": 0.6919141595975844,
+        "us_value": 0.6950784567810674,
+        "us_growth": 0.6637905516159534,
+        "intl_developed": 0.7929756199672398,
+        "short_treasuries": -0.070295811453274,
+        "intermediate_treasuries": -0.06463802148616966,
+        "long_treasuries": -0.07657637120486527,
+        "ig_corporates": 0.3173406287403259,
+        "hy_corporates": 0.59272813771573,
+        "intl_sovereigns": 0.3831480412991243,
+        "intl_corporates": 0.43149230135706224,
+        "usd_em_debt": 0.687771333822145,
+        "reits": 0.5055655588975195,
+        "gold": 0.2672219262558257,
+        "commodities": 0.30425091812722543,
+        "cash": -0.024840344454826586
+      }
+    }
+  }
+}

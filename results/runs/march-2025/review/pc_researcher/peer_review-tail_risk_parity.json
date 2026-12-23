@@ -1,0 +1,187 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "peer_review",
+    "agent": "review-pc-researcher",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:24:07.590883Z",
+    "produced_by": "llm",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261219T171314Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261203T213443Z",
+        "sha256": "84dfadb501ea9d84239aaba73b2d181748da7e3177f4b279583e4af32a664c06"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      },
+      {
+        "contract": "pc_proposal",
+        "path": "pc/tail_risk_parity/pc_proposal.json",
+        "sha256": null
+      },
+      {
+        "contract": "cro_report",
+        "path": "review/tail_risk_parity/cro_report.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 3758,
+        "output_tokens": 4343,
+        "cache_read_tokens": 3401,
+        "cost_usd": 0.0516262,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": 461512445
+  },
+  "body": {
+    "reviewer_agent_id": "pc_researcher",
+    "reviewer_category": "pc_researcher",
+    "reviewed_agent_id": "tail_risk_parity",
+    "reviewed_category": "non_traditional",
+    "kind": "inter_category",
+    "strengths": [
+      "The method is internally coherent. Shortfalls below each asset's own mean give a co-shortfall matrix that is a Gram matrix, so it is positive semidefinite and Spinu's convex programme applies. The reported weights are consistent with the stated construction.",
+      "The reported numbers reconcile. The weights sum to 100%, with about 23.4% equity, 62.4% fixed income and 14.2% real assets. The Herfindahl of 0.077 and the effective-N of 14.4 are consistent with the table, and the active equity gap of about -36.5% matches a 60% equity benchmark.",
+      "It makes no return forecast, so none of the CMA error that is large in a late-cycle regime reaches the weights. The proposal states this plainly and does not pass off the 0.27 Sharpe as an optimised outcome.",
+      "It is candid about its design choices. It discloses the decision-61 exclusion of cash and short Treasuries, explains why risk-only weighting would put 76-98% of the book there, and says liquidity should be judged with that in mind.",
+      "The ex-ante return, volatility and tracking-error limits are met without tuning. The CRO's backtest also shows compliance, including the -20.88% drawdown. The 4.34% tracking error uses about 72% of its budget.",
+      "It weights the loss side of each asset's distribution. This gives a different risk lens from a volatility budget, and its named invalidation triggers are specific and testable."
+    ],
+    "weaknesses": [
+      "Equal downside-risk budgets are only optimal if every asset has the same ratio of expected excess return to marginal downside risk. The method is therefore not return-agnostic. It assumes equal compensation per unit of tail risk across Treasuries, HY, gold, commodities and REITs. The 0.27 Sharpe on judged CMAs shows the assumption is not free, and it fails most when spreads are tight and term premia are thin, as is typical late in the cycle.",
+      "The premise rests on the stability of downside co-movement, in particular that bonds hedge equity losses. The 1993+ sample is a long disinflationary era with a mostly negative stock-bond correlation in stress. If a late-cycle shock comes from inflation or rates, duration, credit, REITs and equities fall together. About 62% fixed income plus 31.5% credit spread exposure then behaves as one common-factor bet. The risk budget is balanced per asset, not per factor.",
+      "Per-asset risk budgets depend on how the universe is sliced. Intermediate Treasuries, long Treasuries, IG, international sovereigns, international corporates and EM debt each get a budget, although they share rate and spread factors. The weights therefore reflect the asset taxonomy as much as the loss structure. The equal-contribution result is not invariant to splitting or merging assets.",
+      "The universe needed a discretionary patch. Without decision 61 the method would put 76-98% in cash-like assets, which shows that its objective misses the return side. A manually curated universe means the final weights depend partly on a human exclusion rule, not only on the loss data. The book then has no low-volatility ballast to fund rebalancing in a drawdown, and long Treasuries add duration instead.",
+      "Downside semicovariance is estimated from a small subset of months, namely joint-loss months. It is noisier than full covariance, and noise in the off-diagonals enters through the shortfall products. The proposal acknowledges this but gives no shrinkage or sensitivity check. Mean-centred shortfalls also differ from drawdown or threshold-based loss. The binding CRO risk is drawdown, and the method does not target it directly.",
+      "The backtest is not out-of-sample for this method. The weights are built from the same 1993+ scenarios the CRO replays, so the backtest Sharpe of 0.55 and the drawdown of -20.88% are in-sample and flattered by the falling-rate era. The CRO's drawdown component (0.84) is already the highest in the score, and the true tail is likely worse than the measured one.",
+      "There is large benchmark-relative regret. US large cap is 55.6 points under the benchmark and equity 36.5 points under, so a sustained equity rally leaves a persistent shortfall. The proposal argues a return-agnostic anchor is valuable, but it has little expected-return compensation for this deviation."
+    ],
+    "technical_errors": [
+      "The proposal cites 14.4 effective assets and a Herfindahl of 0.077 as evidence that the book is 'diversified in risk'. Both are capital-weight statistics. They show nothing about risk-contribution dispersion, and the true risk concentration by factor (rates and spread) is not measured.",
+      "The proposal calls the component 'estimate-free', but it is not. The downside semicovariance is estimated from limited loss months, as the proposal itself notes. Only the CMA error is absent, and the other estimation error remains."
+    ],
+    "score": 0.6,
+    "rationale": "Judged on its own premise, this is a competently executed and honestly described method. The numbers are internally consistent, the estimator is applied sensibly, and the IPS ex-ante and backtest checks pass. The score is held down because the premise is fragile in the present regime. The portfolio only works if bonds and credit keep hedging equity losses and if the 1993+ tail structure carries forward, and a late-cycle inflation or rate shock would break exactly that. It also implicitly assumes equal reward per unit of downside risk across assets, which is a return view the method does not admit. The universe-slicing dependence, the discretionary cash exclusion and the in-sample backtest add to this. The CRO's risk score of 0.47 is a fair reading and probably slightly understates the risk. The portfolio looks more useful as a return-agnostic, drawdown-aware component for the ensemble than as a standalone answer. It also needs a factor-level stress test and a check on the sensitivity of the semicovariance to the loss-month sample."
+  }
+}

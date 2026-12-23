@@ -1,0 +1,186 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "peer_review",
+    "agent": "review-resampled-efficient-frontier",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:24:07.595316Z",
+    "produced_by": "llm",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261219T171314Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261203T213443Z",
+        "sha256": "84dfadb501ea9d84239aaba73b2d181748da7e3177f4b279583e4af32a664c06"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      },
+      {
+        "contract": "pc_proposal",
+        "path": "pc/risk_parity/pc_proposal.json",
+        "sha256": null
+      },
+      {
+        "contract": "cro_report",
+        "path": "review/risk_parity/cro_report.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 3861,
+        "output_tokens": 3431,
+        "cache_read_tokens": 3401,
+        "cost_usd": 0.0427122,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": 461512445
+  },
+  "body": {
+    "reviewer_agent_id": "resampled_efficient_frontier",
+    "reviewer_category": "return_optimized",
+    "reviewed_agent_id": "risk_parity",
+    "reviewed_category": "risk_structured",
+    "kind": "inter_category",
+    "strengths": [
+      "The method's logic is internally consistent. Weights come from the covariance matrix alone, so the CMA error that distorts return-aware portfolios does not reach them. Late-cycle uncertainty over return forecasts makes that a defensible choice.",
+      "The proposal discloses the largest caveat itself. Cash and short Treasuries were excluded (decision 61), and unconstrained ERC would have loaded onto them. It says that the breadth and the volatility-band fit are partly a product of that exclusion, which makes the case more credible.",
+      "The weights are broad and not concentrated: 16 names held, effective N of 14.7, largest position 14.7%, and the CRO's concentration score is near zero. The weights sum to 100%, and a Sharpe of 0.28 is consistent with 6.27% return, 8.86% volatility and a risk-free rate of about 3.8%.",
+      "It is IPS-compliant ex-ante and in the CRO's backtest, with no breaches. Ex-ante volatility of 8.86% sits inside the 8-12% band and tracking error of 4.45% is within the 6% budget, with no leverage and no tuning.",
+      "The ex-ante volatility (8.86%) and backtest volatility (7.92%) are about a point apart. That suggests the covariance input is reasonable over the sample and the ERC solution is not an artefact of a degenerate matrix.",
+      "Its notes state its own invalidation conditions: informative CMAs, a stock-bond sell-off, a drawdown breach, and a need for liquidity. That makes it easy for the CIO to judge what the portfolio contributes."
+    ],
+    "weaknesses": [
+      "ERC is optimal only if every asset has the same Sharpe ratio and the correlations are stable. That is itself a return view, and it is a questionable one here, because the portfolio ends up with more capital in duration, credit and real assets than in equities. The claim that the method is return-agnostic overstates the case.",
+      "The cash and short-Treasury exclusion is a hand-imposed constraint that acts as an implicit return and liquidity view. The method on its own would have chosen the opposite portfolio. What the CIO sees is therefore a constrained ERC, and the stated diversification and band fit are partly produced by the analyst, not by the method.",
+      "The covariance premise is weakest in the current regime. About 56% of capital sits in Treasuries, credit and sovereigns. Historical correlations come from a period of falling yields and a mostly negative stock-bond correlation. If that correlation turns positive in a late-cycle inflationary or hawkish episode, risk contributions would be badly misestimated and the bond sleeves, which dominate capital, would fall together.",
+      "Risk is diversified by label more than by factor. HY, EM debt, international corporates, REITs, EM equity and commodities all carry growth or credit beta and tend to sell off together in a 2008-type event. Historical pairwise correlations can understate this tail co-movement.",
+      "Drawdown headroom is thin. The backtest drawdown is -21.8% against a -25% limit, and the CRO says the figure is probably optimistic, since the 1993-2025 sample has little inflationary stress. A plausible stress could breach the limit even though volatility is comfortably low.",
+      "It has a large active bet against the benchmark: a 55.6-point underweight in US large cap and about 19 points of gold, commodities and REITs. In a sustained US equity rally it would lag badly (backtest beta 0.72), and the commodity and gold diversification is an assumption.",
+      "The quoted Sharpe of 0.28 mixes the CMAs into a method that ignores them. It cannot tell the CIO whether the risk taken is rewarded, and the 0.55 backtest Sharpe comes from a bond bull market, so neither number is a reliable guide."
+    ],
+    "technical_errors": [
+      "Minor numerical inconsistency: the notes say 'roughly 60%' is in Treasuries, credit and sovereigns, but the weights give about 56% (the CRO says 56%). The diversification count is also stated as 14.7 'of 18', although only 16 assets were investable after the exclusion, so the effective-N ceiling is 16."
+    ],
+    "score": 0.6,
+    "rationale": "On its own logic this is a competent, honestly framed risk-parity proposal. It has no mechanical errors, and the weights and statistics are coherent and IPS-compliant. Its premise is the weakness. It needs stable covariance, in particular a benign stock-bond correlation and reliable diversification from gold and commodities, and it gets there through a hand-set exclusion of cash and short Treasuries. The late-cycle regime, together with a backtest that flatters bond-heavy portfolios, makes that premise less safe than the proposal's own case suggests. The ERC equal-Sharpe assumption is itself a view on returns. Drawdown headroom of about 3 points, a large duration exposure and a large benchmark gap are real vulnerabilities. They keep the score moderate and not high. The portfolio can serve as a risk-balanced core in an ensemble, but it should not be read as a robust all-weather answer."
+  }
+}

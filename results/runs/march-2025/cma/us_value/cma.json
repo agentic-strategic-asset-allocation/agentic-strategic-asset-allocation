@@ -1,0 +1,92 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "cma",
+    "agent": "cma-judge",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:16:17.370862Z",
+    "produced_by": "hybrid",
+    "provenance": {},
+    "inputs": [
+      {
+        "contract": "cma_methods",
+        "path": "cma/us_value/cma_methods.json",
+        "sha256": null
+      },
+      {
+        "contract": "signals",
+        "path": "cma/us_value/signals.json",
+        "sha256": null
+      },
+      {
+        "contract": "historical_stats",
+        "path": "cma/us_value/historical_stats.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-opus-5-5",
+        "tier": "flagship",
+        "effort": "high",
+        "input_tokens": 3818,
+        "output_tokens": 2132,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.093192,
+        "attempts": 1
+      }
+    ],
+    "report_path": "cma/us_value/cma.md",
+    "seed": null
+  },
+  "body": {
+    "asset_id": "us_value",
+    "horizon_years": 3,
+    "expected_return_pct": 9.91,
+    "volatility_pct": 15.0062,
+    "method_range": [
+      8.2416,
+      11.8929
+    ],
+    "judgment": {
+      "selection": "custom_blend",
+      "method_weights": [
+        {
+          "method": "inverse_gordon",
+          "weight": 0.35
+        },
+        {
+          "method": "regime_adjusted",
+          "weight": 0.25
+        },
+        {
+          "method": "implied_erp_cape",
+          "weight": 0.2
+        },
+        {
+          "method": "historical_erp",
+          "weight": 0.1
+        },
+        {
+          "method": "bl_equilibrium",
+          "weight": 0.1
+        }
+      ],
+      "expected_return_pct": 9.91,
+      "confidence": "medium",
+      "dispersion": "moderate",
+      "regime_logic": "Stage 1 calls late-cycle with stagflationary risk, but at low confidence (0.35) and with a 20-35% recession probability. Exhibit 4 tilts late-cycle judgments toward valuation and regime-adjusted methods. I give the regime-adjusted candidate (10.27%) a quarter of the weight and do not lean on it harder, because the regime call is weak. Its forward-looking construction is sound: it uses excess returns over the three years after past late-cycle months, 5.41% against 7.31% unconditionally, and shrinks that by credibility. Value's sector mix also shapes how this regime plays out. Financials (bank net interest margins), energy (oil) and industrials dominate the index. A late cycle with sticky inflation and no rate cuts is a better backdrop for this short-duration sleeve than for growth, consistent with its positive Rates and Inflation sensitivity. An outright downturn would still hit financials and cyclicals hard. That two-sided risk argues for a central estimate below the long-run historical figure, not one at either extreme.",
+      "valuation_context": "Consideration 4 applies directly. Dividends plus net buybacks (2.00% + 2.37%) make up a larger share of value's expected return than for the other equity sleeves. That makes the inverse-Gordon build, at 9.89% with WRDS net payout as of 2025-02, the most reliable single anchor here, so it carries the largest weight (35%). Its valuation-change term is zero because there is no long valuation history for this sleeve. I accept that rather than imposing a reversion view. The earnings-yield method (9.33%) uses an aggregate WRDS E/P of 5.90%, about a 17x multiple. That is a credible level for value rather than a stretched one, and it corroborates the Gordon figure, so it gets 20%. On consideration 3, I do not treat a wide book-based value-growth spread as a cheapness signal to be harvested. Part of that spread reflects book value's failure to capture intangible capital, which is concentrated in growth names. So I add no value-spread mean-reversion premium on top of the cash-flow methods. Valuations are neither stretched nor clearly cheap in cash-flow terms, so I keep the estimate near the yield-based methods.",
+      "signal_alignment": "The composite signal is mildly positive (+0.18), driven almost entirely by technicals: relative momentum +0.67 (value ranks well against the other 17 assets) and 12-1 momentum +0.22. The macro alignment signals are near zero. Value's measured correlations with the growth, inflation and policy scores are tiny, so today's stagflation-leaning scores say little in either direction. Momentum supports not cutting the estimate below the yield-based anchors. It is a 1-year signal, though, and the 3-year horizon is longer than momentum's usual persistence. I therefore use it as confirmation of a mid-range estimate and do not add an upward tilt toward the 11.89% historical figure. The 3-year realised return of 8.47% also sits below the since-1990 9.65%, a reminder that recent strength is short-lived.",
+      "rationale": "Final estimate 9.91%, within the moderate 3.65pp candidate range of 8.24% to 11.89%, and close to but slightly below the 10.03% auto-blend. Weights:\n- Inverse-Gordon, 35%: favoured per consideration 4, since payout is a large share of value's return.\n- Regime-adjusted, 25%: reflects the late-cycle tilt, capped because the regime confidence is low.\n- Implied earnings yield, 20%: a valuation cross-check.\n- Historical ERP, 10%: cut from the blend's 24%. Its 7.69% excess return comes from a 1990-2025 sample that its own realised history (9.65% total since 1990) undercuts.\n- Black-Litterman, 10%: cut to 10%. It rests on a 4.9% ETF-AUM weight, a proxy for value's market size, and it ignores the double-counting of names split across the Russell Value and Growth indices (consideration 5).\nThe implied excess return of about 5.7% over a 4.20% T-bill, at 15.0% volatility, gives a Sharpe ratio near 0.38. That is plausible for a cyclical equity sleeve. Consideration 1 holds: nothing in the estimate implies value is hurt by higher rates. Consideration 2 is reflected in the regime discussion: the return partly depends on bank margins and oil, not only on a style premium. Governing IPS status: ratified."
+    }
+  }
+}

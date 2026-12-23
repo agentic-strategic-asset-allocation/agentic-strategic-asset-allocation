@@ -1,0 +1,196 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "pc_proposal",
+    "agent": "revise-risk-parity",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:26:00.555762Z",
+    "produced_by": "hybrid",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261219T171314Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261203T213443Z",
+        "sha256": "84dfadb501ea9d84239aaba73b2d181748da7e3177f4b279583e4af32a664c06"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      },
+      {
+        "contract": "vote_tally",
+        "path": "review/vote_tally.json",
+        "sha256": null
+      },
+      {
+        "contract": "pc_proposal",
+        "path": "pc/risk_parity/pc_proposal.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-opus-5-5",
+        "tier": "flagship",
+        "effort": "high",
+        "input_tokens": 5299,
+        "output_tokens": 3022,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.092381,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": null
+  },
+  "body": {
+    "agent_id": "risk_parity",
+    "method": "Risk parity (equal risk contribution)",
+    "category": "risk_structured",
+    "weights": {
+      "us_large_cap": 0.04423554571939433,
+      "us_small_cap": 0.036157388439259426,
+      "us_value": 0.04390674675335133,
+      "us_growth": 0.0422341698959989,
+      "intl_developed": 0.03974887559358081,
+      "emerging_markets": 0.037954086897930124,
+      "intermediate_treasuries": 0.14663042829866568,
+      "long_treasuries": 0.07666615386137456,
+      "ig_corporates": 0.07483981389648797,
+      "hy_corporates": 0.07708851471216505,
+      "intl_sovereigns": 0.07120311905051592,
+      "intl_corporates": 0.05933822985403715,
+      "usd_em_debt": 0.057345184843810675,
+      "reits": 0.03471970717491615,
+      "gold": 0.0783268349214095,
+      "commodities": 0.0796052000871025
+    },
+    "expected_return_pct": 6.271679764234792,
+    "expected_volatility_pct": 8.864371297922299,
+    "sharpe_ratio": 0.279961170491185,
+    "effective_n": 14.709475511892554,
+    "ex_ante_tracking_error_pct": 4.445563994550749,
+    "ips_compliance": {
+      "compliant": true,
+      "violations": [],
+      "not_evaluated": [
+        "objectives.max_drawdown"
+      ]
+    },
+    "rationale": "I am not revising. The reviews found no estimator or mechanical error. Two narrative slips are corrected here:\n- Treasuries, credit and sovereigns hold about 56% of capital, not 60%.\n- Effective N is 14.7 of an attainable 16, not 18.\n\nThe substantive critiques are valid but concern the premise: the implicit equal-Sharpe prior, label-based risk budgets, and reliance on a benign stock-bond correlation. The three levers cannot address them without making the binding risk worse:\n- **Excluding long Treasuries** removes the main crisis hedge in the backtest.\n- **Capping intermediate Treasuries** pushes weight into higher-beta sleeves.\n- **Shrinking toward equal weight** lifts equity from about 24% toward 37.5% of capital, raising volatility and drawdown.\n\nThe original has no hard IPS breach under the ratified IPS:\n- ex-ante volatility of 8.86%, inside the 8-12% band;\n- tracking error of 4.45%, against a 6% budget;\n- backtest maximum drawdown of -21.8%, against a -25% limit.\n\nThe CRO scores concentration near zero.\n\nThe CIO should read this portfolio as a constrained ERC: cash and short Treasuries were excluded by design (decision 61). It is a CMA-independent, risk-balanced core whose role is to hedge the ensemble against return-forecast error. Its limits should govern its sizing in the blend:\n- about 3 points of drawdown headroom, which the CRO says should not be read as a ceiling;\n- exposure to a positive stock-bond correlation regime;\n- reliance on gold and commodities to diversify.\n\nThose limits argue for pairing it with lower-duration or return-aware proposals, not for distorting the method's own output.",
+    "revision_of": "pc/risk_parity/pc_proposal.json",
+    "notes": "Revision: no change; one-way turnover 0.0%. Responses to reviews -- resampled_efficient_frontier: Technical errors, addressed directly. (1) The share in Treasuries, credit and sovereigns is about 56%, not 'roughly 60%'. I correct the figure; no weight changes. (2) The effective-N ceiling is 16, not 18, because cash and short Treasuries were outside the optimisation universe (decision 61). Effective N is therefore 14.7 of 16, about 92% of the maximum. The claim that capital is diversified survives the correction.\n\nPoints I accept. ERC is mean-variance optimal only under equal Sharpe ratios and uniform correlations. 'Return-agnostic' means it uses no CMA point estimates, not that it embeds no view: it embeds a neutral, equal-reward prior. I also accept that what the CIO sees is a constrained ERC, shaped by the cash and short-Treasury exclusion, and should be read that way.\n\nStock-bond correlation and drawdown. The regime risk you describe is the right one, but none of my levers reduces it.\n- Excluding long Treasuries would remove the sleeve that cushioned 2008 and 2020, so it could worsen the drawdown that is already binding.\n- Capping intermediate Treasuries would push the freed weight into the other sleeves, which carry more equity, credit and commodity risk.\n- Shrinking toward equal weight would lift equity from 24% toward 37.5% of capital, raising volatility and drawdown.\nEach would deepen the tail-co-movement problem you raise. The honest remedy is at the ensemble level, which this portfolio is built to serve: blend it with return-aware or lower-duration proposals. I flag the roughly 3-point drawdown headroom to the CIO as the main constraint on its weight in the blend.\n\nThe benchmark gap and the reading of the Sharpe are accepted as disclosed characteristics, not defects to optimise away. volatility_targeting: I accept the numerical slip you flagged: the share in Treasuries, credit and sovereigns is about 56%, not 60%. The narrative is corrected; the weights were already right.\n\nI also accept these points:\n- **Sleeve-count bias.** Equal risk budgets by asset label are not budgets by factor. The six overlapping equity sleeves and seven bond sleeves set the macro mix. This is the strongest conceptual critique I received.\n- **Units.** Herfindahl and effective N measure capital concentration, not independent risk drivers. My case should not have presented them as proof of risk diversification.\n\nNo lever fixes either point. Shrinking toward equal weight would make the label bias worse, because equal capital by count favours the six equity sleeves even more. A max-weight cap would bind only on intermediate Treasuries and send that weight to the more correlated growth sleeves. A factor-level risk budget is a different method, not a revision of this one.\n\nOn duration and the drawdown headroom, the reasoning is the same as in my other response. The available levers either remove the duration hedge that limited past drawdowns or raise equity and credit beta. With drawdown as the binding risk, that is the wrong direction. I keep the portfolio as a constrained ERC core and ask the CIO to size it with the 3-point headroom and the positive stock-bond correlation scenario in mind.\n\nOn the benchmark lag in a US equity rally, the 0.72 beta is the cost of the risk balance. Beyond what the CRO already notes, what the portfolio adds is a CMA-independent counterweight to proposals that concentrate in US large cap.",
+    "tuning": null
+  }
+}

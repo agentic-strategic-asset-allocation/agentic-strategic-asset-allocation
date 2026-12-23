@@ -1,0 +1,88 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "cma",
+    "agent": "cma-judge",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:16:17.454451Z",
+    "produced_by": "hybrid",
+    "provenance": {},
+    "inputs": [
+      {
+        "contract": "cma_methods",
+        "path": "cma/long_treasuries/cma_methods.json",
+        "sha256": null
+      },
+      {
+        "contract": "signals",
+        "path": "cma/long_treasuries/signals.json",
+        "sha256": null
+      },
+      {
+        "contract": "historical_stats",
+        "path": "cma/long_treasuries/historical_stats.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-opus-5-5",
+        "tier": "flagship",
+        "effort": "high",
+        "input_tokens": 3773,
+        "output_tokens": 1801,
+        "cache_read_tokens": 7056,
+        "cost_usd": 0.0539344,
+        "attempts": 1
+      }
+    ],
+    "report_path": "cma/long_treasuries/cma.md",
+    "seed": null
+  },
+  "body": {
+    "asset_id": "long_treasuries",
+    "horizon_years": 3,
+    "expected_return_pct": 5.36,
+    "volatility_pct": 12.5486,
+    "method_range": [
+      4.3527,
+      7.7316
+    ],
+    "judgment": {
+      "selection": "custom_blend",
+      "method_weights": [
+        {
+          "method": "yield_building_block",
+          "weight": 0.75
+        },
+        {
+          "method": "bl_equilibrium",
+          "weight": 0.15
+        },
+        {
+          "method": "regime_adjusted",
+          "weight": 0.1
+        },
+        {
+          "method": "historical_erp",
+          "weight": 0.0
+        }
+      ],
+      "expected_return_pct": 5.36,
+      "confidence": "medium",
+      "dispersion": "moderate",
+      "regime_logic": "The late-cycle call has low confidence (0.35) and a stagflationary tilt. That is a two-sided risk for the longest nominal duration in the universe, about 16-17 years. A deflationary growth shock (recession probability 20-35%) would produce large convex gains. Sticky core inflation and rising short-horizon inflation expectations would produce the largest losses in the universe, where 100bp is worth roughly 16% of price. Exhibit 4 tilts late-cycle judgments toward regime-adjusted and valuation methods, so regime_adjusted keeps a small weight. Its 6.39% is pulled up toward the unconditional premium by a 0.65 credibility weight, while the late-cycle forward excess itself was only +1.33%. Because the regime confidence is low and the regime_fit signal is negative (-0.16), I do not lean on it beyond 10%.",
+      "valuation_context": "For a bond the valuation lens is the starting yield. The DGS20/DGS30 average of 4.64% sits high relative to the post-2008 history (yield_level signal +0.54), so the asset is cheap on its own terms. My term-premium assumption is modest and positive. The long yield is about 44bp above the 4.20% T-bill on a compound basis, and BL's equilibrium excess of +0.15% marks the near-zero floor. That small spread is what separates this sleeve from intermediate Treasuries; I do not assume a restoration of the historical ~3.5pp excess. The historical_erp figure of 7.73% is excluded. Its 1990-2025 sample is a secular fall in yields from about 8% to about 4%, and those repeated capital gains cannot recur from today's starting point. It is a headline that overstates the forward return, so it gets zero weight rather than its 17% blend share. There is no credit loss for Treasuries, so nothing is netted twice.",
+      "signal_alignment": "The signals are mixed and net mildly positive (+0.12). Valuation (yield_level +0.54) and mean reversion (+0.75, after a roughly 37% three-year drawdown) support a return at or above the starting yield. Momentum (-0.25) and relative momentum (-0.89, among the weakest of the 18) argue against tilting higher. The macro alignment signals are essentially zero, consistent with TLT's unstable relation to the regime dimensions. Net, the signals confirm anchoring on the yield. They do not justify moving toward the historical or regime figures, and I hedge only slightly above the pure yield candidate. No flow or positioning view is claimed, since none can be sourced.",
+      "rationale": "Under the ratified IPS, I set 5.36% for Long-Term Treasuries, built around the yield building block at 75%. Its starting yield of 4.64% plus a 0.79pp variance add-back gives the arithmetic 5.43%, and the starting yield is the strongest single predictor of bond return.\n\nThe 3-year horizon is short against a duration near 17 years. Realised return will therefore be dominated by the yield path, and the uncertainty around this point is wide. Convexity gives an asymmetric upside in a deflationary shock, which the 12.55% covariance volatility does not capture.\n\nThe other weights:\n- **BL equilibrium (15%):** reflects the near-zero term premium of recent years and the hedge value of duration in a CAPM portfolio.\n- **Regime-adjusted (10%):** admits some late-cycle forward evidence.\n- **Historical ERP (0%):** excluded as structurally biased by the 1990-2021 bond bull market.\n\nThe result sits slightly below the 5.72% auto-blend and within the [4.35, 7.73] range. The asset's drawdown exceeded 45% in 2020-2023, so it is not a low-risk defensive holding. Portfolios that hold it remain subject to the IPS -25% drawdown limit."
+    }
+  }
+}

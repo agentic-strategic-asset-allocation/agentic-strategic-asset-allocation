@@ -1,0 +1,159 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "vote",
+    "agent": "vote-adversarial-diversifier",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:25:05.772675Z",
+    "produced_by": "llm",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261219T171314Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261203T213443Z",
+        "sha256": "84dfadb501ea9d84239aaba73b2d181748da7e3177f4b279583e4af32a664c06"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 329,
+        "output_tokens": 1437,
+        "cache_read_tokens": 0,
+        "cost_usd": 0.0444255,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": null
+  },
+  "body": {
+    "voter_agent_id": "adversarial_diversifier",
+    "top_five": [
+      "risk_parity",
+      "resampled_efficient_frontier",
+      "tail_risk_parity",
+      "cvar_minimization",
+      "inverse_volatility"
+    ],
+    "bottom_flag": "pc_researcher",
+    "rationale": "IPS status: ratified, as stated in the task input. All five picks have no IPS hard breaches including the backtest drawdown. I weighted covariance-based and forecast-robust methods in this late-cycle regime (§4.3), and treated reviewer-found technical errors as strong evidence. 1) risk_parity: no breaches, 14.7 effective N, -21.8% drawdown, CRO 0.48, and the weights come from the covariance matrix alone. Its reviewer's main complaint is the implicit equal-Sharpe premise, and that is a limit rather than an error. 2) resampled_efficient_frontier: the best forward Sharpe of the clean portfolios (0.35), 13.0 effective N, and CRO 0.42. Resampling tempers the concentration that the max_sharpe review flagged as a corner-solution risk. Its reviewers raised only premise concerns, namely the unbiased-CMA assumption and calibration to the 8% volatility floor. 3) tail_risk_parity: no breaches, -20.9% drawdown, and coherent PSD semicovariance construction per its reviewers. It shares the 1993+ disinflation-sample caveat with the other tail and covariance methods. 4) cvar_minimization: the strongest backtest (Sharpe 0.73, drawdown -18.7%) and CRO 0.40. Its reviewers noted it is a tuned mean-CVaR point and that the claim 'reads no expected returns' is wrong, which is a flaw but not disqualifying. 5) inverse_volatility: clean on the IPS and simple, but its reviewers found factual errors (the 'will not lose its Sharpe' claim and the 40% credit figure), it has a drawdown cushion of only 1.2 points, and it ignores correlations. Risk_parity beats inverse_volatility because it uses correlations and so addresses the single-factor equity and credit overlap. It also has a larger drawdown cushion (-21.8% vs -23.8%), a lower CRO score (0.48 vs 0.53) and no technical errors found in review. I flag pc_researcher: three hard breaches (return, volatility and tracking error), an effective N of 2.3 with about 68% in one duration factor, and reviews showing its written case does not describe the submitted GMV portfolio. It is not a portfolio the CIO should lean on. I did not flag market_cap_weight, despite its volatility and drawdown breaches, because its failure modes are at least visible and it does not carry pc_researcher's mismatched rationale."
+  }
+}

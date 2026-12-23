@@ -1,0 +1,92 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "cma",
+    "agent": "cma-judge",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:16:17.424051Z",
+    "produced_by": "hybrid",
+    "provenance": {},
+    "inputs": [
+      {
+        "contract": "cma_methods",
+        "path": "cma/emerging_markets/cma_methods.json",
+        "sha256": null
+      },
+      {
+        "contract": "signals",
+        "path": "cma/emerging_markets/signals.json",
+        "sha256": null
+      },
+      {
+        "contract": "historical_stats",
+        "path": "cma/emerging_markets/historical_stats.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-opus-5-5",
+        "tier": "flagship",
+        "effort": "high",
+        "input_tokens": 3900,
+        "output_tokens": 2224,
+        "cache_read_tokens": 7056,
+        "cost_usd": 0.0629024,
+        "attempts": 1
+      }
+    ],
+    "report_path": "cma/emerging_markets/cma.md",
+    "seed": null
+  },
+  "body": {
+    "asset_id": "emerging_markets",
+    "horizon_years": 3,
+    "expected_return_pct": 9.75,
+    "volatility_pct": 22.2982,
+    "method_range": [
+      9.0074,
+      11.4296
+    ],
+    "judgment": {
+      "selection": "custom_blend",
+      "method_weights": [
+        {
+          "method": "historical_erp",
+          "weight": 0.2
+        },
+        {
+          "method": "regime_adjusted",
+          "weight": 0.3
+        },
+        {
+          "method": "bl_equilibrium",
+          "weight": 0.25
+        },
+        {
+          "method": "inverse_gordon",
+          "weight": 0.15
+        },
+        {
+          "method": "implied_erp_cape",
+          "weight": 0.1
+        }
+      ],
+      "expected_return_pct": 9.75,
+      "confidence": "medium",
+      "dispersion": "tight",
+      "regime_logic": "Stage 1 calls late-cycle with stagflationary risk, but only at low confidence (0.35). Exhibit 4 says late-cycle should tilt toward regime-adjusted and valuation methods, so regime_adjusted gets the largest weight (0.30). Its forward-looking construction matters here: across 111 past late-cycle months, EM excess returns over the following three years averaged 4.31%, against 5.72% unconditionally. That fits EM's profile of Rates (-), Inflation (-) and Dollar (--). Late-cycle tightening and sticky inflation tend to keep the dollar firm and global liquidity tight, which squeezes local funding and multiples together. Because the regime call is weak and recession probability is only 20-35%, I do not go all the way to the 9.01% floor. Black-Litterman (0.25) provides a second anchor that is independent of the regime and also sits near the low end. This is unhedged equity, so I import no carry or local-rate reasoning from usd_em_debt.",
+      "valuation_context": "EM is the cheapest equity class in the universe, and Exhibit 4 would normally tilt toward valuation methods on that basis. Key consideration 4 argues against reading the cheapness as mispricing. Much of the discount compensates for governance, state ownership, capital controls and China policy risk, and that discount has persisted for years. The paper's judge accordingly marked EM down only about -0.2%. I have no argument for why the discount should close within 3 years, so the valuation-heavy implied_erp_cape (11.43%) gets only 0.10, for three reasons. First, it uses a one-year aggregate WRDS earnings yield rather than a true CAPE, so it is exposed to the semiconductor earnings cycle in Taiwan and Korea at a cyclical point. Second, the aggregate weights China A-shares at full market cap, unlike MSCI EM. Third, it assumes earnings convert fully to shareholder returns, which dilution in EM has historically prevented. inverse_gordon (9.83%) gets a modest 0.15. It uses dividends only with net buybacks set to zero, so it ignores dilution; it applies US SPF growth; and it carries no valuation-reversion term. Its confidence is low, but it is a cash-flow cross-check.",
+      "signal_alignment": "Signals are close to neutral, with a composite of +0.05. Two technical readings are mildly positive: mean reversion (+0.33) after a poor 36-month run of -0.15% a year, and relative momentum (+0.33). The macro alignments are all near zero, and regime_fit is -0.10, consistent with late-cycle underperformance. Trend is slightly negative (-0.07). Nothing in the signals argues for leaning to the top of the range, so the estimate stays modestly below the auto-blend. The positive technical readings and the 1-year recovery (+10.6%) are reasons not to cut to the regime-adjusted floor. The dollar and global liquidity are the dominant short-run drivers, and the signal set does not score them directly. That is a source of uncertainty in both directions.",
+      "rationale": "Final estimate: 9.75% (custom blend, within the 9.01-11.43 range). Dispersion is tight at 2.42pp, so the choice turns mainly on tilting within a narrow band. The result sits about 0.3pp below the confidence-weighted auto-blend of 10.04%, consistent with the paper's small markdown for EM.\n\nWhy the tilt is downward:\n- The late-cycle regime favours regime_adjusted and BL, both near 9.0-9.1%.\n- historical_erp (10.72%, weight 0.20) is backward-looking and leans on the 2000s EM boom. Realised returns over the last 10 years were only 2.84% a year, so I under-weight it relative to its confidence.\n- implied_erp_cape is cut to 0.10 because the cheapness reflects persistent governance, state-ownership and capital-controls discounts that I do not expect to close in 3 years. Its earnings input is also cyclical and China-A-share-weighted.\n\nRisk context:\n- At 22.3% volatility, the highest in the universe, the estimate implies a Sharpe of about 0.25 over the 4.20% T-bill. That is in line with EM's long-run realised Sharpe of about 0.30, so it is not presented as an attractive risk-adjusted bet.\n- Risk-based construction methods will size EM small regardless.\n- The position is essentially China policy plus the semiconductor cycle, with the dollar as the swing factor.\n\nConfidence is medium. The tight dispersion supports the level, but the regime call is low-confidence and the valuation inputs are proxies. The governing IPS is ratified."
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "peer_review",
+    "agent": "review-pc-researcher",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:24:07.661508Z",
+    "produced_by": "llm",
+    "provenance": {
+      "macro/fred_observations": {
+        "run_id": "20261203T213443Z",
+        "sha256": "c74d1379c42a03d74982c422aa22918938a387eabfe8ebb07e0749097d856de6"
+      },
+      "wrds/etf_market_caps": {
+        "run_id": "20261219T171314Z",
+        "sha256": "cf71c6e0d17300628ca9d1ae9932fa6fa05f615dc703ea07d342bdfb1592e10e"
+      },
+      "market/fund_snapshot": {
+        "run_id": "20261203T213443Z",
+        "sha256": "84dfadb501ea9d84239aaba73b2d181748da7e3177f4b279583e4af32a664c06"
+      },
+      "market/asset_returns_monthly": {
+        "run_id": "20261219T171314Z",
+        "sha256": "9a9c41f42b5368ea9af33a88780d72f11172a13ede573aca3ca82e3e2132c98f"
+      }
+    },
+    "inputs": [
+      {
+        "contract": "covariance",
+        "path": "pc/covariance.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_large_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_small_cap/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_value/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/us_growth/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_developed/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/emerging_markets/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/short_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intermediate_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/long_treasuries/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/ig_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/hy_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_sovereigns/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/intl_corporates/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/usd_em_debt/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/reits/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/gold/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/commodities/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "cma",
+        "path": "cma/cash/cma.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      },
+      {
+        "contract": "pc_proposal",
+        "path": "pc/inverse_variance/pc_proposal.json",
+        "sha256": null
+      },
+      {
+        "contract": "cro_report",
+        "path": "review/inverse_variance/cro_report.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-sonnet-5-5",
+        "tier": "low_cost",
+        "effort": "high",
+        "input_tokens": 3848,
+        "output_tokens": 3657,
+        "cache_read_tokens": 3401,
+        "cost_usd": 0.0449462,
+        "attempts": 1
+      }
+    ],
+    "report_path": null,
+    "seed": 461512445
+  },
+  "body": {
+    "reviewer_agent_id": "pc_researcher",
+    "reviewer_category": "pc_researcher",
+    "reviewed_agent_id": "inverse_variance",
+    "reviewed_category": "heuristic",
+    "kind": "inter_category",
+    "strengths": [
+      "The method matches its stated premise. It uses no return forecasts, so none of the noise in the late-cycle CMAs reaches the weights. The 5.89% return and 0.25 Sharpe are correctly described as reported on the portfolio after construction, not optimised.",
+      "The proposal discloses its own departures from the pure method. The exclusion of cash and short Treasuries under decision 61 is stated openly, including the 76-98% weight that would otherwise result and the fact that the zero weight is not a liquidity view.",
+      "The proposal's own weakness and invalidation sections name the right failure modes: ignored correlations, HY tail risk understated by variance, and rising credit and rate co-movement. This is a candid, specific account.",
+      "The reported numbers are internally consistent. Weights sum to 100%, the Herfindahl of 0.095 reproduces from the weights, and the implied benchmark (60/30/10) is consistent with the stated active weights. The ex-ante IPS limits pass without tuning, and the CRO's backtest check is also compliant (-21.1% drawdown against a -25% limit).",
+      "It is transparent and robust to single-asset errors in return forecasts. It is a reasonable low-estimation-risk reference point, and it is cheap to explain and reproduce."
+    ],
+    "weaknesses": [
+      "The method is optimal only under restrictive beliefs: zero or uniform correlations, and expected returns proportional to variance (or equal Sharpe ratios). The bond and credit sleeves are strongly correlated, because HY, IG, international corporates and EM debt share a spread factor and Treasuries and sovereigns share duration. Nothing in the weights reflects this. The 12.7 effective N counts positions, not independent risk bets, and overstates diversification.",
+      "The portfolio is shaped by universe composition. Seven bond sleeves against six equity sleeves, with several near-duplicate credit exposures, mechanically push about 39.5% into spread-driven assets and 72% into fixed income. Adding or splitting a low-variance sleeve changes the weights. Excluding cash by decision 61 is a discretionary universe edit that shows the output depends on which assets happen to be listed, not on an economic view.",
+      "The regime works against the premise. In late-cycle conditions with tight spreads, realised variance of HY, EM debt and corporates is low, so inverse variance gives them the largest weights exactly where compensation per unit of tail risk is thinnest. HY at 12.3% is close to the largest non-Treasury position. Variance is a poor proxy for the left-tail loss in these sleeves, and the covariance estimate looks backward at a benign window.",
+      "The drawdown protection is weaker than the volatility suggests. The CRO's -21.1% backtest drawdown uses about 84% of the -25% limit on roughly 7% volatility, and the CRO reads it as a minimum. The 0.66 benchmark beta on 18% direct equity shows that credit carries the equity risk. The large active equity underweight (-41.6%) overstates how defensive the portfolio is.",
+      "The method is blind to the joint rates-and-spreads shock. About 33% sits in Treasuries and sovereigns (duration) and about 39.5% in spread assets, with only about 9% in real assets and gold as inflation hedges. A stagflationary or rate-plus-spread shock hits both books together, and the 1993+ history has no analogue for it.",
+      "Because the method ignores expected returns, it will not tilt away from poorly compensated assets or toward better ones. The 0.25 ex-ante Sharpe is low. 'Ignore the CMAs' is a defensible stance only if they carry no information. Here the proposal asserts that and does not show it. Tracking error of 4.67% against a 6% budget is spent largely on an unintended bond tilt, not on a deliberate active view.",
+      "The claim that 'a noisy estimate for one asset cannot move the portfolio much' is overstated. Weights scale with 1/σ², so errors in a variance estimate are amplified, and low-variance assets such as intermediate Treasuries and short-duration credit are the most sensitive."
+    ],
+    "technical_errors": [],
+    "score": 0.5,
+    "rationale": "I found no arithmetic or implementation error. The weights, Herfindahl, effective N and active weights are consistent with each other and with the CRO's figures, and the method is applied as described, including the disclosed cash exclusion. The weaknesses lie in the premise, not the execution. Inverse variance is justified only if correlations are unimportant and returns scale with variance. Neither belief holds in a late-cycle credit-heavy universe, where the bond sleeves share risk factors and low measured variance in HY and EM debt reflects benign conditions. The result is a book whose risk is concentrated in a joint credit-and-rates factor despite 12.7 effective names. The drawdown (-21.1%) leaves limited headroom, and the CRO reads it as a floor. The proposal is candid about these limits and reasonable as a low-estimation-risk anchor, which keeps the score near the middle. It does not merit a high score as a stand-alone recommendation, because the diversification it reports is largely nominal and the method cannot see the scenario that most threatens it. The IPS is ratified and the ex-ante and backtest checks pass, so compliance is not a concern here."
+  }
+}

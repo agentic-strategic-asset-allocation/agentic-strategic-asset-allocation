@@ -1,0 +1,31 @@
+# CMA — usd_em_debt
+
+**Expected return:** 6.73% (3y, nominal, arithmetic)  
+**Volatility:** 14.27%  
+**Confidence:** medium  
+**Selection:** custom_blend — bl_equilibrium 35%, regime_adjusted 15%, yield_building_block 50%  
+**Candidate range:** 5.77% to 10.78% (moderate); -0.98pp vs. the auto-blend  
+**Regime:** late_cycle
+
+## Candidates
+
+| method | estimate % | confidence | components | rationale |
+|---|---|---|---|---|
+| `historical_erp` | 10.78 | 0.30 | risk_free_pct +4.20, excess_return_pct +6.58, months +381.00 | +6.58% mean excess return over T-bills across 381 months since 1993-06, plus the 4.20% T-bill yield. |
+| `regime_adjusted` | 9.90 | 0.25 | risk_free_pct +4.20, regime_excess_return_pct +5.27, unconditional_excess_return_pct +6.50, regime_months +111.00, credibility_weight +0.65 | After the 111 past months labelled late_cycle, excess returns over the next 3 years averaged +5.27% a year (all months +6.50%); credibility weight 0.65, plus 4.20% T-bill. |
+| `bl_equilibrium` | 6.75 | 0.40 | risk_free_pct +4.20, implied_excess_return_pct +2.55, market_weight_pct +1.15, risk_aversion +2.50 | Equilibrium excess return +2.55% at a 1.2% market weight and risk aversion 2.50, plus 4.20% T-bill. Weights are ETF sizes (CRSP market value, 2025-02-28), a proxy for asset-class size. |
+| `inverse_gordon` | – | – | – | unavailable: not applicable to fixed_income |
+| `implied_erp_cape` | – | – | – | unavailable: not applicable to fixed_income |
+| `survey_consensus` | – | – | – | unavailable: no public consensus forecast for this asset; the judge may use the macro agent's view instead (the paper's alternative) |
+| `yield_building_block` | 5.77 | 0.56 | yield_pct +5.75, credit_loss_pct -1.00, variance_addback_pct +1.02 | 5.75% starting yield - 1.00% expected credit loss + 1.02% variance add-back (mean of BAMLEMCBPIEY; proxy yield). |
+| `auto_blend` | 7.71 | 0.41 | weight:historical_erp +0.20, weight:regime_adjusted +0.17, weight:bl_equilibrium +0.26, weight:yield_building_block +0.37 | Confidence-weighted average of 4 methods: historical_erp 20%, regime_adjusted 17%, bl_equilibrium 26%, yield_building_block 37%. |
+
+## Judgment
+
+**Regime logic.** The macro view is late-cycle with stagflationary risk, at low confidence (0.35) and a 20-35% recession probability. For EM sovereigns this cuts both ways, so it calls for caution rather than a directional tilt. Sticky inflation and a hawkish-leaning Fed keep the US-rate leg (duration near 7 years) exposed. A growth stumble or a dollar spike would widen spreads, because it tightens issuer funding even though the bonds are dollar-denominated. That is the indirect dollar channel in consideration 1. Exhibit 4 tilts late-cycle toward valuation methods and regime-adjusted ones. Here the valuation anchor is the starting yield, so yield_building_block takes the largest weight. regime_adjusted is kept at only 15% because it has just 111 late-cycle months, all post-1993 and dominated by the 1990s spread-compression era (consideration 4). Its 5.27% conditional premium sits below the 6.50% unconditional premium, which confirms late cycle has been a weaker-than-average entry point for this asset. The regime_fit signal of -0.04 agrees.
+
+**Valuation context.** The starting-yield candidate (5.75% yield, less a 1.00% loss, plus a 1.02% variance add-back) relies on BAMLEMCBPIEY. That is an EM corporate yield, a proxy for EMB's sovereign book. EMBI sovereign yields have generally run above the EM corporate index, because the corporate index is weighted to higher-rated issuers. So 5.77% likely understates carry, which is why I do not take it as a single method. The 1.00% expected credit loss is a corporate-style default-times-recovery haircut. Consideration 2 says this transfers poorly to sovereigns, whose losses come through negotiated restructurings. I treat it as a rough allowance rather than a precise figure, and I do not deduct any further loss on top of the spread. Splitting the legs (consideration 3): the rate leg is a 10-year Treasury near 4.2%, high against its own post-2008 history, hence the +0.54 yield_level signal. The spread leg provides the remainder of the carry. historical_erp (10.78%) captures 1993-2000s spread compression from Brady-era levels, which cannot repeat from today's spreads. The 10-year realised return is only 2.77%, so I give it zero weight.
+
+**Signal alignment.** The composite of +0.27 is mildly supportive and leans on two things. The first is a high DGS10 starting yield, which bears on the rate leg only. The second is technicals: mean reversion is +0.26 after a weak 3-year run, and trend and momentum are modestly positive after a 10.1% trailing year. The macro alignment signals are all near zero. The spread signal in the signal layer is proxied by the US IG OAS, not an EM series (consideration 5), so the signals give no independent read on EM sovereign spreads. The CMA's yield input did use the EM corporate series. I let the signals support a blend above the raw yield candidate but not toward the historical figures. Fund-flow and positioning data are not available, and I make no claim about them.
+
+**Rationale.** The blend is yield_building_block 50%, bl_equilibrium 35% and regime_adjusted 15%, giving 6.73%, inside the [5.77, 10.78] range. The starting yield is the strongest single guide for a roughly 7-year-duration bond over a 3-year horizon, so it anchors the estimate. Taken alone it is biased low, for two reasons: it uses an EM corporate proxy rather than sovereign yields, and it subtracts a corporate-style 1% credit loss that fits poorly with sovereign restructuring dynamics. BL equilibrium (6.75%) is an independent, structure-based cross-check that sits just above the yield figure, and it receives the second-largest weight. regime_adjusted gets a small weight to reflect late-cycle conditional evidence, but its history is thin and comes from an earlier era. historical_erp is excluded because its premium reflects one-off spread compression since 1993. The result sits about 1pp below the auto-blend (7.71%), which gave the backward-looking methods 37% between them. Risks are two-sided and arrive through both the Treasury leg and spread widening tied to a strong dollar. Confidence is medium. The governing IPS (config/ips.yaml) is ratified.

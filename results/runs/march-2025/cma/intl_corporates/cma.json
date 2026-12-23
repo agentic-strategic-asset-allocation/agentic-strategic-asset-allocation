@@ -1,0 +1,88 @@
+{
+  "header": {
+    "schema_version": "5.7.0",
+    "contract": "cma",
+    "agent": "cma-judge",
+    "pipeline_run_id": "march-2025",
+    "as_of": "2025-03-31",
+    "generated_at": "2026-12-23T16:16:17.482687Z",
+    "produced_by": "hybrid",
+    "provenance": {},
+    "inputs": [
+      {
+        "contract": "cma_methods",
+        "path": "cma/intl_corporates/cma_methods.json",
+        "sha256": null
+      },
+      {
+        "contract": "signals",
+        "path": "cma/intl_corporates/signals.json",
+        "sha256": null
+      },
+      {
+        "contract": "historical_stats",
+        "path": "cma/intl_corporates/historical_stats.json",
+        "sha256": null
+      },
+      {
+        "contract": "macro_view",
+        "path": "macro/macro-view.json",
+        "sha256": null
+      }
+    ],
+    "ips_version": 0.2,
+    "ips_status": "ratified",
+    "model_calls": [
+      {
+        "model": "claude-opus-5-5",
+        "tier": "flagship",
+        "effort": "high",
+        "input_tokens": 3760,
+        "output_tokens": 2152,
+        "cache_read_tokens": 7056,
+        "cost_usd": 0.0609024,
+        "attempts": 1
+      }
+    ],
+    "report_path": "cma/intl_corporates/cma.md",
+    "seed": null
+  },
+  "body": {
+    "asset_id": "intl_corporates",
+    "horizon_years": 3,
+    "expected_return_pct": 5.01,
+    "volatility_pct": 9.2259,
+    "method_range": [
+      4.8388,
+      6.3696
+    ],
+    "judgment": {
+      "selection": "custom_blend",
+      "method_weights": [
+        {
+          "method": "yield_building_block",
+          "weight": 0.6
+        },
+        {
+          "method": "bl_equilibrium",
+          "weight": 0.2
+        },
+        {
+          "method": "regime_adjusted",
+          "weight": 0.2
+        },
+        {
+          "method": "historical_erp",
+          "weight": 0.0
+        }
+      ],
+      "expected_return_pct": 5.01,
+      "confidence": "medium",
+      "dispersion": "tight",
+      "regime_logic": "Stage 1 reads late-cycle with stagflationary risk, but only at low confidence (0.35). Late-cycle tilts toward the valuation (yield) and regime-adjusted methods, and both are weighted here. For an unhedged, mostly EUR-denominated corporate index, the regime matters through two channels. First, the dollar: policy uncertainty and sticky US inflation have mixed implications for EUR/USD. Second, European IG spreads, which tend to widen late-cycle. The regime-adjusted candidate's late-cycle excess return (+0.36% versus +1.36% unconditional) agrees, as does the negative regime_fit signal (-0.11), so it gets a 20% weight. Because regime confidence is low, it is not allowed to dominate. Recession probability of 20-35% supports keeping some weight on the equilibrium anchor rather than chasing either tail.",
+      "valuation_context": "The starting yield is the main anchor. The candidate's local yield is 3.57%, the mean of the German and UK 10-year yields, which is well above its post-2010 history (yield_level +0.25). The 0.94% spread is a proxy taken from the US IG OAS (BAMLC0A0CM), because no comparable non-US series has the history. European credit cycles are correlated with US ones but not identical, and the estimate inherits that approximation. The 0.10% expected credit loss is already netted in the candidate, so I do not subtract default risk a second time. A key caveat is that this is a local-currency yield on an unhedged USD holding. The USD return also carries the EUR/GBP versus USD move, which no candidate forecasts. Under uncovered parity, a low-rate euro would appreciate and lift the USD return toward US-rate levels. Empirically the carry premium partly offsets this. I treat the currency leg as roughly zero expected return but large risk, which is why the yield block is the anchor rather than being adjusted upward. historical_erp (6.37%) gets zero weight: it is built on 1990-2025, a secular fall in European yields and largely a period of dollar weakness. Neither condition is repeatable from today's starting point.",
+      "signal_alignment": "The composite signal is essentially neutral (+0.03). Valuation (yield_level +0.25) and mean reversion (+0.52, after a -25% 3-year drawdown) point modestly up. Trend (-0.15), momentum (-0.07) and especially relative momentum (-0.67) point down, and the macro alignment signals are all near zero. That split confirms a mid-to-lower-range estimate. It does not justify moving above the yield anchor on the strength of the rebound signal, nor cutting to the bottom of the range. Fund flows and positioning are not available to this pipeline, so no flow view is claimed.",
+      "rationale": "I use a custom blend: yield_building_block 60%, bl_equilibrium 20%, regime_adjusted 20%, historical_erp 0%. This gives 5.01%, inside the [4.84, 6.37] range. The starting yield is the strongest single predictor for a bond over a 3-year horizon near its duration, so it carries the most weight. I nudge it up slightly through the CAPM equilibrium (5.61%) and the late-cycle regime estimate (4.91%). The historical method is excluded as backward-looking over a period of falling yields and a weaker dollar. Dispersion is tight at 1.53pp, so the choice moves the number by tenths of a point, not whole points. Currency is the dominant risk, ahead of credit. With 9.23% volatility mostly driven by FX, the estimate is a carry-plus-spread figure with wide outcomes around it, and confidence is medium rather than high. This is the thinnest index in the fixed-income sleeve, and its history is noisy. Its currency leg duplicates intl_sovereigns and its credit leg duplicates ig_corporates. I deliberately keep the estimate at about 5.0%, below where US IG yields sit, so it does not imply this asset is clearly preferable to holding those two separately. Governing IPS status is ratified."
+    }
+  }
+}
